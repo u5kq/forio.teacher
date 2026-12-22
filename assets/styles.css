@@ -1672,3 +1672,53 @@ main{min-width:0}
  .top-actions{gap:2px}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+
+/* v0.31.0 — practical staffroom desk workspace */
+.staffdesk-shell{display:grid;gap:clamp(16px,2vw,24px);max-width:1500px;margin:0 auto}
+.staffdesk-welcome{display:flex;align-items:flex-end;justify-content:space-between;gap:20px;padding:clamp(18px,2vw,28px);background:linear-gradient(135deg,#f4f7f2,#fbfcfa);border:1px solid #e4ebe3;border-radius:14px}
+.staffdesk-welcome small,.staffdesk-section-head small,.staffdesk-rules small{font-size:10px;letter-spacing:.12em;color:#728076;font-weight:700}
+.staffdesk-welcome h2{font-size:clamp(20px,2vw,27px);margin:8px 0 6px;color:#26372d}
+.staffdesk-welcome p{font-size:13px;color:#68766d;line-height:1.8;margin:0;max-width:720px}
+.staffdesk-date{font-size:12px;color:#617066;white-space:nowrap}
+.staffdesk-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.staffdesk-stats article{padding:17px 18px;background:#fff;border:1px solid #e5ebe5;border-radius:12px;display:grid;gap:5px}
+.staffdesk-stats small{font-size:11px;color:#68766d}.staffdesk-stats b{font-size:27px;line-height:1.2;color:#2e4938;font-variant-numeric:tabular-nums}.staffdesk-stats span{font-size:11px;color:#849087}
+.staffdesk-layout{display:grid;grid-template-columns:minmax(280px,.78fr) minmax(0,1.22fr);gap:16px;align-items:start}
+.staffdesk-compose,.staffdesk-queue{min-width:0;background:#fff;border:1px solid #e4eae4;border-radius:13px;padding:clamp(15px,1.7vw,22px)}
+.staffdesk-section-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin-bottom:16px}
+.staffdesk-section-head h3,.staffdesk-rules h3{font-size:17px;color:#293a30;margin:5px 0}
+.staffdesk-section-head p{font-size:12px;line-height:1.7;color:#718076;margin:0}
+.staffdesk-compose>label,.staffdesk-fields label{display:grid;gap:7px;font-size:12px;color:#4e5c53;font-weight:600;margin:12px 0}
+.staffdesk-compose input,.staffdesk-compose textarea,.staffdesk-compose select,.staffdesk-tools input,.staffdesk-tools select,.staffdesk-item-actions select{width:100%;min-width:0;border:1px solid #dfe6df;border-radius:8px;padding:10px 11px;background:#fff;color:#29382f;font:inherit;font-size:13px;outline:none}
+.staffdesk-compose textarea{resize:vertical;line-height:1.7}
+.staffdesk-compose input:focus,.staffdesk-compose textarea:focus,.staffdesk-compose select:focus,.staffdesk-tools input:focus,.staffdesk-tools select:focus{border-color:#829b87;box-shadow:0 0 0 3px rgba(110,145,117,.12)}
+.staffdesk-fields{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.staffdesk-compose .primary-action{width:100%;min-height:42px;margin-top:5px}
+.staffdesk-local-note{font-size:10px;line-height:1.7;color:#879188;margin:10px 0 0}
+.staffdesk-tools{display:grid;grid-template-columns:minmax(0,1fr) 130px;gap:8px;margin-bottom:12px}
+.staffdesk-items{display:grid;gap:9px}
+.staffdesk-item{border:1px solid #e7ece7;border-radius:10px;padding:13px 14px;background:#fff;min-width:0;transition:border-color .18s ease,background .18s ease,transform .18s ease}
+.staffdesk-item:hover{border-color:#cbd8cc;transform:translateY(-1px)}
+.staffdesk-item.is-done{background:#fafbf9;opacity:.78}
+.staffdesk-item-top{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.staffdesk-type,.staffdesk-pinned{font-size:10px;padding:4px 7px;border-radius:5px;background:#f0f4ef;color:#526457}
+.staffdesk-pinned{background:#f8f1df;color:#806a38}
+.staffdesk-item-top time{font-size:10px;color:#89948b;margin-left:auto}
+.staffdesk-item h4{font-size:14px;line-height:1.5;margin:8px 0 4px;color:#2d3c32}
+.staffdesk-item.is-done h4{text-decoration:line-through;color:#7a867d}
+.staffdesk-item p{font-size:12px;line-height:1.7;color:#6c796f;margin:0 0 10px;white-space:pre-wrap;overflow-wrap:anywhere}
+.staffdesk-item-actions{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.staffdesk-item-actions select{width:auto;min-width:100px;padding:6px 8px;font-size:11px}
+.staffdesk-item-actions button,.staffdesk-section-head>.quiet-action{border:1px solid #e0e7e0;background:#fff;border-radius:7px;padding:7px 9px;font-size:10px;color:#59675d;cursor:pointer;transition:background .18s ease,border-color .18s ease}
+.staffdesk-item-actions button:hover,.staffdesk-section-head>.quiet-action:hover{background:#f4f7f3;border-color:#cbd7cc}
+.staffdesk-empty{padding:32px 15px;text-align:center;border:1px dashed #dce5dc;border-radius:10px;color:#6c796f}
+.staffdesk-empty b{font-size:13px}.staffdesk-empty p{font-size:11px;margin:7px 0 0}
+.staffdesk-rules{display:grid;grid-template-columns:190px minmax(0,1fr);gap:20px;align-items:start;background:#fff;border:1px solid #e4eae4;border-radius:12px;padding:18px 20px}
+.staffdesk-rules h3{margin-top:6px}
+.staffdesk-rules ol{margin:0;padding-left:20px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px}
+.staffdesk-rules li{padding-left:3px;color:#657268;font-size:11px;line-height:1.7}
+.staffdesk-rules li b,.staffdesk-rules li span{display:block}.staffdesk-rules li b{color:#34453a;font-size:12px;margin-bottom:4px}
+@media(max-width:980px){.staffdesk-layout{grid-template-columns:minmax(0,1fr)}.staffdesk-compose{order:0}.staffdesk-queue{order:1}.staffdesk-rules{grid-template-columns:1fr}.staffdesk-rules ol{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:650px){.staffdesk-welcome{display:block;padding:17px}.staffdesk-date{margin-top:12px}.staffdesk-stats{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.staffdesk-stats article{padding:13px}.staffdesk-stats b{font-size:23px}.staffdesk-fields{grid-template-columns:minmax(0,1fr)}.staffdesk-tools{grid-template-columns:minmax(0,1fr)}.staffdesk-rules{padding:15px}.staffdesk-rules ol{grid-template-columns:minmax(0,1fr);gap:10px}.staffdesk-item-actions{align-items:stretch}.staffdesk-item-actions select{flex:1}}
+@media(prefers-reduced-motion:reduce){.staffdesk-item,.staffdesk-item-actions button{transition:none!important}}
