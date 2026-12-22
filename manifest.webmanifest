@@ -1,1 +1,18 @@
-{"name":"forio.teacher","short_name":"forio.teacher","description":"教育現場の仕事を、ひとつの場所から。","start_url":"./index.html","scope":"./","display":"standalone","background_color":"#f4f1e8","theme_color":"#173b3d","icons":[{"src":"assets/icon.svg","sizes":"any","type":"image/svg+xml","purpose":"any maskable"}]}
+{
+  "name": "forio.teacher — Teacher Workspace",
+  "short_name": "forio.teacher",
+  "description": "授業づくり・教材制作・教室運営・校内業務を支える教師向けワークスペース。",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f6f7fb",
+  "theme_color": "#263c72",
+  "icons": [
+    {
+      "src": "assets/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}
