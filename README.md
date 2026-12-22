@@ -4,8 +4,8 @@
 
 forio.teacher は、授業づくり・教材制作・教室運営・校内業務を支援する総合プラットフォームです。
 
-- Current version: **v0.13.0**
-- Stage: Initial prototype / foundation
+- Current version: **v0.14.0**
+- Stage: Interactive local-first prototype
 - Repository: Public / `main`
 
 ## Product strategy\nSee [docs/PRODUCT-STRATEGY.md](docs/PRODUCT-STRATEGY.md) for the evidence-based problem map, product architecture and phased roadmap.\n\n## Product principles
