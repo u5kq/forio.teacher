@@ -337,3 +337,41 @@ body.compact-mode .cards button{min-height:95px;padding:10px}
 #libraryEditor{scroll-margin-top:90px}
 #libraryItems{max-height:920px;overflow:auto;padding-right:2px}
 @media(max-width:760px){#libraryItems{max-height:none}.top-actions .install-action{font-size:9px;padding:0 7px}}
+
+/* v0.13.0 — operational modules */
+.module-actions{display:flex;flex-wrap:wrap;gap:9px;margin-top:20px}
+.related-saved{margin-top:20px;border:1px solid #e8ebf2;border-radius:12px;padding:15px;background:#fff}
+.related-saved h3{font-size:13px;margin:0 0 10px}
+.related-saved-item{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:9px 0;border-top:1px solid #eef1f5;font-size:10px}
+.related-saved-item button{border:1px solid #e5eaf2;border-radius:6px;background:#fff;padding:6px 9px;color:#4868ad;font-size:9px}
+.timer-app{display:grid;justify-items:center;gap:18px;padding:clamp(22px,5vw,48px);border:1px solid #e8ebf2;border-radius:16px;background:linear-gradient(145deg,#f3f6ff,#fff8f3);text-align:center}
+.timer-app-label{font-size:10px;letter-spacing:1.6px;color:#8392ad;font-weight:700}
+.timer-display{font-size:clamp(58px,12vw,100px);font-weight:700;letter-spacing:-4px;font-variant-numeric:tabular-nums;color:#314f98}
+.timer-presets{display:flex;flex-wrap:wrap;justify-content:center;gap:7px}
+.timer-presets button{border:1px solid #dfe5f2;border-radius:8px;background:#fff;color:#50648e;padding:8px 12px;font-size:10px}
+.timer-app>label{display:flex;align-items:center;gap:10px;font-size:10px;color:#6f7d92}
+.timer-app>label input{width:90px;border:1px solid #e2e7f0;border-radius:8px;padding:9px}
+.timer-actions{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+#timerStatus{font-size:10px;color:#8793a5;margin:0}
+.event-editor{display:grid;gap:12px;padding:18px;border:1px solid #e7ebf2;border-radius:13px;background:#fbfcfe;margin:18px 0 24px}
+.event-editor label{display:grid;gap:6px;font-size:10px;font-weight:600;color:#59677c}
+.event-editor input,.event-editor select,.event-editor textarea{width:100%;min-width:0;border:1px solid #e5e9f0;border-radius:8px;padding:10px;background:#fff;font:12px Inter,"Noto Sans JP",sans-serif;color:#354158}
+.event-editor textarea{resize:vertical;line-height:1.7}
+.inline-check{display:flex!important;align-items:center;gap:8px!important}
+.inline-check input{width:auto!important}
+.event-list{display:grid;gap:8px;margin-top:12px}
+.event-item{display:grid;grid-template-columns:130px 70px minmax(0,1fr) auto;align-items:center;gap:10px;border:1px solid #e9edf3;border-radius:10px;padding:12px;background:#fff}
+.event-item time,.event-item>span{font-size:9px;color:#8995a6}
+.event-item>span{background:#edf2ff;color:#5474b8;border-radius:5px;padding:5px 7px;text-align:center}
+.event-item b{font-size:11px;overflow-wrap:anywhere}
+.event-item button,.notice-item button{border:1px solid #e8ebf1;border-radius:6px;background:#fff;padding:6px 8px;color:#8590a0;font-size:9px}
+.notice-item{border:1px solid #e8ebf2;border-radius:11px;padding:14px;background:#fff}
+.notice-item>div{display:flex;justify-content:space-between;align-items:center}
+.notice-item>div span{font-size:9px;color:#b27b3a;background:#fff6e8;border-radius:5px;padding:5px 7px}
+.notice-item time{font-size:9px;color:#98a2b1}
+.notice-item h4{font-size:12px;margin:10px 0 6px}
+.notice-item p{font-size:10px;line-height:1.7;color:#778397;white-space:pre-wrap}
+body.dark-mode .related-saved,body.dark-mode .event-editor,body.dark-mode .timer-app,body.dark-mode .event-item,body.dark-mode .notice-item{background:#202b3d;border-color:#3a465a;color:#e6eaf2}
+body.dark-mode .event-editor input,body.dark-mode .event-editor select,body.dark-mode .event-editor textarea{background:#182233;border-color:#3a465a;color:#e6eaf2}
+body.dark-mode .timer-display{color:#a9bff4}
+@media(max-width:650px){.event-item{grid-template-columns:1fr auto;gap:7px}.event-item b{grid-column:1/-1;grid-row:2}.event-item button{grid-column:2;grid-row:1}.timer-app{padding:22px 12px}}
