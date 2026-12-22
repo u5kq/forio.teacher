@@ -1,4 +1,4 @@
-const CACHE="forio-teacher-v0.18.1";
+const CACHE="forio-teacher-v0.19.0";
 const CORE=["./index.html","./assets/styles.css","./assets/app.js","./assets/icon.svg","./manifest.webmanifest"];
 self.addEventListener("install",event=>{event.waitUntil(caches.open(CACHE).then(cache=>cache.addAll(CORE)).then(()=>self.skipWaiting()))});
 self.addEventListener("activate",event=>{event.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(key=>key.startsWith("forio-teacher-")&&key!==CACHE).map(key=>caches.delete(key)))).then(()=>self.clients.claim()))});
