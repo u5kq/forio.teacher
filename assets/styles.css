@@ -1814,3 +1814,33 @@ html,body{max-width:100%;overflow-x:clip}
 #detail .panel>*{min-width:0}
 #detail .page-workspace{margin-top:0!important}
 @media(max-width:760px){#home.content:not(.hidden){padding-top:16px!important}#detail.content:not(.hidden){padding-top:12px!important}}
+
+
+/* v0.35.0 — definitive page top alignment */
+main{display:block!important;min-height:0!important}
+#home.content:not(.hidden){display:block!important;flex:none!important;min-height:0!important;height:auto!important;margin:0 auto!important;padding-top:20px!important;animation:none!important}
+#detail.content:not(.hidden){display:block!important;flex:none!important;min-height:0!important;height:auto!important;margin:0 auto!important;padding:18px var(--page-gutter,clamp(18px,2.6vw,44px)) 38px!important;align-self:stretch!important;animation:none!important}
+#detail>#back{display:inline-flex!important;width:max-content!important;max-width:100%;margin:0 0 14px!important;padding:7px 10px!important;position:static!important}
+#detail>#eyebrow{display:inline-flex!important;width:max-content!important;max-width:100%;padding:0!important;margin:0 0 6px!important;background:transparent!important;border:0!important;border-radius:0!important;line-height:1.4!important}
+#detail>#title{display:block!important;margin:0 0 5px!important;padding:0!important;line-height:1.35!important}
+#detail>#lead{display:block!important;margin:0!important;padding:0!important;line-height:1.7!important}
+#detail>.panel{display:block!important;width:100%!important;max-width:none!important;min-height:0!important;margin:16px 0 0!important;padding:0!important;position:static!important;transform:none!important}
+#detail .staffdesk-shell,#detail .page-workspace{margin-top:0!important;padding-top:0!important}
+.network-workflow,.network-wifi-note{margin-top:16px;padding:clamp(15px,2vw,22px);border:1px solid #e3eae3;border-radius:12px;background:#fff}
+.network-workflow>header h3,.network-wifi-note h3{margin:5px 0;font-size:17px}
+.network-workflow>header p,.network-wifi-note p{margin:0;color:#6e7a71;font-size:12px;line-height:1.8}
+.network-steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:15px}
+.network-steps article{display:grid;align-content:start;gap:7px;padding:13px;border:1px solid #e8eee8;border-radius:9px;background:#fbfcfa}
+.network-steps article>b{font-size:9px;letter-spacing:1px;color:#819184}
+.network-steps article>strong{font-size:12px}
+.network-steps article>p{margin:0;font-size:11px;line-height:1.7;color:#748076}
+.network-receive{display:grid;grid-template-columns:minmax(0,220px) minmax(0,1fr);gap:10px;align-items:center;margin-top:14px}
+.network-drop{display:grid;gap:4px;min-height:70px;align-content:center;padding:12px 15px;border:1px dashed #bfcfc1;border-radius:9px;background:#f8faf7;cursor:pointer}
+.network-drop b{font-size:12px;color:#46594b}
+.network-drop span,.network-receive>p{font-size:10px;color:#819084}
+.network-drop.is-dragover{background:#edf4ed;border-color:#688b70}
+.network-receive>p{grid-column:1/-1;margin:0}
+.network-wifi-note{display:grid;grid-template-columns:minmax(0,1fr) minmax(190px,.55fr);gap:16px;align-items:center}
+.network-wifi-state{display:grid;gap:7px;padding:13px;border-radius:9px;background:#f5f8f4;font-size:11px;color:#66766b}
+.network-wifi-state b{color:#405548}
+@media(max-width:760px){#detail.content:not(.hidden){padding:14px 16px 32px!important}.network-steps{grid-template-columns:1fr}.network-receive,.network-wifi-note{grid-template-columns:1fr}.network-receive>p{grid-column:auto}}
