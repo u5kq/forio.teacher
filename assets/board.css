@@ -154,3 +154,37 @@ body.display-only{height:100%;min-height:100dvh;overflow:auto!important}
 .control-shell input,.control-shell textarea,.control-shell select{max-width:100%;min-width:0}
 @media(max-width:700px){.control-shell{padding:clamp(12px,3vw,20px)}.control-intro{padding:24px 0 16px}.control-intro h1{font-size:clamp(22px,6vw,28px)}.control-grid{gap:12px}.editor,.tools{padding:clamp(13px,3vw,18px)}}
 @media(prefers-reduced-motion:reduce){.control-shell *{transition:none!important}}
+
+
+/* v0.30.0 — consistent viewport and responsive board control */
+body:not(.display-only){min-height:100dvh;overflow-x:hidden;background:#f7f8f6;color:#26362d}
+.control-shell{width:min(100%,1500px);min-height:100dvh;margin-inline:auto;padding:clamp(16px,2.8vw,38px) clamp(14px,3vw,44px)}
+.control-top{min-width:0;gap:clamp(8px,1.5vw,18px)}
+.control-top .wordmark{font-size:clamp(13px,1.2vw,16px)}
+.control-top .eyebrow{font-size:10px;letter-spacing:.1em}
+.control-intro{padding:clamp(24px,3vw,38px) 0 clamp(17px,2vw,25px)}
+.control-intro h1{font-size:clamp(24px,2.5vw,32px);line-height:1.4}
+.control-intro p{font-size:13px;line-height:1.85}
+.control-grid{grid-template-columns:minmax(0,1.15fr) minmax(280px,.85fr);gap:clamp(12px,1.5vw,20px);align-items:start}
+.editor,.tools{min-width:0;padding:clamp(15px,1.8vw,24px);border-radius:12px}
+.editor .field,.tools .field{min-width:0}
+.control-shell input,.control-shell textarea,.control-shell select{width:100%;min-width:0;max-width:100%;font-size:13px;line-height:1.7}
+.control-shell button{min-height:38px}
+.mini-board{min-height:clamp(180px,22vw,260px);display:flex;flex-direction:column;justify-content:center;gap:10px;overflow-wrap:anywhere}
+.mini-board b{font-size:clamp(20px,2.2vw,30px);line-height:1.5}
+.control-footer{gap:10px;flex-wrap:wrap}
+@media(max-width:900px){.control-grid{grid-template-columns:minmax(0,1fr)}.tools{order:2}}
+@media(max-width:600px){
+ .control-shell{padding:14px}
+ .control-top{height:auto;min-height:48px;flex-wrap:wrap;padding-bottom:10px}
+ .control-top .eyebrow{order:3;width:100%;margin:0}
+ .control-top .back-link{margin-left:auto}
+ .control-intro{padding:22px 0 17px}
+ .control-intro h1{font-size:24px}
+ .editor,.tools{padding:14px}
+ .mini-board{min-height:170px;padding:17px}
+ .actions,.timer-row,.themes{align-items:stretch}
+ .actions>*{max-width:100%}
+ .control-footer{font-size:10px}
+}
+@media(prefers-reduced-motion:reduce){.control-shell *{transition:none!important}}
