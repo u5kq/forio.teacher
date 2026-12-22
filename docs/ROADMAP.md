@@ -13,8 +13,9 @@ Items are plans, not completed functionality. Mark complete only after implement
 - [x] Dedicated classroom display view (initial prototype)
 - [x] Teacher control view (initial prototype)
 - [ ] Pairing with revocable classroom code / QR
-- [x] Same-browser tab synchronization (prototype only)\n- [ ] Cross-device realtime synchronization
-- [ ] Fullscreen and reconnect behavior (next iteration)
+- [x] Same-browser tab synchronization (prototype only)
+- [ ] Cross-device realtime synchronization
+- [ ] Fullscreen and reconnect behavior
 - [ ] Device/browser compatibility tests
 
 ## Phase 2 — Teaching tools
