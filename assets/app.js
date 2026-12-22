@@ -97,6 +97,7 @@ function renderLibrary(){
 function clearEditor(){editingId=null;$("#editorHeading").textContent="新しい資料";$("#draftTitle").value="";$("#draftType").value="worksheet";$("#draftSubject").value="";$("#draftBody").value="";$("#draftCount").textContent="0 / 12000";$("#saveDraft").textContent="資料を保存"}
 function editItem(id){const x=list(KEYS.library).find(a=>a.id===id);if(!x)return;editingId=id;$("#editorHeading").textContent="資料を編集";$("#draftTitle").value=x.title;$("#draftType").value=x.type;$("#draftSubject").value=x.subject||"";$("#draftBody").value=x.body||"";$("#draftCount").textContent=$("#draftBody").value.length+" / 12000";$("#saveDraft").textContent="変更を保存";$("#libraryEditor").scrollIntoView({behavior:"smooth",block:"start"})}
 function printItem(id){const x=list(KEYS.library).find(a=>a.id===id);if(!x)return;const w=window.open("","_blank");if(!w){alert("印刷画面を開けません。ポップアップ設定を確認してください。");return}w.document.write('<!doctype html><html lang="ja"><meta charset="utf-8"><title>'+esc(x.title)+'</title><style>body{font-family:Arial,sans-serif;color:#222;max-width:850px;margin:40px auto;padding:0 24px}h1{font-size:26px}small{color:#666}pre{white-space:pre-wrap;font:15px/1.9 Arial,sans-serif;margin-top:28px}@media print{body{margin:15mm auto}}</style><h1>'+esc(x.title)+'</h1><small>'+esc(x.subject||"")+' / '+esc(kindLabels[x.type]||"")+'</small><pre>'+esc(x.body||"")+'</pre><script>window.onload=()=>window.print()<\/script></html>');w.document.close()}
+function renderDeskOverview(){const tasks=list(KEYS.tasks),library=list(KEYS.library),events=list(KEYS.events),notices=list(KEYS.notices);const put=(id,value)=>{const el=$("#"+id);if(el)el.textContent=String(value)};put("deskTaskCount",tasks.filter(x=>!x.done).length);put("deskLibraryCount",library.length);put("deskEventCount",events.length);put("deskNoticeCount",notices.length)}
 function renderRecent(){const el=$("#recentModules");if(!el)return;const a=list(KEYS.recent);el.innerHTML=a.length?a.filter(x=>x.key!=="home").slice(0,4).map(x=>'<button data-go="'+esc(x.key)+'"><span>'+esc(x.title)+'</span><small>→</small></button>').join("")||'<span>機能を開くと、ここに履歴が表示されます。</span>':'<span>機能を開くと、ここに履歴が表示されます。</span>'}
 function renderSummary(){const el=$("#librarySummary");if(!el)return;const a=list(KEYS.library).sort((x,y)=>(y.updated||0)-(x.updated||0)).slice(0,2);el.innerHTML=a.length?a.map(x=>'<button class="summary-file" data-open-item="'+esc(x.id)+'"><span>▤</span><b>'+esc(x.title)+'</b><small>'+esc(kindLabels[x.type]||"")+'</small></button>').join("")+'<button data-open-module="library">ライブラリを開く →</button>':'<span>資料を作成して、ここから再利用できます。</span><button data-open-module="library">ライブラリを開く →</button>'}
 function timerMarkup(){return '<div class="timer-app"><div class="timer-app-label">CLASSROOM TIMER</div><div id="timerDisplay" class="timer-display">10:00</div><div class="timer-presets">'+[5,10,15,20,30,45].map(n=>'<button data-minutes="'+n+'">'+n+'分</button>').join("")+'</div><label>時間（分）<input id="timerMinutes" type="number" min="1" max="180" value="10"></label><div class="timer-actions"><button id="timerStart" class="primary-action">スタート</button><button id="timerPause" class="quiet-action">一時停止</button><button id="timerReset" class="quiet-action">リセット</button></div><p id="timerStatus">準備完了。プリセットまたは時間を設定してください。</p></div>'}
@@ -129,18 +130,18 @@ function init(){
  $("#prepDate").textContent=new Intl.DateTimeFormat("ja-JP",{month:"long",day:"numeric",weekday:"short"}).format(new Date());
  const tasks=list(KEYS.tasks),taskList=$("#taskList"),taskInput=$("#taskInput");
  function renderTasks(){taskList.innerHTML=tasks.map((t,i)=>'<li><label><input type="checkbox" data-task="'+i+'" '+(t.done?"checked":"")+'><span>'+esc(t.text)+'</span></label><button class="task-remove" data-remove-task="'+i+'">削除</button></li>').join("");$("#taskProgress").textContent=tasks.filter(t=>t.done).length+" / "+tasks.length+" 完了";$("#taskEmpty").hidden=tasks.length>0}
- function saveTasks(){write(KEYS.tasks,tasks);renderTasks()}
+ function saveTasks(){write(KEYS.tasks,tasks);renderTasks();renderDeskOverview()}
  $("#addTask").onclick=()=>{const v=taskInput.value.trim();if(!v)return;tasks.push({text:v,done:false});taskInput.value="";saveTasks()};
  taskInput.onkeydown=e=>{if(e.key==="Enter")$("#addTask").click()};
  taskList.addEventListener("change",e=>{const i=Number(e.target.dataset.task);if(e.target.matches("[data-task]")&&tasks[i]){tasks[i].done=e.target.checked;saveTasks()}});
  taskList.addEventListener("click",e=>{const b=e.target.closest("[data-remove-task]");if(b){tasks.splice(Number(b.dataset.removeTask),1);saveTasks()}});
- renderTasks();
+ renderTasks();renderDeskOverview();
  const memo=$("#lessonMemo");try{memo.value=localStorage.getItem(KEYS.memo)||""}catch(e){memo.value=""}
  const countMemo=()=>$("#memoCount").textContent=memo.value.length+" / 1800";countMemo();
  let memoDelay;memo.addEventListener("input",()=>{countMemo();$("#memoState").textContent="保存中…";clearTimeout(memoDelay);memoDelay=setTimeout(()=>{try{localStorage.setItem(KEYS.memo,memo.value);$("#memoState").textContent="保存済み"}catch(e){$("#memoState").textContent="保存できません"}},300)});
  const slots=[...document.querySelectorAll("#scheduleList input")],stored=list(KEYS.periods);slots.forEach((x,i)=>x.value=stored[i]||"");
  let slotDelay;slots.forEach(x=>x.addEventListener("input",()=>{clearTimeout(slotDelay);$("#scheduleState").textContent="保存中…";slotDelay=setTimeout(()=>{$("#scheduleState").textContent=write(KEYS.periods,slots.map(y=>y.value))?"保存済み":"保存できません"},250)}));
- $("#version").textContent="v0.18.0";
+ $("#version").textContent="v0.19.0";
 }
 document.addEventListener("click",e=>{
  const nav=e.target.closest("[data-view]");if(nav){show(nav.dataset.view);return}
