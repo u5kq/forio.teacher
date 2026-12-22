@@ -32,3 +32,15 @@ body:not(.display-only) .primary{background:#8298d1;color:#fff}
 body:not(.display-only) .primary:hover{background:#6e85c0}
 body:not(.display-only) .secondary{background:#f3f0fb;border-color:#e3def2;color:#58678d}
 body:not(.display-only) input,body:not(.display-only) textarea,body:not(.display-only) select{border-color:#e6e3ee;border-radius:8px}
+
+/* v0.14.1 — monochrome board controls; projected board remains pure white */
+body:not(.display-only){background:#fff;color:#17191d}
+body:not(.display-only) .control-top{background:#fff;border-color:#e7e8eb}
+body:not(.display-only) .wordmark{color:#17191d}
+body:not(.display-only) .control-intro{background:#fff;border:1px solid #e7e8eb;border-left:4px solid #a9cfe0;color:#17191d}
+body:not(.display-only) .editor,body:not(.display-only) .tools{background:#fff;border-color:#e7e8eb;box-shadow:none}
+body:not(.display-only) .primary{background:#22252b;color:#fff}
+body:not(.display-only) .primary:hover{background:#08090b}
+body:not(.display-only) .secondary{background:#fff;border-color:#e1e2e5;color:#33373e}
+body:not(.display-only) input,body:not(.display-only) textarea,body:not(.display-only) select{background:#fff;color:#17191d;border-color:#e1e2e5}
+body.display-only{background:#fff!important;color:#111!important}
