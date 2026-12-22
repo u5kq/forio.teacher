@@ -49,3 +49,20 @@ body.display-only{background:#fff!important;color:#111!important}
 body:not(.display-only){font-family:"Noto Sans JP","Hiragino Kaku Gothic ProN","Yu Gothic",Meiryo,sans-serif}
 body:not(.display-only) h1,body:not(.display-only) h2,body:not(.display-only) h3{font-family:"Klee One","Noto Sans JP",sans-serif;font-weight:600}
 body.display-only{font-family:"Noto Sans JP","Hiragino Kaku Gothic ProN","Yu Gothic",Meiryo,sans-serif}
+
+/* v0.15.0 — balanced DIGITAL BOARD control layout */
+body:not(.display-only){background:#fff;color:#17191d;font-family:"Noto Sans JP","Hiragino Kaku Gothic ProN","Yu Gothic",Meiryo,sans-serif}
+.control-shell{max-width:1120px;margin:0 auto;padding:28px clamp(18px,4vw,48px)}
+.control-top{height:48px;display:flex;align-items:center;border-bottom:1px solid #e7e8eb}
+.control-intro{padding:36px 0 24px;background:transparent!important;border:0!important;border-bottom:1px solid #e7e8eb!important;border-radius:0!important}
+.control-intro h1{font-family:"Klee One","Noto Sans JP",sans-serif;font-size:28px;font-weight:600;letter-spacing:0}
+.control-grid{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(280px,.8fr);gap:16px;align-items:start;margin-top:22px}
+.editor,.tools{padding:20px;background:#fff;border:1px solid #e7e8eb;border-radius:6px;box-shadow:none}
+.field{margin-bottom:17px}
+.field label{font-size:11px;color:#555a63}
+body:not(.display-only) input,body:not(.display-only) textarea,body:not(.display-only) select{border:1px solid #e1e2e5;border-radius:4px;background:#fff}
+body:not(.display-only) .primary{background:#22252b;border:1px solid #22252b;border-radius:4px;color:#fff}
+body:not(.display-only) .secondary{background:#fff;border:1px solid #e1e2e5;border-radius:4px;color:#33373e}
+.mini-board{border:1px solid #e7e8eb;border-radius:4px;background:#fafafa}
+.control-footer{margin-top:24px;padding-top:14px;border-top:1px solid #e7e8eb}
+@media(max-width:760px){.control-grid{grid-template-columns:1fr}.tools{order:0}}
