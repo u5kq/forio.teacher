@@ -1844,3 +1844,45 @@ main{display:block!important;min-height:0!important}
 .network-wifi-state{display:grid;gap:7px;padding:13px;border-radius:9px;background:#f5f8f4;font-size:11px;color:#66766b}
 .network-wifi-state b{color:#405548}
 @media(max-width:760px){#detail.content:not(.hidden){padding:14px 16px 32px!important}.network-steps{grid-template-columns:1fr}.network-receive,.network-wifi-note{grid-template-columns:1fr}.network-receive>p{grid-column:auto}}
+
+
+/* Final layout authority — keep module content at the top of the workspace. */
+main{display:block!important;min-height:0!important}
+#home.content:not(.hidden){
+ display:block!important;position:relative!important;inset:auto!important;
+ width:100%!important;max-width:1500px!important;min-height:0!important;height:auto!important;
+ margin:0 auto!important;padding:clamp(18px,2.2vw,28px) var(--page-gutter,clamp(16px,3vw,42px)) 42px!important;
+ transform:none!important;animation:none!important;flex:none!important
+}
+#detail.content:not(.hidden){
+ display:block!important;position:relative!important;inset:auto!important;
+ width:100%!important;max-width:1500px!important;min-height:0!important;height:auto!important;
+ margin:0 auto!important;padding:18px var(--page-gutter,clamp(16px,3vw,42px)) 42px!important;
+ transform:none!important;animation:none!important;flex:none!important;align-self:stretch!important
+}
+#detail>#back{
+ display:inline-flex!important;position:static!important;float:none!important;
+ width:max-content!important;max-width:100%!important;margin:0 0 12px!important;
+ padding:7px 10px!important;line-height:1.5!important
+}
+#detail>#eyebrow{
+ display:block!important;width:auto!important;max-width:none!important;
+ margin:0 0 5px!important;padding:0!important;background:transparent!important;
+ border:0!important;border-radius:0!important;line-height:1.4!important
+}
+#detail>#title{display:block!important;margin:0 0 5px!important;padding:0!important;line-height:1.35!important}
+#detail>#lead{display:block!important;max-width:850px!important;margin:0!important;padding:0!important;line-height:1.7!important}
+#detail>.panel{
+ display:block!important;position:static!important;float:none!important;clear:both!important;
+ width:100%!important;max-width:none!important;min-width:0!important;min-height:0!important;height:auto!important;
+ margin:16px 0 0!important;padding:clamp(15px,2vw,24px)!important;
+ transform:none!important;overflow:visible!important
+}
+#detail .panel>.page-workspace,#detail .staffdesk-shell{width:100%!important;max-width:1440px!important;margin:0 auto!important;padding-top:0!important}
+#detail .page-workspace .workbench{align-content:start;align-items:start}
+#detail .page-workspace .workbench>*{align-self:start;min-height:0}
+@media(max-width:760px){
+ #home.content:not(.hidden),#detail.content:not(.hidden){padding:14px 15px 30px!important}
+ #detail>.back{margin-bottom:10px!important}
+ #detail>.panel{margin-top:13px!important;padding:14px!important}
+}
