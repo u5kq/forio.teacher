@@ -6,3 +6,9 @@
 
 /* v0.5.0 — simplify labels and improve small-screen work area */
 @media(max-width:650px){.studio-head{padding:0 10px}.head-actions{gap:5px}.head-actions button,.head-actions a{padding:7px 8px;font-size:10px}.head-actions #saveState{display:none}.toolbar{padding:7px;gap:7px}.tool-group{gap:5px}.tool-group label{font-size:9px}.tool-group button{font-size:10px;padding:6px}.rail{width:42px}.tool{width:30px;height:30px}.canvas-wrap{padding:10px 6px}.pagebar{padding:7px}.inspector{overflow:auto}}
+
+/* v0.13.0 brand alignment */
+:root{--deep:#263c72;--deep2:#202e5a;--gold:#e5a17f}
+.studio-head{background:var(--deep2)}
+.tool.active{background:var(--deep)}
+.head-actions button:first-of-type{background:#e58b65;border-color:#e58b65;color:#202e5a}
