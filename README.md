@@ -30,6 +30,7 @@ The navigation is organized around teacher tasks rather than technical subsystem
 - My Library: local draft creation, editing, duplication, search, print, and JSON export.
 - Command palette: Ctrl/Cmd+K quick actions and module navigation.
 - Local backup/restore: browser-local tasks, notes, schedule and library data.
+- Classroom timer, personal schedule and local notice drafts.
 
 
 | Module | Purpose | Status |
