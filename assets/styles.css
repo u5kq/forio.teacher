@@ -884,7 +884,7 @@ main{width:auto}
 /* v0.17.1 — viewport-safe layout across every workspace */
 html,body{max-width:100%;overflow-x:clip}
 .shell,main,.content,#detail,.panel{min-width:0}
-main{width:auto;margin-left:248px}
+main{width:auto;margin-left:var(--sidebar-width,258px)}
 .content,footer{width:100%;min-width:0}
 #detail.content{width:100%;max-width:var(--content-width,920px);min-height:0;overflow:visible}
 #detail .panel{width:100%;min-width:0;overflow:visible}
