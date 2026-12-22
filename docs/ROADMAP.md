@@ -1,4 +1,12 @@
-# Product roadmap\n\n## Full workspace architecture (v0.9.0)\n- [x] Navigation grouped by five teacher workflows plus system settings\n- [x] Individual module routes for materials, tests, answers, lesson plans, lesson flow, board, sharing, timer, QR, class roster, attendance, submissions, grading, announcements, teacher files, calendar, shared board, network, documents, data, routines and AI writing\n- [x] Network sharing and settings information architecture\n- [ ] Implement secure cloud identity, device pairing and multi-user synchronization\n- [ ] Implement each authoring and management workflow with shared data model\n\nProduct direction and research basis: [PRODUCT-STRATEGY.md](PRODUCT-STRATEGY.md).
+# Product roadmap
+
+## Display and navigation refinements (v0.10.0)
+- [x] Remove duplicate network-sharing navigation entry.
+- [x] Make DIGITAL BOARD display a clean content-only screen: no app header, logo, navigation, controls, clock, timer or connection status.
+- [x] Prioritize board text and teacher-authored material image on the full display surface.
+- [ ] Add true cross-device display pairing and realtime delivery.
+- [ ] Add display-safe fallback, reconnect indicator in teacher control (not on the board), and remote screen lock.
+\n\n## Full workspace architecture (v0.9.0)\n- [x] Navigation grouped by five teacher workflows plus system settings\n- [x] Individual module routes for materials, tests, answers, lesson plans, lesson flow, board, sharing, timer, QR, class roster, attendance, submissions, grading, announcements, teacher files, calendar, shared board, network, documents, data, routines and AI writing\n- [x] Network sharing and settings information architecture\n- [ ] Implement secure cloud identity, device pairing and multi-user synchronization\n- [ ] Implement each authoring and management workflow with shared data model\n\nProduct direction and research basis: [PRODUCT-STRATEGY.md](PRODUCT-STRATEGY.md).
 
 ## Identity and interface\n- [x] Simplified home: daily desk + four primary shortcuts, decorative/duplicated blocks removed
 - [x] Original application icon and web manifest
