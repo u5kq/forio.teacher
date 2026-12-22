@@ -1,41 +1,43 @@
 # Product roadmap
 
-Items are plans, not completed functionality. Mark complete only after implementation and verification.
+## Identity and interface
+- [x] Original application icon and web manifest
+- [x] Independent color system and BOARD STUDIO visual identity
+- [ ] Full design-system coverage across every module
+- [ ] Accessibility and responsive QA across target devices
 
-## Phase 0 — Foundation
-- [x] Public repository and main branch
-- [x] Responsive dashboard prototype
-- [x] Shared navigation and module placeholders
-- [x] Footer version and release history
-- [x] Initial privacy and architecture notes
+## DIGITAL BOARD
+- [x] Dedicated classroom display view
+- [x] Teacher control prototype
+- [x] BOARD STUDIO with pen, marker, eraser, text and basic shapes
+- [x] Image placement and PDF preview
+- [x] Multiple pages, undo/redo and local lesson library
+- [x] Fullscreen control
+- [ ] QR pairing with expiring/revocable classroom session
+- [ ] Cross-device and cross-network realtime synchronization
+- [ ] Secure cloud persistence and reconnect handling
+- [ ] Remote page control and display status
+- [ ] Graph/table authoring and richer shape controls
+- [ ] PDF page import and annotation layer
 
-## Phase 1 — DIGITAL BOARD MVP
-- [x] Dedicated classroom display view (initial prototype)
-- [x] Teacher control view (initial prototype)
-- [ ] Pairing with revocable classroom code / QR
-- [x] Same-browser tab synchronization (prototype only)
-- [ ] Cross-device realtime synchronization
-- [ ] Fullscreen and reconnect behavior
-- [ ] Device/browser compatibility tests
-
-## Phase 2 — Teaching tools
+## Teaching tools
 - [ ] Materials and worksheet editor
 - [ ] Test and answer-key builder
 - [ ] PDF export and print preview
 - [ ] Reusable templates and asset library
 
-## Phase 3 — Classroom operations
+## Classroom operations
 - [ ] Timetable and lesson planning
 - [ ] Class tools and seating charts
 - [ ] Assignment / submission workflow
 - [ ] Aggregation and reporting tools
 
-## Phase 4 — Staff workspace
+## Staff workspace
 - [ ] Notices and shared documents
 - [ ] Meeting notes and task tracking
 - [ ] Role-aware collaboration
 
-## Phase 5 — Secure connected platform
+## Secure connected platform
 - [ ] Authentication and permissions
 - [ ] Secure persistence and backup
 - [ ] Realtime collaboration
@@ -43,4 +45,4 @@ Items are plans, not completed functionality. Mark complete only after implement
 - [ ] AI-assisted workflows with safe data boundaries
 
 ## Release discipline
-Every release updates the app version, footer history, and changelog. Test on intended devices before marking features complete.
+Each release updates the footer version, newest-first changelog and roadmap. Mark features complete only after implementation and verification.
