@@ -196,3 +196,21 @@ html,body{width:100%;max-width:100%;overflow-x:hidden}
 .lesson-list{display:grid;gap:8px;margin:10px 0}
 .lesson-item{padding:10px;border:1px solid #e8ece7;border-radius:7px;background:#fff}
 @media(max-width:560px){.toolbar{padding:8px;gap:7px}.tool-group{gap:5px}.canvas-wrap{padding:8px}.inspector{padding:14px}}
+
+/* v0.29.0 — studio workbench refinement */
+.studio-head{box-shadow:0 1px 0 rgba(24,38,30,.05);position:relative;z-index:15}
+.studio{transition:grid-template-columns .26s cubic-bezier(.2,.75,.25,1),background .2s ease}
+.rail{gap:7px}
+.tool{transition:background .16s ease,color .16s ease,transform .16s ease,box-shadow .16s ease}
+.tool:hover{transform:translateY(-1px)}
+.tool:active{transform:scale(.94)}
+.tool.active{box-shadow:inset 0 0 0 1px rgba(49,92,80,.16)}
+.work-area{display:grid;grid-template-rows:auto minmax(0,1fr) auto;min-height:0}
+.toolbar{position:relative;z-index:4;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;border-bottom:1px solid #e7ebe7;background:#fff}
+.tool-group{align-items:center}
+.canvas-wrap{min-height:0;overscroll-behavior:contain}
+.paper{transition:box-shadow .2s ease,transform .2s ease}
+.inspector{transition:transform .24s cubic-bezier(.2,.75,.25,1),opacity .2s ease;overscroll-behavior:contain}
+@media(max-width:1024px){.inspector{transform:translateX(105%);opacity:0;pointer-events:none;display:block!important}.studio.inspector-open .inspector{transform:translateX(0);opacity:1;pointer-events:auto}.studio.inspector-open:after{content:"";position:fixed;inset:56px 0 0;background:rgba(20,30,24,.16);z-index:7;pointer-events:none}.inspector{z-index:8}}
+@media(max-width:560px){.studio-head{gap:7px}.head-actions button{min-height:34px}.toolbar{align-content:flex-start}.canvas-wrap{align-content:start}.paper{border-radius:5px}}
+@media(prefers-reduced-motion:reduce){.studio,.tool,.paper,.inspector{transition:none!important}}
