@@ -4,7 +4,7 @@
 
 forio.teacher は、授業づくり・教材制作・教室運営・校内業務を支援する総合プラットフォームです。
 
-- Current version: **v0.1.0**
+- Current version: **v0.2.0**
 - Stage: Initial prototype / foundation
 - Repository: Public / `main`
 
@@ -20,7 +20,7 @@ forio.teacher は、授業づくり・教材制作・教室運営・校内業務
 | Module | Purpose | Status |
 |---|---|---|
 | Dashboard | 今日の業務・ショートカット | Prototype |
-| DIGITAL BOARD | TV display and teacher control | Planned |
+| DIGITAL BOARD | TV display and teacher control | Initial prototype |
 | Materials | Worksheets and teaching materials | Planned |
 | Tests | Tests, answer keys and explanations | Planned |
 | Classes | Class and classroom operations | Planned |
@@ -29,7 +29,7 @@ forio.teacher は、授業づくり・教材制作・教室運営・校内業務
 | AI support | Drafting and routine-work assistance | Planned |
 
 ## Getting started
-This is a static front-end prototype. Authentication, server, database, realtime sync and real student-data storage are not included. Open `index.html` in a modern browser or serve the repository root with a static web server.
+The DIGITAL BOARD prototype syncs between tabs in the same browser profile using local browser storage. Cross-device / cross-network realtime sync, authentication, server database and real student-data storage are not included. Open `index.html` in a modern browser or serve the repository root with a static web server.
 
 ## Structure
 ```
