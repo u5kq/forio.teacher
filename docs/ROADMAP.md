@@ -29,7 +29,7 @@
 - [ ] Reusable templates and asset library
 
 ## Classroom operations
-- [ ] Timetable and lesson planning
+- [x] Simple daily timetable entry (browser-local prototype)\n- [ ] Weekly timetable, recurring periods and calendar view
 - [ ] Class tools and seating charts
 - [ ] Assignment / submission workflow
 - [ ] Aggregation and reporting tools
