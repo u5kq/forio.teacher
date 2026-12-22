@@ -53,3 +53,22 @@ body{font-family:"Noto Sans JP","Hiragino Kaku Gothic ProN","Yu Gothic",Meiryo,s
 .studio-head .brand img{width:29px;height:29px;object-fit:contain;border-radius:7px}
 h1,h2,h3,.inspector h3{font-family:"Klee One","Noto Sans JP",sans-serif;font-weight:600}
 button,input,textarea,select{font-family:"Noto Sans JP","Hiragino Kaku Gothic ProN","Yu Gothic",Meiryo,sans-serif}
+
+/* v0.15.0 — balanced studio workspace */
+.studio-head{height:54px;padding:0 18px;background:#fff;color:#17191d;border-bottom:1px solid #e7e8eb}
+.studio-head .brand{font-family:"Klee One","Noto Sans JP",sans-serif;font-size:14px}
+.studio{height:calc(100dvh - 54px);display:grid;grid-template-columns:48px minmax(0,1fr) 260px;background:#f6f6f7}
+.rail{width:48px;gap:5px;padding:10px 6px;background:#fff;border-right:1px solid #e7e8eb}
+.tool{width:34px;height:34px;border-radius:5px}
+.tool.active{background:#f0edf8;border:1px solid #ded6ef;box-shadow:none}
+.work-area{min-width:0;min-height:0;display:grid;grid-template-rows:auto minmax(0,1fr) auto}
+.toolbar{min-height:46px;padding:6px 10px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;background:#fff;border-bottom:1px solid #e7e8eb}
+.tool-group{display:flex;align-items:center;gap:7px}
+.canvas-wrap{min-height:0;display:grid;place-items:center;padding:24px;background:#f3f3f4;overflow:auto}
+.paper{width:min(100%,1100px);aspect-ratio:16/9;background:#fff;box-shadow:0 2px 12px #17191d12}
+.canvas-wrap canvas{width:100%;height:100%;display:block}
+.pagebar{min-height:48px;padding:6px 12px;background:#fff;border-top:1px solid #e7e8eb}
+.inspector{width:260px;overflow-y:auto;padding:18px 16px;background:#fff;border-left:1px solid #e7e8eb}
+.inspect-section{padding:0 0 18px;margin:0 0 18px;border-bottom:1px solid #ededee}
+.inspect-section h2,.inspect-section h3{font-family:"Klee One","Noto Sans JP",sans-serif;font-weight:600;color:#202329}
+@media(max-width:850px){.studio{grid-template-columns:42px minmax(0,1fr)}.inspector{width:min(310px,88vw)}.canvas-wrap{padding:12px}}
