@@ -1800,3 +1800,17 @@ html,body{max-width:100%;overflow-x:clip}
  .catalog-grid{grid-template-columns:minmax(0,1fr)}
  .desk-overview-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
+
+
+/* v0.34.0 — deterministic top alignment and overflow containment */
+#home.content:not(.hidden),#detail.content:not(.hidden){display:block!important;position:relative;inset:auto;align-self:stretch;justify-self:stretch;transform:none!important}
+#home.content:not(.hidden){padding-top:22px!important;margin-top:0!important}
+#detail.content:not(.hidden){padding-top:16px!important;margin-top:0!important;min-height:0!important}
+#detail>.back{display:inline-flex;align-items:center;min-height:34px;margin:0 0 10px!important}
+#detail>#eyebrow{margin:0 0 4px!important;line-height:1.4}
+#detail>#title{margin:0 0 4px!important;line-height:1.35}
+#detail>#lead{margin:0!important;line-height:1.65}
+#detail>.panel{margin-top:14px!important}
+#detail .panel>*{min-width:0}
+#detail .page-workspace{margin-top:0!important}
+@media(max-width:760px){#home.content:not(.hidden){padding-top:16px!important}#detail.content:not(.hidden){padding-top:12px!important}}
