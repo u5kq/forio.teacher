@@ -102,3 +102,49 @@ footer{padding-top:24px}
 
 /* v0.10.0: calmer home; full catalogue remains available from navigation and search */
 .content>.hero,.content>.all-tools,.content>.catalog{display:none!important}
+
+/* v0.11.0 — colorful, calm and consistent workspace system */
+:root{
+ --ink:#283342;--muted:#788395;--line:#e7e9ef;--paper:#f7f8fc;--olive:#426cbd;
+ --plan:#547cdb;--plan-bg:#edf2ff;--create:#e58b65;--create-bg:#fff0e9;
+ --test:#8b78c8;--test-bg:#f2effb;--class:#399b8b;--class-bg:#e9f6f2;
+ --share:#d5a33f;--share-bg:#fff7e6;--ai:#d66f91;--ai-bg:#fff0f4;
+ --board:#5596bd;--board-bg:#edf6fb;--tools:#7b9c68;--tools-bg:#f0f6eb;
+}
+body{background:var(--paper);color:var(--ink)}
+.sidebar{background:#fff}
+.brand{color:#29364a}
+nav button{transition:background .18s ease,color .18s ease,transform .18s ease}
+nav button:hover{transform:translateX(2px)}
+nav button[data-view="materials"],nav button[data-view="lessonplan"],nav button[data-view="lessonrun"]{--nav-accent:var(--plan);--nav-bg:var(--plan-bg)}
+nav button[data-view="tests"],nav button[data-view="answers"]{--nav-accent:var(--test);--nav-bg:var(--test-bg)}
+nav button[data-view="board"],nav button[data-view="shareboard"],nav button[data-view="timer"],nav button[data-view="qr"]{--nav-accent:var(--board);--nav-bg:var(--board-bg)}
+nav button[data-view="roster"],nav button[data-view="attendance"],nav button[data-view="submissions"],nav button[data-view="grading"]{--nav-accent:var(--class);--nav-bg:var(--class-bg)}
+nav button[data-view="announcements"],nav button[data-view="teacherfiles"],nav button[data-view="schedule"],nav button[data-view="sharedboard"],nav button[data-view="network"]{--nav-accent:var(--share);--nav-bg:var(--share-bg)}
+nav button[data-view="documents"],nav button[data-view="data"],nav button[data-view="routine"]{--nav-accent:var(--tools);--nav-bg:var(--tools-bg)}
+nav button[data-view="ai"]{--nav-accent:var(--ai);--nav-bg:var(--ai-bg)}
+nav button.active{background:var(--nav-bg,#edf2ff);color:var(--nav-accent,#426cbd);font-weight:700;box-shadow:inset 3px 0 0 var(--nav-accent,#426cbd)}
+nav button:hover:not(.active){background:var(--nav-bg,#f1f3f7);color:var(--nav-accent,#426cbd)}
+.prep-desk{background:linear-gradient(135deg,#f0f4ff 0%,#fff5ef 48%,#f0f8f4 100%);border:1px solid #e8ebf2;border-radius:18px;padding:22px}
+.prep-card{border:1px solid #e8eaf0;border-radius:14px;box-shadow:0 5px 20px #34445b08}
+.prep-card:nth-child(1){border-top:3px solid var(--plan)}
+.memo-card{border-top:3px solid var(--ai)}
+.timetable-card{border-top:3px solid var(--class)}
+.prep-card button,.task-entry button{background:var(--plan);border-radius:9px}
+.task-list li{border-radius:9px}
+.cards button{border-radius:14px;transition:transform .2s ease,box-shadow .2s ease,border-color .2s ease}
+.cards button:hover,.catalog-item:hover{transform:translateY(-2px);box-shadow:0 10px 26px #34445b12}
+.cards button:nth-child(1) i{background:var(--board-bg);color:var(--board)}
+.cards button:nth-child(2) i{background:var(--create-bg);color:var(--create)}
+.cards button:nth-child(3) i{background:var(--test-bg);color:var(--test)}
+.cards button:nth-child(4) i{background:var(--share-bg);color:var(--share)}
+.catalog-item{border-radius:12px}
+.catalog-item:nth-child(4n+1) .catalog-icon{background:var(--plan-bg);color:var(--plan)}
+.catalog-item:nth-child(4n+2) .catalog-icon{background:var(--create-bg);color:var(--create)}
+.catalog-item:nth-child(4n+3) .catalog-icon{background:var(--test-bg);color:var(--test)}
+.catalog-item:nth-child(4n) .catalog-icon{background:var(--class-bg);color:var(--class)}
+.top{box-shadow:0 3px 16px #34445b05}
+.workspace-search:focus-within{outline:2px solid #9bb4ef;outline-offset:2px}
+input:focus,textarea:focus,select:focus,button:focus-visible{outline-color:#7397e5}
+footer{color:#667184}
+@media(max-width:760px){.prep-desk{padding:14px;border-radius:14px}}
