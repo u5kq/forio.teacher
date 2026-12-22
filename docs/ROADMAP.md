@@ -1,4 +1,4 @@
-# Product roadmap\n\nProduct direction and research basis: [PRODUCT-STRATEGY.md](PRODUCT-STRATEGY.md).
+# Product roadmap\n\n## Full workspace architecture (v0.9.0)\n- [x] Navigation grouped by five teacher workflows plus system settings\n- [x] Individual module routes for materials, tests, answers, lesson plans, lesson flow, board, sharing, timer, QR, class roster, attendance, submissions, grading, announcements, teacher files, calendar, shared board, network, documents, data, routines and AI writing\n- [x] Network sharing and settings information architecture\n- [ ] Implement secure cloud identity, device pairing and multi-user synchronization\n- [ ] Implement each authoring and management workflow with shared data model\n\nProduct direction and research basis: [PRODUCT-STRATEGY.md](PRODUCT-STRATEGY.md).
 
 ## Identity and interface\n- [x] Simplified home: daily desk + four primary shortcuts, decorative/duplicated blocks removed
 - [x] Original application icon and web manifest
