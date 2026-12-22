@@ -879,3 +879,68 @@ main{width:auto}
  .schedule-list{grid-template-columns:minmax(0,1fr)}
  .top-actions{min-width:0}
 }
+
+
+/* v0.17.1 — viewport-safe layout across every workspace */
+html,body{max-width:100%;overflow-x:clip}
+.shell,main,.content,#detail,.panel{min-width:0}
+main{width:auto;margin-left:248px}
+.content,footer{width:100%;min-width:0}
+#detail.content{width:100%;max-width:var(--content-width,920px);min-height:0;overflow:visible}
+#detail .panel{width:100%;min-width:0;overflow:visible}
+#detail .panel>*{min-width:0;max-width:100%}
+.feature-grid,.settings-list,.related-links,.module-actions,.library-layout,.library-toolbar,.library-controls{min-width:0;max-width:100%}
+.feature-grid article,.related-links>*{min-width:0;overflow-wrap:anywhere}
+.module-actions>*{min-width:0}
+.library-editor,.library-list-panel,.library-items,.library-item{min-width:0;max-width:100%}
+.library-item h4,.library-item p,.library-preview,.related-saved-item>*{min-width:0;overflow-wrap:anywhere}
+.event-item,.notice-item{min-width:0;max-width:100%;overflow-wrap:anywhere}
+.panel input,.panel textarea,.panel select,.panel button{max-width:100%}
+@media(min-width:851px) and (max-width:1100px){
+ .sidebar{width:230px}
+ main{margin-left:230px}
+ .top{padding-left:18px;padding-right:18px;gap:10px}
+ .local{display:none}
+ .content,footer{padding-left:22px;padding-right:22px}
+}
+@media(max-width:850px){
+ .sidebar{width:min(290px,86vw);transform:translateX(-102%);transition:transform .22s ease;box-shadow:none}
+ .sidebar.open{transform:translateX(0);box-shadow:12px 0 40px #17191d24}
+ main{width:100%;margin-left:0}
+ .menu{display:inline-grid;place-items:center;flex:0 0 34px;width:34px;height:34px;margin:0}
+ .top{height:56px;min-height:56px;padding:0 14px;gap:9px}
+ .top>div:first-of-type{display:none}
+ .workspace-search{flex:1 1 90px;width:auto;min-width:0;max-width:none;margin:0}
+ .top-actions{display:flex;flex:0 0 auto;gap:4px}
+ .top-action{flex:0 0 31px;min-width:31px;width:31px;height:31px}
+ .top-actions .install-action{display:none}
+ .local{display:none}
+ .content,footer{width:100%;padding:25px 18px}
+ #detail.content{max-width:none;padding:25px 18px}
+ .prep-grid,.home-extra,.feature-grid,.library-layout{grid-template-columns:minmax(0,1fr)}
+ .catalog-grid{grid-template-columns:minmax(0,1fr)}
+ .library-list-panel{order:1}
+}
+@media(max-width:480px){
+ .top{padding:0 10px;gap:7px}
+ .workspace-search{height:32px;padding:0 7px}
+ .top-actions{gap:3px}
+ .top-action{flex-basis:29px;min-width:29px;width:29px;height:29px;padding:0}
+ .welcome h1{font-size:clamp(20px,6vw,24px);overflow-wrap:anywhere}
+ .content,footer,#detail.content{padding-left:13px;padding-right:13px}
+ .panel,#detail .panel{padding:14px}
+ .cards{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .cards button{min-width:0;overflow-wrap:anywhere}
+ .section{gap:10px;align-items:flex-start}
+ .section>span{max-width:45%;overflow-wrap:anywhere}
+ .editor-two{grid-template-columns:minmax(0,1fr)}
+ .library-controls{display:grid;grid-template-columns:minmax(0,1fr)}
+ .editor-foot,.library-bottom-actions{gap:8px;flex-wrap:wrap}
+ .event-item{grid-template-columns:minmax(0,1fr) auto}
+}
+@media(max-width:350px){
+ .top-actions .top-action:nth-child(2){display:none}
+ .top{gap:5px}
+ .workspace-search{min-width:70px}
+ .cards{grid-template-columns:minmax(0,1fr)}
+}
