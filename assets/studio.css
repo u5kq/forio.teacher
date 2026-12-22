@@ -46,3 +46,10 @@ body,.studio{background:#fff;color:#17191d}
 .canvas-wrap canvas{box-shadow:0 8px 28px #00000012}
 .inspector h3,.inspect-section small{color:#34383f}
 input,textarea,select{background:#fff;color:#17191d;border-color:#e1e2e5}
+
+/* v0.14.2 — shared minimal typography */
+body{font-family:"Noto Sans JP","Hiragino Kaku Gothic ProN","Yu Gothic",Meiryo,sans-serif}
+.studio-head .brand{font-family:"Klee One","Noto Sans JP",sans-serif;font-weight:600;letter-spacing:0}
+.studio-head .brand img{width:29px;height:29px;object-fit:contain;border-radius:7px}
+h1,h2,h3,.inspector h3{font-family:"Klee One","Noto Sans JP",sans-serif;font-weight:600}
+button,input,textarea,select{font-family:"Noto Sans JP","Hiragino Kaku Gothic ProN","Yu Gothic",Meiryo,sans-serif}
