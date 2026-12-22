@@ -1,3 +1,19 @@
+## [v0.29.0] — 2026-12-22
+
+### Workspace, BOARD STUDIO & device handoff
+- Sidebar and content width use explicit expanded/collapsed geometry with synchronized transitions.
+- Sidebar toggle remains visible with accessible state and mobile overlay behavior.
+- Home dashboard spacing, typography hierarchy and responsive card gutters refined.
+- BOARD STUDIO toolbar, drawing rail, canvas and inspector transitions refined.
+- DIGITAL BOARD control surfaces receive responsive spacing and interaction feedback improvements.
+- Network sharing page now exposes JSON backup/restore as a practical cross-device handoff path.
+- Clarifies that Wi-Fi direct pairing and live cross-device sync require an authenticated signaling/sync service and are not implemented in this static preview.
+- All core HTML, CSS, JavaScript and Service Worker cache references updated to v0.29.0.
+
+### Verification
+- Source syntax and version references checked after updates.
+- GitHub Pages live rendering and physical-device testing remain unverified.
+
 ## v0.28.0 — 2026-12-22
 
 ### Adaptive layout & settings
