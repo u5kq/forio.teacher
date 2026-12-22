@@ -4,7 +4,7 @@
 
 forio.teacher は、授業づくり・教材制作・教室運営・校内業務を支援する総合プラットフォームです。
 
-- Current version: **v0.12.0**
+- Current version: **v0.13.0**
 - Stage: Initial prototype / foundation
 - Repository: Public / `main`
 
@@ -26,6 +26,11 @@ forio.teacher は、授業づくり・教材制作・教室運営・校内業務
 The navigation is organized around teacher tasks rather than technical subsystems. Planned modules are clearly labeled until implemented.
 
 ## Core modules
+
+- My Library: local draft creation, editing, duplication, search, print, and JSON export.
+- Command palette: Ctrl/Cmd+K quick actions and module navigation.
+- Local backup/restore: browser-local tasks, notes, schedule and library data.
+
 
 | Module | Purpose | Status |
 |---|---|---|
