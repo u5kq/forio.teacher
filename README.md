@@ -4,7 +4,7 @@
 
 forio.teacher は、授業づくり・教材制作・教室運営・校内業務を支援する総合プラットフォームです。
 
-- Current version: **v0.16.1**
+- Current version: **v0.17.0**
 - Stage: Interactive local-first prototype
 - Repository: Public / `main`
 
@@ -28,6 +28,7 @@ The navigation is organized around teacher tasks rather than technical subsystem
 ## Core modules
 
 - My Library: local draft creation, editing, duplication, search, print, and JSON export.
+- BOARD STUDIO lesson library: save, open, delete, and portable JSON import/export.
 - Command palette: Ctrl/Cmd+K quick actions and module navigation.
 - Local backup/restore: browser-local tasks, notes, schedule and library data.
 - Classroom timer, personal schedule and local notice drafts.
@@ -45,7 +46,7 @@ The navigation is organized around teacher tasks rather than technical subsystem
 | AI support | Drafting and routine-work assistance | Planned |
 
 ## Getting started
-BOARD STUDIO supports pen, marker, eraser, basic shapes, text, image placement, PDF preview, multiple pages, undo/redo, browser-local lesson library, mobile inspector access and keyboard shortcuts. The display can show the saved board snapshot within the same browser profile. All HTML pages display the shared current release number. QR pairing, cross-device / cross-network realtime sync, cloud storage, authentication and real student-data storage are not included. Open `index.html` in a modern browser or serve the repository root with a static web server.
+BOARD STUDIO supports pen, marker, eraser, basic shapes, text, image placement, PDF preview, multiple pages, undo/redo, browser-local lesson library, mobile inspector access and keyboard shortcuts. The display can show the saved board snapshot within the same browser profile. All HTML pages display the shared current release number. QR pairing, cross-device / cross-network realtime sync, cloud storage, authentication and real student-data storage are not included. Lesson files can be moved between devices by exporting and importing JSON files. Open `index.html` in a modern browser or serve the repository root with a static web server.
 
 ## Structure
 ```
