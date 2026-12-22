@@ -128,3 +128,12 @@ html,body{width:100%;max-width:100%;overflow-x:hidden}
 .inspector input,.inspector textarea,.inspector select{width:100%;max-width:100%;min-width:0}
 @media(max-width:1024px){.studio{grid-template-columns:44px minmax(0,1fr)}.inspector{position:fixed;z-index:8;top:54px;right:0;bottom:0;width:min(320px,88vw);max-height:calc(100dvh - 54px);overflow-y:auto}.studio-head{padding-left:12px;padding-right:12px}}
 @media(max-width:620px){.studio{grid-template-columns:40px minmax(0,1fr)}.studio-head{height:auto;min-height:50px;gap:6px}.head-actions{gap:4px}.toolbar{justify-content:flex-start}.tool-group{flex-wrap:wrap}.canvas-wrap{place-items:start center;padding:8px}.paper{width:100%;height:auto;aspect-ratio:16/9}.pagebar{flex-wrap:nowrap;justify-content:flex-start}.pagebar #pageList{max-width:45vw;overflow-x:auto}.inspector{top:50px;max-height:calc(100dvh - 50px)}}
+
+
+/* v0.17.0 — portable lesson library */
+.lesson-item{display:flex;align-items:center;gap:6px;flex-wrap:wrap;min-width:0}
+.lesson-item span{flex:1 1 100%;min-width:0;overflow-wrap:anywhere}
+.lesson-item button{flex:0 0 auto;padding:6px 8px;font-size:11px}
+.import-lesson{display:flex;align-items:center;justify-content:center;gap:8px;cursor:pointer}
+.import-lesson input{max-width:100%;min-width:0;font-size:11px}
+#exportCurrent{white-space:nowrap}
