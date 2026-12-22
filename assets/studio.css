@@ -96,3 +96,16 @@ button,input,textarea,select{font-family:"Noto Sans JP","Hiragino Kaku Gothic Pr
  .pagebar{overflow-x:auto}
  .inspector{top:50px;max-height:calc(100dvh - 50px);width:min(300px,88vw)}
 }
+
+/* v0.16.0 — consistent editing workspace */
+.studio-head{height:56px;padding:0 22px}
+.studio{grid-template-columns:50px minmax(0,1fr) 280px;background:#f6f6f7}
+.rail{width:50px;padding:12px 7px}
+.tool{width:36px;height:36px;border-radius:5px}
+.work-area{grid-template-rows:auto minmax(0,1fr) auto}
+.toolbar{padding:8px 14px;gap:10px}
+.canvas-wrap{padding:clamp(12px,2.4vw,30px);background:#f3f3f4}
+.paper{width:min(100%,1180px);box-shadow:0 2px 14px #17191d14}
+.inspector{width:280px;padding:20px 17px}
+@media(max-width:900px){.studio{grid-template-columns:44px minmax(0,1fr)}.inspector{width:min(320px,88vw)}}
+@media(max-width:620px){.studio-head{padding:0 12px}.toolbar{padding:7px 9px}.canvas-wrap{padding:8px}}
