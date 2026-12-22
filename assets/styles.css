@@ -329,3 +329,11 @@ body.compact-mode .cards button{min-height:95px;padding:10px}
 @media(max-width:900px){.library-layout{grid-template-columns:1fr}.library-list-panel{order:2}}
 @media(max-width:760px){.top-actions{gap:4px}.top-action{min-width:31px;height:31px}.home-extra{grid-template-columns:1fr}.library-toolbar{align-items:flex-start}.library-stats{grid-template-columns:repeat(2,1fr)}.library-controls{flex-direction:column}.editor-two{grid-template-columns:1fr 1fr}.library-editor,.library-list-panel{padding:13px}.command-overlay{padding-top:9vh}}
 @media(max-width:390px){.library-toolbar{display:grid}.primary-action{justify-self:start}.editor-two{grid-template-columns:1fr}.editor-foot{align-items:flex-start;flex-direction:column}.library-bottom-actions{justify-content:flex-start;flex-wrap:wrap}.command-foot{gap:7px;font-size:8px}}
+
+/* v0.13.0 interaction and contrast finishing */
+.command-result:focus-visible,.top-action:focus-visible,.primary-action:focus-visible,.quiet-action:focus-visible{outline:2px solid #7895d8;outline-offset:2px}
+.library-editor input:focus,.library-editor textarea:focus,.library-editor select:focus,.library-controls input:focus,.library-controls select:focus{outline:2px solid #9aafe3;outline-offset:1px}
+.library-item button:focus-visible{outline:2px solid #7895d8;outline-offset:2px}
+#libraryEditor{scroll-margin-top:90px}
+#libraryItems{max-height:920px;overflow:auto;padding-right:2px}
+@media(max-width:760px){#libraryItems{max-height:none}.top-actions .install-action{font-size:9px;padding:0 7px}}
