@@ -231,7 +231,7 @@ function init(){
  let memoDelay;memo.addEventListener("input",()=>{countMemo();$("#memoState").textContent="保存中…";clearTimeout(memoDelay);memoDelay=setTimeout(()=>{try{localStorage.setItem(KEYS.memo,memo.value);$("#memoState").textContent="保存済み"}catch(e){$("#memoState").textContent="保存できません"}},300)});
  const slots=[...document.querySelectorAll("#scheduleList input")],stored=list(KEYS.periods);slots.forEach((x,i)=>x.value=stored[i]||"");
  let slotDelay;slots.forEach(x=>x.addEventListener("input",()=>{clearTimeout(slotDelay);$("#scheduleState").textContent="保存中…";slotDelay=setTimeout(()=>{$("#scheduleState").textContent=write(KEYS.periods,slots.map(y=>y.value))?"保存済み":"保存できません"},250)}));
- $("#version").textContent="v0.26.0";
+ $("#version").textContent="v0.27.0";
 }
 document.addEventListener("click",e=>{
  const nav=e.target.closest("[data-view]");if(nav){show(nav.dataset.view);return}
@@ -264,7 +264,7 @@ document.addEventListener("input",e=>{if(e.target.id==="librarySearch")renderLib
 document.addEventListener("change",e=>{if(e.target.id==="libraryFilter")renderLibrary();});
 $("#moduleSearch").addEventListener("input",()=>{const q=$("#moduleSearch").value.trim().toLowerCase();document.querySelectorAll("#nav [data-view]").forEach(b=>b.hidden=!!q&&!b.textContent.toLowerCase().includes(q));document.querySelectorAll("#nav small").forEach(s=>{let n=s.nextElementSibling,visible=false;while(n&&n.matches("button")){visible=visible||!n.hidden;n=n.nextElementSibling}s.hidden=!!q&&!visible})});
 $("#moduleSearch").addEventListener("keydown",e=>{if(e.key==="Escape"){e.target.value="";e.target.dispatchEvent(new Event("input"));e.target.blur()}});
-function syncSidebarButton(){const mobile=matchMedia("(max-width:760px)").matches,collapsed=document.body.classList.contains("sidebar-collapsed"),open=$("#sidebar").classList.contains("open");$("#menu").setAttribute("aria-expanded",String(mobile?open:!collapsed));$("#menu").setAttribute("aria-label",mobile?(open?"サイドバーを閉じる":"サイドバーを開く"):(collapsed?"サイドバーを展開":"サイドバーを折りたたむ"));$("#menu").title=$("#menu").getAttribute("aria-label")}
+function syncSidebarButton(){const mobile=matchMedia("(max-width:760px)").matches,collapsed=document.body.classList.contains("sidebar-collapsed"),open=$("#sidebar").classList.contains("open"),label=mobile?(open?"サイドバーを閉じる":"サイドバーを開く"):(collapsed?"サイドバーを展開":"サイドバーを折りたたむ");$("#menu").setAttribute("aria-expanded",String(mobile?open:!collapsed));$("#menu").setAttribute("aria-label",label);$("#menu").title=label;$("#menu").textContent=mobile?"☰":(collapsed?"›":"‹")}
 function setSidebarMode(){const mobile=matchMedia("(max-width:760px)").matches;if(mobile){document.body.classList.remove("sidebar-collapsed");$("#sidebar").classList.remove("open")}else{$("#sidebar").classList.remove("open");try{document.body.classList.toggle("sidebar-collapsed",localStorage.getItem("forio.teacher.sidebarCollapsed")==="1")}catch(e){}}syncSidebarButton()}
 $("#menu").onclick=()=>{if(matchMedia("(max-width:760px)").matches){const open=$("#sidebar").classList.toggle("open");$("#menu").setAttribute("aria-expanded",String(open))}else{const collapsed=document.body.classList.toggle("sidebar-collapsed");try{localStorage.setItem("forio.teacher.sidebarCollapsed",collapsed?"1":"0")}catch(e){}}syncSidebarButton()};
 window.addEventListener("resize",setSidebarMode);
