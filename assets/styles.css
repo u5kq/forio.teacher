@@ -1607,3 +1607,68 @@ body.sidebar-collapsed #nav .nav-link .nav-symbol{display:grid;place-items:cente
  .top{gap:8px}
 }
 @media(max-width:420px){.welcome{align-items:flex-start;gap:12px}.welcome h1{font-size:24px}.desk-overview-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+
+/* v0.30.0 — homepage-led responsive workspace system */
+:root{--workspace-max:1500px;--surface:#fff;--surface-soft:#f7f9f6;--stroke:#e5ebe5;--text-main:#26362d;--text-sub:#68766d}
+html{scroll-behavior:smooth}
+body{overflow-x:hidden}
+main{min-width:0}
+.content,#detail.content{width:100%;max-width:calc(var(--workspace-max) + var(--page-gutter)*2);margin-inline:auto}
+#home.content{padding-top:clamp(22px,2.5vw,38px)}
+#detail.content{padding-top:clamp(24px,2.8vw,42px)}
+#detail>#back{transition:background .18s ease,border-color .18s ease,transform .18s ease}
+#detail>#back:active{transform:translateY(1px)}
+#detail>#eyebrow{margin-bottom:9px}
+#detail>h1{font-size:clamp(25px,2.35vw,33px);line-height:1.35}
+#detail>#lead{max-width:880px;font-size:clamp(13px,1vw,14px);line-height:1.9}
+#detail .panel{margin-top:clamp(18px,2vw,27px)!important}
+#detail .panel>.page-workspace{max-width:var(--workspace-max);margin-inline:auto}
+.page-intro{gap:clamp(14px,2vw,26px);padding-bottom:clamp(15px,1.7vw,22px)}
+.page-intro h2{font-size:clamp(19px,1.8vw,25px);line-height:1.42}
+.page-intro p{font-size:clamp(12px,.95vw,13px);line-height:1.85}
+.page-tabs{display:flex;flex-wrap:wrap;gap:7px;top:58px;padding:11px 0 10px}
+.page-tabs button{border-radius:9px;transition:background .18s ease,border-color .18s ease,color .18s ease,transform .18s ease}
+.page-tabs button:active{transform:scale(.97)}
+.page-workspace .workbench{grid-template-columns:minmax(0,1.08fr) minmax(290px,.92fr);gap:clamp(12px,1.5vw,20px);align-items:start}
+.page-workspace .workbench-compose,.page-workspace .workbench-list{padding:clamp(15px,1.65vw,24px);border-radius:13px}
+.page-workspace .workbench-compose-head,.page-workspace .list-panel-head{align-items:center}
+.page-workspace .workbench-compose-head h2,.page-workspace .list-panel-head h3{font-size:clamp(16px,1.35vw,19px)}
+.page-workspace .workbench-compose>label{font-size:clamp(12px,.95vw,13px)}
+.page-workspace .workbench-compose input,.page-workspace .workbench-compose textarea,.page-workspace .wb-list-tools input,.page-workspace .wb-list-tools select{font-size:13px}
+.page-workspace .workbench-actions button,.page-workspace .wb-item-actions button{transition:transform .16s ease,background .16s ease,border-color .16s ease}
+.page-workspace .workbench-actions button:active,.page-workspace .wb-item-actions button:active{transform:scale(.97)}
+#detail .panel .feature-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(9px,1.2vw,14px)}
+#detail .panel .feature-grid article{padding:clamp(14px,1.5vw,20px);border-radius:12px}
+#detail .panel .feature-grid article b{font-size:clamp(13px,1vw,14px)}
+#detail .panel .feature-grid article p{font-size:clamp(12px,.95vw,13px);line-height:1.8}
+#detail .panel .notice{border-radius:12px}
+#detail .panel input,#detail .panel textarea,#detail .panel select{max-width:100%;min-width:0}
+#detail .panel button,#detail .panel a{max-width:100%;overflow-wrap:anywhere}
+.top{min-width:0}
+.top-actions{flex:0 0 auto}
+.top-action{transition:background .16s ease,border-color .16s ease,transform .16s ease}
+.top-action:active{transform:scale(.95)}
+@media(min-width:1500px){.content,#detail.content{padding-inline:clamp(38px,3vw,58px)}}
+@media(max-width:1100px){
+ .page-workspace .workbench{grid-template-columns:minmax(0,1fr)}
+ .page-workspace .workbench-list{order:2}
+}
+@media(max-width:760px){
+ #detail.content{padding-top:22px}
+ #detail>h1{font-size:clamp(23px,6vw,28px)}
+ #detail>#lead{font-size:13px}
+ .page-intro{display:block}
+ .page-tabs{position:relative;top:auto;overflow:visible}
+ .page-workspace .workbench{grid-template-columns:minmax(0,1fr)}
+ .page-workspace .workbench-compose,.page-workspace .workbench-list{padding:clamp(14px,4vw,18px)}
+ #detail .panel .feature-grid{grid-template-columns:minmax(0,1fr)}
+ .top-actions .top-action{min-width:31px}
+}
+@media(max-width:420px){
+ #detail.content{padding-inline:13px}
+ .page-tabs button{min-height:36px;padding:7px 9px;font-size:10px}
+ .page-workspace .wb-list-tools{grid-template-columns:minmax(0,1fr)}
+ .top-actions{gap:2px}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
