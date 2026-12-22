@@ -1,5 +1,14 @@
 # Product roadmap
 
+## Workspace polish and performance (v0.14.0)
+- [x] Browser back/forward navigation and mobile menu close behavior.
+- [x] Pastel visual tokens across main workspace and board tools.
+- [x] Replace main SVG and iOS home-screen app icons.
+- [x] Cache core static assets for repeat visits and basic offline fallback.
+- [x] Remove external font imports from board tools to avoid render-blocking third-party requests.
+- [ ] Measure real load time and interaction on iPhone, iPad, desktop and classroom display.
+
+
 ## Display and navigation refinements (v0.10.0)
 - [x] Remove duplicate network-sharing navigation entry.
 - [x] Make DIGITAL BOARD display a clean content-only screen: no app header, logo, navigation, controls, clock, timer or connection status.
