@@ -1,3 +1,16 @@
+## [v0.34.0] — 2026-12-22
+
+### Layout integrity and product audit
+- Remove the literal escaped newline rendered between Home and Staffroom Desk navigation items.
+- Normalize the vertical start position of Home and module pages; remove inherited minimum-height behavior that could leave large empty areas on short pages.
+- Tighten the back link, eyebrow, title, lead and panel vertical rhythm with explicit margins.
+- Align all page asset references and Service Worker cache version to v0.34.0.
+- Add a product capability map and phased development plan in docs/PRODUCT-PLAN.md; distinguish implemented local functions from draft-only and planned functions.
+
+### Verification scope
+- Source-level syntax, version references, and navigation markup checked after changes.
+- Actual iPad/Safari rendering and tap-through remain unverified.
+
 ## [v0.33.0] — 2026-12-22
 
 ### iPad・表示崩れの修正
