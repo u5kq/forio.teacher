@@ -177,3 +177,22 @@ html,body{width:100%;max-width:100%;overflow-x:hidden}
  .tool-group label{font-size:8px}
  .tool-group button,.upload{font-size:9px;padding:5px}
 }
+
+
+/* v0.24.0 — studio workspace spacing */
+.studio-head{padding-inline:clamp(10px,1.5vw,22px);gap:12px}
+.head-actions{gap:7px}
+.rail{padding-block:12px;gap:7px}
+.toolbar{padding:10px 12px;gap:12px}
+.tool-group{gap:8px;padding:3px 0}
+.canvas-wrap{padding:clamp(12px,2vw,26px);gap:16px}
+.paper{border-radius:8px;box-shadow:0 5px 22px rgba(25,35,30,.12)}
+.pagebar{gap:8px;padding:10px 12px}
+.inspector{padding:17px;gap:16px}
+.inspect-section{padding:0 0 16px;margin:0 0 2px;border-bottom:1px solid #edf0eb}
+.inspect-section h2,.inspect-section h3{margin:6px 0 12px;line-height:1.5}
+.inspect-section label{display:block;margin:12px 0 6px}
+.inspect-section input,.inspect-section textarea{margin-top:5px}
+.lesson-list{display:grid;gap:8px;margin:10px 0}
+.lesson-item{padding:10px;border:1px solid #e8ece7;border-radius:7px;background:#fff}
+@media(max-width:560px){.toolbar{padding:8px;gap:7px}.tool-group{gap:5px}.canvas-wrap{padding:8px}.inspector{padding:14px}}
