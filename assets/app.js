@@ -301,5 +301,5 @@ let installPrompt=null;window.addEventListener("beforeinstallprompt",e=>{e.preve
 $("#installApp").onclick=async()=>{if(!installPrompt){alert("iPhone・iPadではSafariの共有メニューから「ホーム画面に追加」を選択してください。");return}installPrompt.prompt();await installPrompt.userChoice;installPrompt=null;$("#installApp").hidden=true};
 applyPrefs();applyInterfaceIcons();init();renderRecent();renderSummary();
 window.addEventListener("popstate",e=>show(e.state?.forioView||"home",{history:false}));
-if("serviceWorker" in navigator)window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}));
+if("serviceWorker" in navigator)window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js?v=0.33.0").then(reg=>reg.update()).catch(()=>{}));
 })();
