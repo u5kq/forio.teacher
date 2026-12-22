@@ -78,33 +78,37 @@ function show(key,options={}){
  if(options.history!==false){const state={forioView:key};if(history.state?.forioView!==key)history.pushState(state,"","#"+key)}
  document.querySelectorAll("#nav [data-view]").forEach(b=>{const active=b.dataset.view===key;b.classList.toggle("active",active);b.setAttribute("aria-current",active?"page":"false")});
  $("#crumb").textContent=key==="home"?"ホーム":modules[key][1];
- if(key==="home"){$("#sidebar").classList.remove("open");$("#menu").setAttribute("aria-expanded","false");syncSidebarButton();home.classList.remove("hidden");detail.classList.add("hidden");recent("home");window.scrollTo({top:0,behavior:"smooth"});return}
+ if(key==="home"){$("#sidebar").classList.remove("open");$("#menu").setAttribute("aria-expanded","false");syncSidebarButton();home.classList.remove("hidden");detail.classList.add("hidden");recent("home");window.scrollTo({top:0,behavior:"auto"});return}
  const m=modules[key];$("#eyebrow").textContent=m[0].toUpperCase();$("#title").textContent=m[1];$("#lead").textContent=m[2];
- home.classList.add("hidden");detail.classList.remove("hidden");$("#sidebar").classList.remove("open");$("#menu").setAttribute("aria-expanded","false");
+ home.classList.add("hidden");detail.classList.remove("hidden");$("#sidebar").classList.remove("open");$("#menu").setAttribute("aria-expanded","false");syncSidebarButton();
  recent(key);
- if(key==="staffdesk")panel.innerHTML=staffDeskMarkup();
- else if(key==="library")panel.innerHTML=libraryMarkup();
- else if(key==="timer")panel.innerHTML=timerMarkup();
- else if(key==="schedule")panel.innerHTML=scheduleMarkup();
- else if(key==="announcements")panel.innerHTML=noticeMarkup();
- else if(key==="data")panel.innerHTML=dataMarkup();
- else if(key==="settings")panel.innerHTML=settingsMarkup();
- else if(key==="help")panel.innerHTML=helpMarkup();
- else if(key==="board")panel.innerHTML=boardMarkup();
- else if(key==="network")panel.innerHTML=networkMarkup();
- else if(WORKBENCH[key])panel.innerHTML=workbenchMarkup(key);
- else panel.innerHTML=genericMarkup(key,m);
- if(key==="staffdesk")bindStaffDesk();
- if(key==="network")bindNetworkStatus();
- if(key==="library")renderLibrary();
- if(key==="schedule")renderEvents();
- if(key==="announcements")renderNotices();
- if(key==="settings")bindSettings();
- if(key==="timer")renderTimer();
- if(WORKBENCH[key])bindWorkbench(key);
- window.scrollTo({top:0,behavior:"smooth"});
+ try{
+  if(key==="staffdesk")panel.innerHTML=staffDeskMarkup();
+  else if(key==="library")panel.innerHTML=libraryMarkup();
+  else if(key==="timer")panel.innerHTML=timerMarkup();
+  else if(key==="schedule")panel.innerHTML=scheduleMarkup();
+  else if(key==="announcements")panel.innerHTML=noticeMarkup();
+  else if(key==="data")panel.innerHTML=dataMarkup();
+  else if(key==="settings")panel.innerHTML=settingsMarkup();
+  else if(key==="help")panel.innerHTML=helpMarkup();
+  else if(key==="board")panel.innerHTML=boardMarkup();
+  else if(key==="network")panel.innerHTML=networkMarkup();
+  else if(WORKBENCH[key])panel.innerHTML=workbenchMarkup(key);
+  else panel.innerHTML=genericMarkup(key,m);
+  if(key==="staffdesk")bindStaffDesk();
+  if(key==="network")bindNetworkStatus();
+  if(key==="library")renderLibrary();
+  if(key==="schedule")renderEvents();
+  if(key==="announcements")renderNotices();
+  if(key==="settings")bindSettings();
+  if(key==="timer")renderTimer();
+  if(WORKBENCH[key])bindWorkbench(key);
+ }catch(error){
+  console.error("forio.teacher module render error:",key,error);
+  panel.innerHTML='<section class="module-render-error" role="alert"><b>この機能を表示できませんでした。</b><p>表示処理でエラーが発生しました。ページを再読み込みしてください。入力中の内容は保存されていない可能性があります。</p><button type="button" onclick="location.reload()">再読み込み</button></section>';
+ }
+ window.scrollTo({top:0,behavior:"auto"});
 }
-
 function staffDeskMarkup(){return '<div class="staffdesk-shell"><section class="staffdesk-welcome"><div><small>MY STAFFROOM DESK</small><h2>仕事の入口を、ひとつに。</h2><p>依頼・書類・確認事項を受け取り、優先順位をつけて、ひとつずつ処理するための個人用デスクです。</p></div><div class="staffdesk-date">'+new Intl.DateTimeFormat("ja-JP",{month:"long",day:"numeric",weekday:"short"}).format(new Date())+'</div></section><section class="staffdesk-stats" aria-label="デスクの状況"><article><small>未対応</small><b id="deskOpenCount">0</b><span>これから対応</span></article><article><small>対応中</small><b id="deskDoingCount">0</b><span>作業を進めている</span></article><article><small>完了</small><b id="deskDoneCount">0</b><span>処理済み</span></article><article><small>期限超過</small><b id="deskLateCount">0</b><span>期限の確認が必要</span></article></section><div class="staffdesk-layout"><section class="staffdesk-compose"><div class="staffdesk-section-head"><div><small>01 / INBOX</small><h3>デスクに追加する</h3><p>口頭依頼や回覧、あとで確認することを記録。</p></div></div><label>件名<input id="deskItemTitle" maxlength="100" placeholder="例：学年会資料の確認"></label><div class="staffdesk-fields"><label>種類<select id="deskItemType"><option value="依頼">依頼</option><option value="書類">書類・回覧</option><option value="確認">確認事項</option><option value="授業">授業準備</option><option value="その他">その他</option></select></label><label>期限<input id="deskItemDue" type="date"></label></div><label>メモ<textarea id="deskItemNote" rows="4" maxlength="1200" placeholder="内容、担当、確認することなど"></textarea></label><button id="deskItemAdd" class="primary-action">＋ デスクに追加</button><p class="staffdesk-local-note">この端末のブラウザ内に保存されます。校内共有・同期は行いません。</p></section><section class="staffdesk-queue"><div class="staffdesk-section-head"><div><small>02 / WORK QUEUE</small><h3>対応する仕事</h3><p>ピン留めと期限を目安に、順番を整えましょう。</p></div><button id="deskExport" class="quiet-action">書き出す ↓</button></div><div class="staffdesk-tools"><input id="deskSearch" type="search" placeholder="件名・メモを検索" aria-label="デスク内を検索"><select id="deskFilter" aria-label="対応状況で絞り込み"><option value="all">すべて</option><option value="open">未対応</option><option value="doing">対応中</option><option value="done">完了</option></select></div><div id="deskItems" class="staffdesk-items" aria-live="polite"></div></section></div><section class="staffdesk-rules"><div><small>03 / DESK ROUTINE</small><h3>デスクを整える3ステップ</h3></div><ol><li><b>受け取ったら記録</b><span>口頭依頼や紙の回覧も、まず件名と期限を残す。</span></li><li><b>次の行動を決める</b><span>未対応・対応中・完了に分け、抱えたままにしない。</span></li><li><b>終業前に整理</b><span>完了した項目を確認し、明日へ持ち越す仕事を明確にする。</span></li></ol></section><div class="notice"><b>プレビュー版のデータ管理について</b><p>このデスクは個人用のローカル試作です。実在する児童生徒・教職員の氏名、成績、連絡先、機密文書は入力しないでください。複数の先生との共有や学校での実運用には、認証・権限設定・暗号化・監査・保存期間の設計が必要です。</p></div></div>'}
 function renderStaffDesk(){const root=$("#deskItems");if(!root)return;const data=list(KEYS.desk),q=$("#deskSearch").value.trim().toLowerCase(),filter=$("#deskFilter").value,now=new Date(),today=now.getFullYear()+"-"+String(now.getMonth()+1).padStart(2,"0")+"-"+String(now.getDate()).padStart(2,"0"),shown=data.filter(x=>(filter==="all"||x.status===filter)&&[x.title,x.note,x.type].some(v=>String(v||"").toLowerCase().includes(q))).sort((a,b)=>(Number(b.pinned)-Number(a.pinned))||((a.due||"9999").localeCompare(b.due||"9999"))||((b.updated||0)-(a.updated||0)));$("#deskOpenCount").textContent=data.filter(x=>x.status==="open").length;$("#deskDoingCount").textContent=data.filter(x=>x.status==="doing").length;$("#deskDoneCount").textContent=data.filter(x=>x.status==="done").length;$("#deskLateCount").textContent=data.filter(x=>x.status!=="done"&&x.due&&x.due<today).length;root.innerHTML=shown.length?shown.map(x=>'<article class="staffdesk-item '+(x.status==="done"?"is-done":"")+'"><div class="staffdesk-item-top"><span class="staffdesk-type">'+esc(x.type||"その他")+'</span>'+(x.pinned?'<span class="staffdesk-pinned">優先</span>':"")+'<time>'+(x.due?"期限 "+esc(x.due):"期限未設定")+'</time></div><h4>'+esc(x.title)+'</h4>'+(x.note?'<p>'+esc(x.note)+'</p>':"")+'<div class="staffdesk-item-actions"><select data-desk-status="'+esc(x.id)+'" aria-label="'+esc(x.title)+'の状態"><option value="open" '+(x.status==="open"?"selected":"")+'>未対応</option><option value="doing" '+(x.status==="doing"?"selected":"")+'>対応中</option><option value="done" '+(x.status==="done"?"selected":"")+'>完了</option></select><button data-desk-pin="'+esc(x.id)+'">'+(x.pinned?"優先解除":"優先にする")+'</button><button data-desk-delete="'+esc(x.id)+'">削除</button></div></article>').join(""):'<div class="staffdesk-empty"><b>表示する仕事はありません</b><p>新しい依頼を追加するか、検索条件を変更してください。</p></div>'}
 function bindStaffDesk(){renderStaffDesk();$("#deskItemAdd").onclick=()=>{const title=$("#deskItemTitle").value.trim();if(!title){$("#deskItemTitle").focus();return}const a=list(KEYS.desk);a.unshift({id:"desk-"+Date.now()+"-"+Math.random().toString(36).slice(2,7),title,type:$("#deskItemType").value,due:$("#deskItemDue").value,note:$("#deskItemNote").value.trim(),status:"open",pinned:false,created:Date.now(),updated:Date.now()});if(!write(KEYS.desk,a)){alert("保存できません。端末の空き容量を確認してください。");return}$("#deskItemTitle").value="";$("#deskItemDue").value="";$("#deskItemNote").value="";renderStaffDesk()};$("#deskItemTitle").addEventListener("keydown",e=>{if(e.key==="Enter")$("#deskItemAdd").click()});$("#deskSearch").oninput=renderStaffDesk;$("#deskFilter").onchange=renderStaffDesk;$("#deskItems").addEventListener("change",e=>{const id=e.target.dataset.deskStatus;if(!id)return;const a=list(KEYS.desk),x=a.find(y=>y.id===id);if(x){x.status=e.target.value;x.updated=Date.now();write(KEYS.desk,a);renderStaffDesk()}});$("#deskItems").addEventListener("click",e=>{const pin=e.target.closest("[data-desk-pin]"),del=e.target.closest("[data-desk-delete]"),a=list(KEYS.desk);if(pin){const x=a.find(y=>y.id===pin.dataset.deskPin);if(x){x.pinned=!x.pinned;x.updated=Date.now();write(KEYS.desk,a);renderStaffDesk()}}if(del&&confirm("この項目を削除しますか？")){write(KEYS.desk,a.filter(x=>x.id!==del.dataset.deskDelete));renderStaffDesk()}});$("#deskExport").onclick=()=>downloadJSON("forio-teacher-staffdesk.json",{schema:"forio.teacher.staffdesk.v1",items:list(KEYS.desk)})}
