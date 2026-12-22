@@ -34,3 +34,28 @@ nav button:hover{background:#f2f5ef;transform:translateX(2px)}nav button.active{
 footer{border-top-color:#e3e7dd}
 .timetable-card{margin-top:13px;background:#fff}.schedule-list{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.schedule-list label{display:flex;align-items:center;gap:7px;min-width:0}.schedule-list label span{display:grid;place-items:center;width:23px;height:23px;flex:none;border-radius:8px;background:#eaf1e9;color:#496956;font-size:10px;font-weight:700}.schedule-list input{width:100%;min-width:0;padding:8px;font:inherit;font-size:10px;outline-color:#9bb6a0}.schedule-hint{margin:10px 0 0;color:#9a9e94;font-size:9px}.prep-card-head #scheduleState{font-size:9px;color:#8b968b}
 @media(max-width:760px){.prep-desk{padding:13px;border-radius:15px}.prep-grid{grid-template-columns:1fr}.schedule-list{grid-template-columns:repeat(2,minmax(0,1fr))}.welcome{padding:19px;border-radius:14px}.prep-card{padding:14px}}
+
+/* v0.8.0 — quiet interface: show only what helps the next action */
+.content{max-width:1040px;padding-top:34px}
+.welcome{margin-bottom:18px;align-items:center}
+.welcome h1{font-size:27px;letter-spacing:-.6px;margin:7px 0}
+.welcome p{font-size:12px;margin:0}
+.prep-desk{margin:0 0 24px;padding:16px}
+.prep-heading{padding:0 3px 10px}
+.prep-heading h2{font-size:17px;margin:5px 0}
+.prep-heading p{font-size:11px;margin:4px 0}
+.prep-grid{gap:12px}
+.prep-card{padding:15px}
+.timetable-card{margin-top:11px}
+.section{margin:20px 0 12px}
+.section h2{font-size:17px;margin:5px 0}
+.cards{gap:10px}
+.cards button{min-height:104px;padding:14px;text-align:left}
+.cards button i{width:31px;height:31px;border-radius:9px}
+.cards button b{font-size:11px}
+.cards button small{font-size:10px}
+.hero,.all-tools,.module-groups,.bottom-grid{display:none!important}
+#detail.content{max-width:900px;min-height:65vh;padding-top:48px}
+#detail .panel{border:1px solid #e4e9df;border-radius:14px;background:#fff;padding:22px;box-shadow:0 4px 18px #2d4a3808}
+footer{padding-top:24px}
+@media(max-width:760px){.content{padding:24px 18px}.welcome h1{font-size:23px}.prep-desk{padding:13px}.cards{grid-template-columns:repeat(2,minmax(0,1fr))}.cards button{min-height:100px}}
