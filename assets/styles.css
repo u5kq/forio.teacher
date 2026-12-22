@@ -99,3 +99,6 @@ footer{padding-top:24px}
 .related-links button{border:1px solid #e6ebe3;background:#fff;border-radius:8px;padding:11px;text-align:left;color:#315c50}
 .muted{color:#839087;font-size:11px;line-height:1.8}
 @media(max-width:760px){.catalog-grid,.feature-grid,.related-links{grid-template-columns:1fr}.catalog-group{padding:13px}.catalog-item{padding:10px}.catalog-head h2{font-size:15px}#detail.content{padding:26px 18px}#detail .panel{padding:16px}}
+
+/* v0.10.0: calmer home; full catalogue remains available from navigation and search */
+.content>.hero,.content>.all-tools,.content>.catalog{display:none!important}
