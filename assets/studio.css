@@ -72,3 +72,27 @@ button,input,textarea,select{font-family:"Noto Sans JP","Hiragino Kaku Gothic Pr
 .inspect-section{padding:0 0 18px;margin:0 0 18px;border-bottom:1px solid #ededee}
 .inspect-section h2,.inspect-section h3{font-family:"Klee One","Noto Sans JP",sans-serif;font-weight:600;color:#202329}
 @media(max-width:850px){.studio{grid-template-columns:42px minmax(0,1fr)}.inspector{width:min(310px,88vw)}.canvas-wrap{padding:12px}}
+
+/* v0.15.1 — responsive board studio alignment */
+.studio-head{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.studio{min-height:0;overflow:hidden}
+.rail{display:flex;flex-direction:column;align-items:center;overflow-y:auto}
+.work-area{width:100%;min-width:0;min-height:0}
+.toolbar{width:100%;min-width:0}
+.inspector{min-width:0}
+@media(max-width:850px){
+ .studio{grid-template-columns:42px minmax(0,1fr)}
+ .inspector{position:fixed;z-index:5;top:54px;right:0;bottom:0;max-height:calc(100dvh - 54px);box-shadow:-12px 0 30px #17191d12}
+}
+@media(max-width:560px){
+ .studio-head{height:50px;padding:0 10px}
+ .studio{height:calc(100dvh - 50px);grid-template-columns:40px minmax(0,1fr)}
+ .rail{width:40px;padding:8px 3px}
+ .tool{width:32px;height:32px}
+ .toolbar{align-items:flex-start;padding:7px;gap:6px}
+ .tool-group{flex-wrap:wrap;gap:4px}
+ .canvas-wrap{padding:8px;place-items:start center}
+ .paper{width:100%;min-width:0}
+ .pagebar{overflow-x:auto}
+ .inspector{top:50px;max-height:calc(100dvh - 50px);width:min(300px,88vw)}
+}
