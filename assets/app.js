@@ -34,6 +34,40 @@ ai:["日常業務を効率化する","AIによる文章作成支援","文書の�
 settings:["システム","設定・アカウント","表示、保存、バックアップなどを管理"],
 help:["システム","ヘルプ・使い方","機能の使い方、データの扱い、トラブル対応"]
 };
+const UI_ICONS={
+home:'<path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>',
+materials:'<path d="M6 3h9l4 4v14H6z"/><path d="M15 3v5h5M9 12h7M9 16h7"/>',
+tests:'<rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 8h6M9 12h6M9 16h3"/>',
+answers:'<path d="m5 12 4 4L19 6"/><path d="M20 12v7H4V5h11"/>',
+lessonplan:'<rect x="4" y="4" width="16" height="16" rx="2"/><path d="M8 9h8M8 13h8M8 17h5"/>',
+library:'<path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v17H6.5A2.5 2.5 0 0 1 4 17.5z"/><path d="M4 6h16M8 3v17"/>',
+lessonrun:'<circle cx="12" cy="12" r="9"/><path d="m10 8 6 4-6 4z"/>',
+board:'<rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8M12 17v4"/>',
+shareboard:'<rect x="3" y="4" width="18" height="15" rx="2"/><path d="M7 8h10M7 12h6M7 16h8"/>',
+timer:'<circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2M9 2h6M12 2v3"/>',
+qr:'<path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h3v3h-3zM19 14v2M17 19h4v2h-4z"/>',
+roster:'<circle cx="9" cy="8" r="3"/><path d="M3 20a6 6 0 0 1 12 0M17 5a3 3 0 0 1 0 6M18 14a5 5 0 0 1 3 5"/>',
+attendance:'<rect x="3" y="4" width="18" height="17" rx="2"/><path d="M8 2v4M16 2v4M3 9h18M7 14l2 2 4-4"/>',
+submissions:'<path d="M7 3h10l3 3v15H4V3z"/><path d="M14 3v4h6M8 12h8M8 16h8"/>',
+grading:'<path d="M4 19V5M4 19h17"/><path d="M8 15v-4M13 15V7M18 15V3"/>',
+announcements:'<path d="M3 11v2a2 2 0 0 0 2 2h2l10 5V4L7 9H5a2 2 0 0 0-2 2z"/><path d="m7 15 2 6h4"/>',
+teacherfiles:'<path d="M4 4h6l2 2h8v14H4z"/><path d="M8 11h8M8 15h6"/>',
+schedule:'<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4M17 3v4M3 10h18M8 14h3M8 17h6"/>',
+sharedboard:'<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 8h4v4H7zM14 8h3M14 12h3M7 16h10"/>',
+network:'<circle cx="5" cy="12" r="2"/><circle cx="19" cy="5" r="2"/><circle cx="19" cy="19" r="2"/><path d="m7 11 10-5M7 13l10 5"/>',
+documents:'<path d="M6 3h9l4 4v14H6z"/><path d="M15 3v5h5M9 12h7M9 16h7"/>',
+data:'<ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/>',
+routine:'<rect x="4" y="4" width="16" height="17" rx="2"/><path d="M8 2v4M16 2v4M8 11l2 2 4-4M8 17h8"/>',
+ai:'<path d="m12 3 1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/><path d="m19 16 .8 2.2L22 19l-2.2.8L19 22l-.8-2.2L16 19l2.2-.8z"/>',
+settings:'<circle cx="12" cy="12" r="3"/><path d="m19.4 15 .1.1 1.4 1.1-1.4 2.4-1.7-.6a8 8 0 0 1-1.5.9l-.3 1.8h-2.8l-.3-1.8a8 8 0 0 1-1.5-.9l-1.7.6-1.4-2.4 1.4-1.1a8 8 0 0 1 0-1.8l-1.4-1.1 1.4-2.4 1.7.6a8 8 0 0 1 1.5-.9l.3-1.8h2.8l.3 1.8a8 8 0 0 1 1.5.9l1.7-.6 1.4 2.4-1.4 1.1a8 8 0 0 1 0 1.8z"/>',
+help:'<circle cx="12" cy="12" r="9"/><path d="M9.6 9a2.5 2.5 0 1 1 4.3 1.8c-1.2 1.1-1.9 1.4-1.9 3M12 17h.01"/>',
+menu:'<path d="M4 6h16M4 12h16M4 18h16"/>',
+download:'<path d="M12 3v12M7 10l5 5 5-5M4 20h16"/>',
+theme:'<circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 0 0 18z"/>',
+search:'<circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/>',
+};
+function uiIcon(name){return '<svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">'+(UI_ICONS[name]||UI_ICONS.documents)+'</svg>'}
+function applyInterfaceIcons(){document.querySelectorAll("#nav [data-view]").forEach(b=>{const key=b.dataset.view,slot=b.querySelector(".nav-symbol");if(slot){slot.innerHTML=uiIcon(key);slot.setAttribute("aria-hidden","true")};b.setAttribute("aria-current",b.classList.contains("active")?"page":"false")});const top=[["menu","menu"],["backupExport","download"],["themeToggle","theme"]];top.forEach(([id,name])=>{const b=$("#"+id);if(b){b.innerHTML=uiIcon(name);b.classList.add("icon-only");b.setAttribute("aria-label",b.title||name)}});document.querySelectorAll(".cards [data-go]").forEach(b=>{const i=b.querySelector("i");if(i){i.innerHTML=uiIcon(b.dataset.go);i.setAttribute("aria-hidden","true")}});document.querySelectorAll(".catalog-item[data-go] .catalog-icon").forEach(i=>{const b=i.closest("[data-go]");i.innerHTML=uiIcon(b?.dataset.go||"documents");i.setAttribute("aria-hidden","true")})}
 const kindLabels={worksheet:"教材・プリント",test:"テスト",lesson:"授業計画",answer:"解答・解説",document:"文書・お知らせ",other:"その他"};
 let timerHandle=null,timerRemaining=600,timerRunning=false,timerConfigured=false,editingId=null;
 const home=$("#home"),detail=$("#detail"),panel=$("#panel");
@@ -41,7 +75,7 @@ function recent(key){let a=list(KEYS.recent);a=[{key:key,title:key==="home"?"ホ
 function show(key,options={}){
  if(key!=="home"&&!modules[key])return;
  if(options.history!==false){const state={forioView:key};if(history.state?.forioView!==key)history.pushState(state,"","#"+key)}
- document.querySelectorAll("#nav [data-view]").forEach(b=>b.classList.toggle("active",b.dataset.view===key));
+ document.querySelectorAll("#nav [data-view]").forEach(b=>{const active=b.dataset.view===key;b.classList.toggle("active",active);b.setAttribute("aria-current",active?"page":"false")});
  $("#crumb").textContent=key==="home"?"ホーム":modules[key][1];
  if(key==="home"){$("#sidebar").classList.remove("open");$("#menu").setAttribute("aria-expanded","false");home.classList.remove("hidden");detail.classList.add("hidden");recent("home");window.scrollTo({top:0,behavior:"smooth"});return}
  const m=modules[key];$("#eyebrow").textContent=m[0].toUpperCase();$("#title").textContent=m[1];$("#lead").textContent=m[2];
@@ -161,7 +195,7 @@ function init(){
  let memoDelay;memo.addEventListener("input",()=>{countMemo();$("#memoState").textContent="保存中…";clearTimeout(memoDelay);memoDelay=setTimeout(()=>{try{localStorage.setItem(KEYS.memo,memo.value);$("#memoState").textContent="保存済み"}catch(e){$("#memoState").textContent="保存できません"}},300)});
  const slots=[...document.querySelectorAll("#scheduleList input")],stored=list(KEYS.periods);slots.forEach((x,i)=>x.value=stored[i]||"");
  let slotDelay;slots.forEach(x=>x.addEventListener("input",()=>{clearTimeout(slotDelay);$("#scheduleState").textContent="保存中…";slotDelay=setTimeout(()=>{$("#scheduleState").textContent=write(KEYS.periods,slots.map(y=>y.value))?"保存済み":"保存できません"},250)}));
- $("#version").textContent="v0.22.0";
+ $("#version").textContent="v0.23.2";
 }
 document.addEventListener("click",e=>{
  const nav=e.target.closest("[data-view]");if(nav){show(nav.dataset.view);return}
@@ -208,7 +242,7 @@ $("#backupImportFile").addEventListener("change",e=>{if(e.target.files?.[0])rest
 $("#themeToggle").onclick=()=>togglePref("theme");
 let installPrompt=null;window.addEventListener("beforeinstallprompt",e=>{e.preventDefault();installPrompt=e;$("#installApp").hidden=false});
 $("#installApp").onclick=async()=>{if(!installPrompt){alert("iPhone・iPadではSafariの共有メニューから「ホーム画面に追加」を選択してください。");return}installPrompt.prompt();await installPrompt.userChoice;installPrompt=null;$("#installApp").hidden=true};
-applyPrefs();init();renderRecent();renderSummary();
+applyPrefs();applyInterfaceIcons();init();renderRecent();renderSummary();
 window.addEventListener("popstate",e=>show(e.state?.forioView||"home",{history:false}));
 if("serviceWorker" in navigator)window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}));
 })();
