@@ -4,7 +4,7 @@
 
 forio.teacher は、授業づくり・教材制作・教室運営・校内業務を支援する総合プラットフォームです。
 
-- Current version: **v0.2.0**
+- Current version: **v0.3.0**
 - Stage: Initial prototype / foundation
 - Repository: Public / `main`
 
@@ -20,7 +20,7 @@ forio.teacher は、授業づくり・教材制作・教室運営・校内業務
 | Module | Purpose | Status |
 |---|---|---|
 | Dashboard | 今日の業務・ショートカット | Prototype |
-| DIGITAL BOARD | TV display and teacher control | Initial prototype |
+| DIGITAL BOARD | TV display, drawing studio and teacher control | Local prototype |
 | Materials | Worksheets and teaching materials | Planned |
 | Tests | Tests, answer keys and explanations | Planned |
 | Classes | Class and classroom operations | Planned |
@@ -29,13 +29,13 @@ forio.teacher は、授業づくり・教材制作・教室運営・校内業務
 | AI support | Drafting and routine-work assistance | Planned |
 
 ## Getting started
-The DIGITAL BOARD prototype syncs between tabs in the same browser profile using local browser storage. Cross-device / cross-network realtime sync, authentication, server database and real student-data storage are not included. Open `index.html` in a modern browser or serve the repository root with a static web server.
+BOARD STUDIO supports pen, marker, eraser, basic shapes, text, image placement, PDF preview, multiple pages, undo/redo and a browser-local lesson library. The display can show the saved board snapshot within the same browser profile. QR pairing, cross-device / cross-network realtime sync, cloud storage, authentication and real student-data storage are not included. Open `index.html` in a modern browser or serve the repository root with a static web server.
 
 ## Structure
 ```
 .
-├── index.html
-├── assets/ (styles.css, app.js)
+├── index.html\n├── studio.html\n├── board.html\n├── control.html\n├── manifest.webmanifest
+├── assets/ (styles.css, app.js, icon.svg, studio.css, studio.js, board.css, board.js)
 ├── docs/ (ARCHITECTURE.md, ROADMAP.md)
 └── CHANGELOG.md
 ```
