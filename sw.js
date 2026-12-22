@@ -1,4 +1,4 @@
-const CACHE="forio-teacher-v0.23.2";
+const CACHE="forio-teacher-v0.24.0";
 const CORE=["./index.html","./assets/styles.css","./assets/app.js","./assets/icon.svg","./manifest.webmanifest"];
 self.addEventListener("install",event=>{
  event.waitUntil(caches.open(CACHE).then(cache=>cache.addAll(CORE)).then(()=>self.skipWaiting()));
