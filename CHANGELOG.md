@@ -1,3 +1,18 @@
+## [v0.35.0] — 2026-12-22
+
+### iPad layout and network handoff
+- Remove the literal escaped newline between Home and Staffroom Desk navigation items.
+- Replace conflicting inherited page layout rules: module pages no longer reserve a large flex/min-height area, and the eyebrow label no longer stretches into a full-width colored band.
+- Normalize the back action, eyebrow, title, description and work area spacing at the top of every module.
+- Rebuild Network Sharing as a clear send / receive / restore workflow with device share-sheet support, file download, file picker and drag-and-drop import.
+- Explain the same-Wi-Fi shared-folder handoff accurately; do not imply Wi-Fi discovery, pairing or real-time sync is implemented.
+- Validate product/schema/known storage keys during restore and clear known app keys before applying a full backup.
+- Align application assets, manifest, Service Worker cache and release notes to v0.35.0.
+
+### Verification scope
+- JavaScript and Service Worker syntax, CSS brace balance, navigation markup, IDs and version references checked from source.
+- Physical iPad/Safari visual and touch testing, plus real Wi-Fi transfer between separate devices, remain unverified.
+
 ## [v0.34.0] — 2026-12-22
 
 ### Layout integrity and product audit
