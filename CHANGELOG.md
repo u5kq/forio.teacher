@@ -1,3 +1,13 @@
+## [v0.36.0] — 2026-12-22
+
+### Workspace structure
+- Reorganized the navigation around the planned six work areas.
+- Moved My Library and Network Sharing into a dedicated Common Workspace group.
+- Added Staffroom Desk, My Library, and Network Sharing as a separate common-workspace section on the home catalog.
+- Added Settings and Help to the home catalog so every navigation destination is discoverable.
+- Corrected the collaboration group count and aligned module breadcrumbs with the new information architecture.
+- Kept classroom display and teacher controls separated; no unsupported Wi-Fi live-sync claims were added.
+
 ## [v0.35.0] — 2026-12-22
 
 ### iPad layout and network handoff
