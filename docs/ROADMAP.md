@@ -1,6 +1,6 @@
-# Product roadmap
+# Product roadmap\n\nProduct direction and research basis: [PRODUCT-STRATEGY.md](PRODUCT-STRATEGY.md).
 
-## Identity and interface
+## Identity and interface\n- [x] Simplified home: daily desk + four primary shortcuts, decorative/duplicated blocks removed
 - [x] Original application icon and web manifest
 - [x] Independent color system and BOARD STUDIO visual identity
 - [x] Task-based navigation and grouped module directory\n- [x] Module search and clear planned/available status labels\n- [x] Home daily task list and lesson memo (browser-local prototype)
