@@ -38,8 +38,9 @@ const kindLabels={worksheet:"教材・プリント",test:"テスト",lesson:"授
 let timerHandle=null,timerRemaining=600,timerRunning=false,timerConfigured=false,editingId=null;
 const home=$("#home"),detail=$("#detail"),panel=$("#panel");
 function recent(key){let a=list(KEYS.recent);a=[{key:key,title:key==="home"?"ホーム":(modules[key]||[])[1]||key,at:Date.now()},...a.filter(x=>x.key!==key)].slice(0,5);write(KEYS.recent,a);renderRecent()}
-function show(key){
+function show(key,options={}){
  if(key!=="home"&&!modules[key])return;
+ if(options.history!==false){const state={forioView:key};if(history.state?.forioView!==key)history.pushState(state,"","#"+key)}
  document.querySelectorAll("#nav [data-view]").forEach(b=>b.classList.toggle("active",b.dataset.view===key));
  $("#crumb").textContent=key==="home"?"ホーム":modules[key][1];
  if(key==="home"){home.classList.remove("hidden");detail.classList.add("hidden");recent("home");return}
@@ -128,7 +129,7 @@ function init(){
  let memoDelay;memo.addEventListener("input",()=>{countMemo();$("#memoState").textContent="保存中…";clearTimeout(memoDelay);memoDelay=setTimeout(()=>{try{localStorage.setItem(KEYS.memo,memo.value);$("#memoState").textContent="保存済み"}catch(e){$("#memoState").textContent="保存できません"}},300)});
  const slots=[...document.querySelectorAll("#scheduleList input")],stored=list(KEYS.periods);slots.forEach((x,i)=>x.value=stored[i]||"");
  let slotDelay;slots.forEach(x=>x.addEventListener("input",()=>{clearTimeout(slotDelay);$("#scheduleState").textContent="保存中…";slotDelay=setTimeout(()=>{$("#scheduleState").textContent=write(KEYS.periods,slots.map(y=>y.value))?"保存済み":"保存できません"},250)}));
- $("#version").textContent="v0.13.0";
+ $("#version").textContent="v0.14.0";
 }
 document.addEventListener("click",e=>{
  const nav=e.target.closest("[data-view]");if(nav){show(nav.dataset.view);return}
@@ -161,7 +162,9 @@ document.addEventListener("input",e=>{if(e.target.id==="librarySearch")renderLib
 document.addEventListener("change",e=>{if(e.target.id==="libraryFilter")renderLibrary();});
 $("#moduleSearch").addEventListener("input",()=>{const q=$("#moduleSearch").value.trim().toLowerCase();document.querySelectorAll("#nav [data-view]").forEach(b=>b.hidden=!!q&&!b.textContent.toLowerCase().includes(q));document.querySelectorAll("#nav small").forEach(s=>{let n=s.nextElementSibling,visible=false;while(n&&n.matches("button")){visible=visible||!n.hidden;n=n.nextElementSibling}s.hidden=!!q&&!visible})});
 $("#moduleSearch").addEventListener("keydown",e=>{if(e.key==="Escape"){e.target.value="";e.target.dispatchEvent(new Event("input"));e.target.blur()}});
-$("#menu").onclick=()=>$("#sidebar").classList.toggle("open");
+$("#menu").onclick=()=>{const open=$("#sidebar").classList.toggle("open");$("#menu").setAttribute("aria-expanded",String(open))};
+document.addEventListener("pointerdown",e=>{if($("#sidebar").classList.contains("open")&&!e.target.closest("#sidebar")&&!e.target.closest("#menu")){$("#sidebar").classList.remove("open");$("#menu").setAttribute("aria-expanded","false")}});
+$(".brand").addEventListener("click",e=>{e.preventDefault();show("home")});
 $("#back").onclick=()=>show("home");
 $("#commandOpen").onclick=openCommand;
 $("#commandPalette").addEventListener("click",e=>{if(e.target.id==="commandPalette")closeCommand()});
@@ -174,4 +177,6 @@ $("#themeToggle").onclick=()=>togglePref("theme");
 let installPrompt=null;window.addEventListener("beforeinstallprompt",e=>{e.preventDefault();installPrompt=e;$("#installApp").hidden=false});
 $("#installApp").onclick=async()=>{if(!installPrompt){alert("iPhone・iPadではSafariの共有メニューから「ホーム画面に追加」を選択してください。");return}installPrompt.prompt();await installPrompt.userChoice;installPrompt=null;$("#installApp").hidden=true};
 applyPrefs();init();renderRecent();renderSummary();
+window.addEventListener("popstate",e=>show(e.state?.forioView||"home",{history:false}));
+if("serviceWorker" in navigator)window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}));
 })();
