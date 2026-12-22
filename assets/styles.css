@@ -1098,3 +1098,22 @@ main{margin-left:var(--sidebar-width);min-width:0;width:calc(100% - var(--sideba
 .page-workspace .page-guide{align-self:start}
 .page-workspace .wb-list-tools{align-items:start}
 @media(min-width:901px){.page-workspace .workbench{grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr)}.page-workspace .workbench-compose,.page-workspace .workbench-list{min-height:0}}
+
+
+/* v0.23.2 — unified navigation icons, buttons and control states */
+.ui-icon{display:block;width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;flex:none}
+#nav .nav-symbol{display:grid;place-items:center;width:30px;height:30px;flex:0 0 30px;border:1px solid #edf0ec;border-radius:8px;background:#fafbf9;color:#78857b;font-size:0}
+#nav .nav-symbol .ui-icon{width:16px;height:16px}
+#nav .nav-link.active .nav-symbol{background:#fff;border-color:#dfe8df;color:#426b55}
+#nav .nav-link{min-height:42px;gap:10px;padding:5px 9px;border:1px solid transparent;border-radius:8px}
+#nav .nav-link.active{border-color:#e4ece4;box-shadow:none}
+#nav .nav-link:focus-visible,.top-action:focus-visible,button:focus-visible,a:focus-visible{outline:2px solid #819b86;outline-offset:2px}
+button,.top-action,.primary-action,.quiet-action,.module-actions button,.workbench-actions button,.timer-actions button,.event-editor button,.wb-item-actions button{transition:background-color .16s,border-color .16s,color .16s,box-shadow .16s,transform .16s}
+button:disabled{opacity:.48;cursor:not-allowed;transform:none!important}
+.top-action.icon-only{display:grid;place-items:center;padding:0;min-width:36px;width:36px;height:36px}
+.top-action.icon-only .ui-icon{width:17px;height:17px}
+.cards button>i .ui-icon{width:18px;height:18px}
+.catalog-icon .ui-icon{width:17px;height:17px}
+#detail .primary-action,#detail .quiet-action,#detail .workbench-actions button,#detail .timer-actions button,#detail .event-editor button{min-height:38px;border-radius:7px;font-family:inherit;font-size:11px;font-weight:600}
+#detail input,#detail textarea,#detail select{font-family:inherit}
+#detail input:focus-visible,#detail textarea:focus-visible,#detail select:focus-visible{outline:2px solid #a6b6a7;outline-offset:1px}
