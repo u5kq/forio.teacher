@@ -1886,3 +1886,45 @@ main{display:block!important;min-height:0!important}
  #detail>.back{margin-bottom:10px!important}
  #detail>.panel{margin-top:13px!important;padding:14px!important}
 }
+
+
+/* v0.37.0 — compact history, consistent vertical rhythm, and denser work areas */
+footer{
+  width:100%;max-width:1120px;margin:22px auto 0;
+  padding:22px clamp(16px,3vw,42px) 18px;
+}
+footer .version{
+  display:flex;align-items:center;justify-content:space-between;gap:12px;
+  margin:12px 0 14px;padding:10px 0;
+}
+footer .history-title{display:block;margin:10px 0 4px;padding:0}
+footer .history{
+  display:grid!important;grid-template-columns:78px minmax(0,1fr);
+  align-items:start;gap:12px;width:100%;min-width:0;
+  margin:0;padding:8px 0!important;border-bottom:1px solid #eceee9;
+  font-size:11px;line-height:1.6;color:#737a72;
+}
+footer .history b{display:block;white-space:nowrap;font-size:10px;line-height:1.6;color:#354239}
+footer .history span{display:block;min-width:0;overflow-wrap:anywhere}
+footer .copyright{margin-top:14px;padding-top:11px;line-height:1.5}
+#home.content:not(.hidden){padding-bottom:24px!important}
+#detail.content:not(.hidden){padding-bottom:28px!important}
+#detail>.panel{overflow-wrap:anywhere}
+.page-workspace .page-intro{gap:14px;align-items:flex-start}
+.page-workspace .page-intro>div{min-width:0}
+.page-workspace .page-tabs{min-height:0;height:auto;align-items:center;justify-content:flex-start}
+.page-workspace .workbench{align-items:start;align-content:start;gap:12px}
+.page-workspace .workbench-compose,.page-workspace .workbench-list{height:auto;min-height:0;align-self:start}
+.page-workspace .workbench-item{min-width:0;overflow-wrap:anywhere}
+.page-workspace .wb-item-head{gap:8px;align-items:flex-start;flex-wrap:wrap}
+.page-workspace .wb-item-head time{white-space:normal}
+.page-workspace .workbench-related{margin-top:12px}
+@media(max-width:760px){
+  footer{margin-top:16px;padding:18px 15px 14px}
+  footer .history{grid-template-columns:68px minmax(0,1fr);gap:8px;padding:7px 0!important;font-size:10px}
+  footer .version{flex-wrap:wrap;justify-content:flex-start}
+  .page-workspace .page-intro{display:block}
+  .page-workspace .page-tabs{overflow-x:auto;overscroll-behavior-x:contain}
+  .page-workspace .workbench{gap:10px}
+  .page-workspace .workbench-compose,.page-workspace .workbench-list{padding:13px}
+}
