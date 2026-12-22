@@ -13,7 +13,7 @@ materials:["授業をつくる","教材・プリント制作","プリント、�
 tests:["授業をつくる","テスト制作","大問・小問、問題用紙、配点を設計"],
 answers:["授業をつくる","解答・解説制作","模範解答、採点基準、解説を作成"],
 lessonplan:["授業をつくる","授業計画","単元計画、授業案、準備物を整理"],
-library:["授業をつくる","マイライブラリ","作成した教材・テスト・授業案・文書を保存して再利用"],
+library:["共通ワークスペース","マイライブラリ","作成した教材・テスト・授業案・文書を保存して再利用"],
 lessonrun:["授業を進める","授業を進める","授業の流れ、進行、活動をサポート"],
 board:["授業を進める","DIGITAL BOARD","教室の大型画面に板書を表示"],
 shareboard:["授業を進める","板書・資料共有","授業資料や板書を先生・生徒へ共有"],
@@ -27,7 +27,7 @@ announcements:["学校内で共有する","校内お知らせ","校内連絡、�
 teacherfiles:["学校内で共有する","先生同士の資料共有","教材・書式・授業案を共有"],
 schedule:["学校内で共有する","スケジュール","会議、行事、締切、共有予定"],
 sharedboard:["学校内で共有する","共有ボード","連絡事項、アイデア、進捗を共同整理"],
-network:["学校内で共有する","ネットワーク共有","複数の先生・端末・教室を安全につなぐための接続ハブ"],
+network:["共通ワークスペース","ネットワーク共有","複数の先生・端末・教室を安全につなぐための接続ハブ"],
 documents:["日常業務を効率化する","書類・文書制作","通知文、報告書、会議資料などを作成"],
 data:["日常業務を効率化する","データ整理","表データ、CSV、資料を整理・変換"],
 routine:["日常業務を効率化する","定型業務補助","チェックリスト、定型処理、繰り返し業務"],
@@ -245,7 +245,7 @@ function init(){
  let memoDelay;memo.addEventListener("input",()=>{countMemo();$("#memoState").textContent="保存中…";clearTimeout(memoDelay);memoDelay=setTimeout(()=>{try{localStorage.setItem(KEYS.memo,memo.value);$("#memoState").textContent="保存済み"}catch(e){$("#memoState").textContent="保存できません"}},300)});
  const slots=[...document.querySelectorAll("#scheduleList input")],stored=list(KEYS.periods);slots.forEach((x,i)=>x.value=stored[i]||"");
  let slotDelay;slots.forEach(x=>x.addEventListener("input",()=>{clearTimeout(slotDelay);$("#scheduleState").textContent="保存中…";slotDelay=setTimeout(()=>{$("#scheduleState").textContent=write(KEYS.periods,slots.map(y=>y.value))?"保存済み":"保存できません"},250)}));
- $("#version").textContent="v0.35.0";
+ $("#version").textContent="v0.36.0";
 }
 document.addEventListener("click",e=>{
  const nav=e.target.closest("[data-view]");if(nav){show(nav.dataset.view);return}
