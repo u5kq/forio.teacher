@@ -66,3 +66,21 @@ body:not(.display-only) .secondary{background:#fff;border:1px solid #e1e2e5;bord
 .mini-board{border:1px solid #e7e8eb;border-radius:4px;background:#fafafa}
 .control-footer{margin-top:24px;padding-top:14px;border-top:1px solid #e7e8eb}
 @media(max-width:760px){.control-grid{grid-template-columns:1fr}.tools{order:0}}
+
+/* v0.15.1 — control screen responsive alignment */
+.control-shell{width:100%;max-width:1160px}
+.control-top{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.control-top .eyebrow{margin-left:auto}
+.control-grid{grid-template-columns:minmax(0,1.1fr) minmax(300px,.9fr)}
+.editor,.tools{min-width:0}
+.mini-board{min-height:180px;padding:20px}
+@media(max-width:760px){
+ .control-shell{padding:18px 16px}
+ .control-top{gap:9px}
+ .control-top .eyebrow{order:3;width:100%;margin:0}
+ .control-top .back-link{margin-left:auto}
+ .control-intro{padding:27px 0 20px}
+ .control-intro h1{font-size:24px}
+ .control-grid{grid-template-columns:1fr;gap:12px}
+ .editor,.tools{padding:15px}
+}
