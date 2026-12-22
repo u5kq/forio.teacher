@@ -109,3 +109,22 @@ button,input,textarea,select{font-family:"Noto Sans JP","Hiragino Kaku Gothic Pr
 .inspector{width:280px;padding:20px 17px}
 @media(max-width:900px){.studio{grid-template-columns:44px minmax(0,1fr)}.inspector{width:min(320px,88vw)}}
 @media(max-width:620px){.studio-head{padding:0 12px}.toolbar{padding:7px 9px}.canvas-wrap{padding:8px}}
+
+
+/* v0.16.1 — studio responsive overflow corrections */
+*,*::before,*::after{box-sizing:border-box}
+html,body{width:100%;max-width:100%;overflow-x:hidden}
+.studio-head,.studio,.work-area,.toolbar,.canvas-wrap,.pagebar,.inspector{min-width:0;max-width:100%}
+.studio-head{flex-wrap:wrap}
+.head-actions{min-width:0;display:flex;align-items:center;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+.toolbar{align-items:center;flex-wrap:wrap}
+.tool-group{min-width:0;max-width:100%;flex-wrap:wrap}
+.tool-group>*{min-width:0;max-width:100%}
+.canvas-wrap{overflow:auto}
+.paper{max-width:100%;min-width:0}
+.canvas-wrap canvas{max-width:100%}
+.pagebar{display:flex;align-items:center;flex-wrap:wrap;gap:6px;overflow-x:auto}
+.pagebar>*{min-width:0;max-width:100%}
+.inspector input,.inspector textarea,.inspector select{width:100%;max-width:100%;min-width:0}
+@media(max-width:1024px){.studio{grid-template-columns:44px minmax(0,1fr)}.inspector{position:fixed;z-index:8;top:54px;right:0;bottom:0;width:min(320px,88vw);max-height:calc(100dvh - 54px);overflow-y:auto}.studio-head{padding-left:12px;padding-right:12px}}
+@media(max-width:620px){.studio{grid-template-columns:40px minmax(0,1fr)}.studio-head{height:auto;min-height:50px;gap:6px}.head-actions{gap:4px}.toolbar{justify-content:flex-start}.tool-group{flex-wrap:wrap}.canvas-wrap{place-items:start center;padding:8px}.paper{width:100%;height:auto;aspect-ratio:16/9}.pagebar{flex-wrap:nowrap;justify-content:flex-start}.pagebar #pageList{max-width:45vw;overflow-x:auto}.inspector{top:50px;max-height:calc(100dvh - 50px)}}
