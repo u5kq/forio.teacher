@@ -4,7 +4,7 @@
 
 forio.teacher は、授業づくり・教材制作・教室運営・校内業務を支援する総合プラットフォームです。
 
-- Current version: **v0.5.0**
+- Current version: **v0.6.0**
 - Stage: Initial prototype / foundation
 - Repository: Public / `main`
 
@@ -17,7 +17,7 @@ forio.teacher は、授業づくり・教材制作・教室運営・校内業務
 
 ## Information architecture
 
-1. Home — 今日使う機能、最近の更新、開発状態
+1. Home — 今日の準備デスク、タスク、授業メモ、ショートカット、開発状態
 2. Teaching — DIGITAL BOARD、教材・プリント、テスト制作
 3. Classroom — クラス管理、時間割・予定
 4. Staff — 校内共有、AIアシスタント
