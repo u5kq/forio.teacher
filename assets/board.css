@@ -95,3 +95,19 @@ body:not(.display-only) .secondary{background:#fff;border:1px solid #e1e2e5;bord
 .field{margin-bottom:19px}
 .mini-board{min-height:210px;padding:20px}
 @media(max-width:760px){.control-grid{grid-template-columns:1fr}.control-shell{padding:16px}.control-intro{padding:25px 0 20px}}
+
+
+/* v0.16.1 — control and display viewport corrections */
+*,*::before,*::after{box-sizing:border-box}
+html,body{width:100%;max-width:100%;overflow-x:hidden}
+.control-shell{width:100%;max-width:1240px;min-width:0}
+.control-top,.control-intro,.control-grid,.editor,.tools,.control-footer{min-width:0;max-width:100%}
+.control-grid{grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr)}
+.editor input,.editor textarea,.editor select,.tools input,.tools textarea,.tools select{width:100%;max-width:100%;min-width:0}
+.themes,.actions,.timer-row{display:flex;align-items:center;flex-wrap:wrap;gap:8px;min-width:0}
+.mini-board{min-width:0;overflow-wrap:anywhere}
+.display-only .canvas{min-width:0;overflow:auto;overflow-wrap:anywhere}
+.display-only .board-body{overflow-wrap:anywhere}
+.display-only #boardSnapshot{max-width:100%;width:auto;height:auto}
+@media(max-width:900px){.control-grid{grid-template-columns:minmax(0,1fr)}.control-shell{padding-left:clamp(14px,4vw,28px);padding-right:clamp(14px,4vw,28px)}}
+@media(max-width:480px){.control-top{height:auto;min-height:52px;flex-wrap:wrap;padding-bottom:10px}.control-top .eyebrow{width:100%;order:3;margin:0}.control-top .back-link{margin-left:auto}.control-intro h1{font-size:clamp(22px,7vw,28px)}.editor,.tools{padding:14px}.timer-row>*{flex:1 1 auto;min-width:0}}
