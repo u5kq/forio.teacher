@@ -137,3 +137,43 @@ html,body{width:100%;max-width:100%;overflow-x:hidden}
 .import-lesson{display:flex;align-items:center;justify-content:center;gap:8px;cursor:pointer}
 .import-lesson input{max-width:100%;min-width:0;font-size:11px}
 #exportCurrent{white-space:nowrap}
+
+
+/* v0.17.1 — studio viewport and panel visibility corrections */
+.studio-head{height:56px;min-height:56px;flex-wrap:nowrap;overflow:visible}
+.studio-head .brand{min-width:0;flex:0 1 auto;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.head-actions{flex:0 0 auto;min-width:0;flex-wrap:nowrap;white-space:nowrap}
+.studio{height:calc(100dvh - 56px);min-height:0}
+.work-area,.canvas-wrap,.paper{min-width:0}
+.canvas-wrap{min-height:0;overflow:auto}
+.paper{width:min(100%,1180px);height:auto;aspect-ratio:16/9}
+.canvas-wrap canvas{width:100%;height:100%;max-width:100%}
+.pagebar{min-width:0}
+@media(max-width:1024px){
+ .studio{grid-template-columns:44px minmax(0,1fr)}
+ .mobile-inspector-toggle{display:inline-flex}
+ .inspector{display:none;position:fixed;z-index:12;top:56px;right:8px;bottom:8px;width:min(320px,88vw);max-height:calc(100dvh - 64px);overflow:auto;border:1px solid #e7e8eb;border-radius:8px;box-shadow:0 12px 36px #17191d22;background:#fff}
+ .studio.inspector-open .inspector{display:block}
+}
+@media(max-width:560px){
+ .studio-head{height:52px;min-height:52px;padding:0 9px;gap:5px}
+ .studio{height:calc(100dvh - 52px);grid-template-columns:40px minmax(0,1fr)}
+ .rail{width:40px}
+ .head-actions{gap:3px}
+ .head-actions button{padding:6px 7px;font-size:9px}
+ .head-actions #saveState,.head-actions a{display:none}
+ .studio-head .brand{font-size:12px;gap:4px}
+ .studio-head .brand img{width:24px;height:24px}
+ .toolbar{align-items:flex-start;gap:6px}
+ .tool-group{flex-wrap:wrap}
+ .canvas-wrap{padding:7px;place-items:start center}
+ .paper{width:100%;min-width:0}
+ .inspector{top:56px;bottom:6px;max-height:calc(100dvh - 62px)}
+ .pagebar{flex-wrap:nowrap;overflow-x:auto}
+}
+@media(max-width:380px){
+ .studio-head .brand>span:not(.release-tag){display:none}
+ .head-actions #exportCurrent{display:none}
+ .tool-group label{font-size:8px}
+ .tool-group button,.upload{font-size:9px;padding:5px}
+}
