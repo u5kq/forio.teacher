@@ -4,9 +4,13 @@
 
 forio.teacher は、授業づくり・教材制作・教室運営・校内業務を支援する総合プラットフォームです。
 
-- Current version: **v0.27.0**
+- Current version: **v0.29.0**
 - Stage: Interactive local-first prototype
 - Repository: Public / `main`
+
+## Device sharing status
+- Current cross-device handoff: export/import a JSON backup; transfer it through a trusted local Wi-Fi file-sharing method.
+- Direct Wi-Fi pairing and live synchronization are not implemented in this static GitHub Pages preview. They require an authenticated signaling/sync service or a separately hosted local-network service, with access controls and conflict handling.
 
 ## Product strategy\nSee [docs/PRODUCT-STRATEGY.md](docs/PRODUCT-STRATEGY.md) for the evidence-based problem map, product architecture and phased roadmap.\n\n## Dashboard overview
 - Horizontal task-category navigation for quick access to teaching, classroom, collaboration and daily workflow modules.
