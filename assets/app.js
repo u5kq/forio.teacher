@@ -3,7 +3,7 @@
 const $=s=>document.querySelector(s);
 const KEYS={tasks:"forio.teacher.tasks.v1",memo:"forio.teacher.memo.v1",periods:"forio.teacher.schedule.v1",library:"forio.teacher.library.v1",recent:"forio.teacher.recent.v1",events:"forio.teacher.events.v1",notices:"forio.teacher.notices.v1",prefs:"forio.teacher.preferences.v1"};
 const safe=(raw,fallback)=>{try{return JSON.parse(raw)}catch{return fallback}};
-const read=(key,fallback)=>safe(localStorage.getItem(key)||"",fallback);
+const read=(key,fallback)=>{try{return safe(localStorage.getItem(key)||"",fallback)}catch(e){return fallback}};
 const list=key=>{const v=read(key,[]);return Array.isArray(v)?v:[]};
 const write=(key,value)=>{try{localStorage.setItem(key,JSON.stringify(value));return true}catch(e){return false}};
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -123,9 +123,9 @@ function init(){
  taskList.addEventListener("change",e=>{const i=Number(e.target.dataset.task);if(e.target.matches("[data-task]")&&tasks[i]){tasks[i].done=e.target.checked;saveTasks()}});
  taskList.addEventListener("click",e=>{const b=e.target.closest("[data-remove-task]");if(b){tasks.splice(Number(b.dataset.removeTask),1);saveTasks()}});
  renderTasks();
- const memo=$("#lessonMemo");memo.value=localStorage.getItem(KEYS.memo)||"";
+ const memo=$("#lessonMemo");try{memo.value=localStorage.getItem(KEYS.memo)||""}catch(e){memo.value=""}
  const countMemo=()=>$("#memoCount").textContent=memo.value.length+" / 1800";countMemo();
- let memoDelay;memo.addEventListener("input",()=>{countMemo();$("#memoState").textContent="保存中…";clearTimeout(memoDelay);memoDelay=setTimeout(()=>{$("#memoState").textContent=localStorage.setItem(KEYS.memo,memo.value)===undefined?"保存済み":"保存済み"},300)});
+ let memoDelay;memo.addEventListener("input",()=>{countMemo();$("#memoState").textContent="保存中…";clearTimeout(memoDelay);memoDelay=setTimeout(()=>{try{localStorage.setItem(KEYS.memo,memo.value);$("#memoState").textContent="保存済み"}catch(e){$("#memoState").textContent="保存できません"}},300)});
  const slots=[...document.querySelectorAll("#scheduleList input")],stored=list(KEYS.periods);slots.forEach((x,i)=>x.value=stored[i]||"");
  let slotDelay;slots.forEach(x=>x.addEventListener("input",()=>{clearTimeout(slotDelay);$("#scheduleState").textContent="保存中…";slotDelay=setTimeout(()=>{$("#scheduleState").textContent=write(KEYS.periods,slots.map(y=>y.value))?"保存済み":"保存できません"},250)}));
  $("#version").textContent="v0.13.0";
