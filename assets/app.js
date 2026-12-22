@@ -45,7 +45,7 @@ function show(key,options={}){
  $("#crumb").textContent=key==="home"?"ホーム":modules[key][1];
  if(key==="home"){$("#sidebar").classList.remove("open");$("#menu").setAttribute("aria-expanded","false");home.classList.remove("hidden");detail.classList.add("hidden");recent("home");window.scrollTo({top:0,behavior:"smooth"});return}
  const m=modules[key];$("#eyebrow").textContent=m[0].toUpperCase();$("#title").textContent=m[1];$("#lead").textContent=m[2];
- home.classList.add("hidden");detail.classList.remove("hidden");$("#sidebar").classList.remove("open");
+ home.classList.add("hidden");detail.classList.remove("hidden");$("#sidebar").classList.remove("open");$("#menu").setAttribute("aria-expanded","false");
  recent(key);
  if(key==="library")panel.innerHTML=libraryMarkup();
  else if(key==="timer")panel.innerHTML=timerMarkup();
