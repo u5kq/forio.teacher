@@ -104,7 +104,7 @@ async function restoreFile(file){if(!file)return;if(file.size>3*1024*1024){alert
 function prefs(){return read(KEYS.prefs,{})}
 function applyPrefs(){const p=prefs();document.body.classList.toggle("dark-mode",p.theme==="dark");document.body.classList.toggle("compact-mode",p.compact===true)}
 function togglePref(key){const p=prefs();if(key==="theme")p.theme=p.theme==="dark"?"light":"dark";else p.compact=!p.compact;write(KEYS.prefs,p);applyPrefs();if($("#title")?.textContent==="設定・アカウント")bindSettings()}
-function bindSettings(){const p=prefs();$("#settingTheme").textContent=p.theme==="dark"?"オン":"オフ";$("#settingCompact").textContent=p.compact?"オン":"オフ";$("#settingTheme").onclick=()=>togglePref("theme");$("#settingCompact").onclick=()=>togglePref("compact");$("#settingBackup").onclick=backup;$("#settingRestore").onclick=()=>$("#backupImportFile").click()}
+function bindSettings(){const p=prefs();$("#settingTheme").textContent=p.theme==="dark"?"オン":"オフ";$("#settingCompact").textContent=p.compact?"オン":"オフ";$("#settingTheme").onclick=()=>togglePref("theme");$("#settingCompact").onclick=()=>togglePref("compact");}
 function createFor(type){show("library");setTimeout(()=>{$("#draftType").value=type;$("#draftTitle").focus()},0)}
 function openCommand(){const o=$("#commandPalette");o.hidden=false;$("#commandInput").value="";drawCommands();$("#commandInput").focus()}
 function closeCommand(){$("#commandPalette").hidden=true}
