@@ -1,4 +1,4 @@
-const CACHE="forio-teacher-v0.23.1";
+const CACHE="forio-teacher-v0.23.2";
 const CORE=["./index.html","./assets/styles.css","./assets/app.js","./assets/icon.svg","./manifest.webmanifest"];
 self.addEventListener("install",event=>{
  event.waitUntil(caches.open(CACHE).then(cache=>cache.addAll(CORE)).then(()=>self.skipWaiting()));
@@ -19,7 +19,7 @@ self.addEventListener("fetch",event=>{
   return;
  }
  const core=CORE.some(path=>new URL(path,self.location.href).pathname===url.pathname);
- if(core||/.(?:css|js|svg|png|webmanifest)$/.test(url.pathname)){
+ if(core||/\.(?:css|js|svg|png|webmanifest)$/.test(url.pathname)){
   event.respondWith(fetch(request).then(response=>{
    if(response.ok)caches.open(CACHE).then(cache=>cache.put(request,response.clone()));
    return response;
