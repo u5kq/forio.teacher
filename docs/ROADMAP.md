@@ -10,11 +10,11 @@ Items are plans, not completed functionality. Mark complete only after implement
 - [x] Initial privacy and architecture notes
 
 ## Phase 1 — DIGITAL BOARD MVP
-- [ ] Dedicated classroom display view
-- [ ] Teacher control view
+- [x] Dedicated classroom display view (initial prototype)
+- [x] Teacher control view (initial prototype)
 - [ ] Pairing with revocable classroom code / QR
-- [ ] Realtime text and slide-state synchronization
-- [ ] Fullscreen and reconnect behavior
+- [x] Same-browser tab synchronization (prototype only)\n- [ ] Cross-device realtime synchronization
+- [ ] Fullscreen and reconnect behavior (next iteration)
 - [ ] Device/browser compatibility tests
 
 ## Phase 2 — Teaching tools
