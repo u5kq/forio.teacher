@@ -4,7 +4,7 @@
 
 forio.teacher は、授業づくり・教材制作・教室運営・校内業務を支援する総合プラットフォームです。
 
-- Current version: **v0.19.0**
+- Current version: **v0.21.0**
 - Stage: Interactive local-first prototype
 - Repository: Public / `main`
 
@@ -34,6 +34,7 @@ The navigation is organized around teacher tasks rather than technical subsystem
 - My Library: local draft creation, editing, duplication, search, print, and JSON export.
 - BOARD STUDIO lesson library: save, open, delete, and portable JSON import/export.
 - Command palette: Ctrl/Cmd+K quick actions and module navigation.
+- Home agenda: the next seven days of locally saved events, sorted by date and time.
 - Local backup/restore: browser-local tasks, notes, schedule and library data.
 - Classroom timer, personal schedule and local notice drafts.
 
