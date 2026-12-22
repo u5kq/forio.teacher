@@ -1312,3 +1312,72 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,
  .page-guide{padding:15px}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+
+/* v0.25.0 — collapsible navigation and consistent page top alignment */
+:root{--sidebar-expanded:250px;--sidebar-compact:76px}
+.sidebar{width:var(--sidebar-expanded);overflow-x:hidden;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin}
+main{margin-left:var(--sidebar-expanded);width:calc(100% - var(--sidebar-expanded));transition:margin-left .2s ease,width .2s ease}
+body.sidebar-collapsed .sidebar{width:var(--sidebar-compact);padding:20px 10px 14px}
+body.sidebar-collapsed main{margin-left:var(--sidebar-compact);width:calc(100% - var(--sidebar-compact))}
+body.sidebar-collapsed .brand{justify-content:center;padding:0 0 24px}
+body.sidebar-collapsed .brand-word,body.sidebar-collapsed .sidebar-caption,
+body.sidebar-collapsed #nav .nav-section,body.sidebar-collapsed #nav .nav-link>span:not(.nav-symbol),
+body.sidebar-collapsed .privacy>div,body.sidebar-collapsed .user>div{display:none!important}
+body.sidebar-collapsed #nav .nav-link{display:grid;place-items:center;width:100%;min-height:44px;padding:5px}
+body.sidebar-collapsed #nav .nav-symbol{display:grid;place-items:center;width:34px;height:34px;margin:0;font-size:17px}
+body.sidebar-collapsed .side-bottom{margin-top:auto}
+body.sidebar-collapsed .privacy{justify-content:center;padding:10px 0;background:transparent}
+body.sidebar-collapsed .user{justify-content:center;padding:12px 0 0}
+.menu{display:inline-grid;place-items:center;flex:0 0 36px;width:36px;height:36px;border:1px solid #e3e9e3;border-radius:8px;background:#fff;color:#365448;cursor:pointer}
+#detail.content{display:block;width:100%;max-width:none;min-height:calc(100vh - 60px);margin:0;padding:clamp(24px,3vw,42px) clamp(18px,3.3vw,50px) 60px;overflow:visible}
+#detail.content>*{position:relative;top:auto;align-self:auto}
+#detail>#eyebrow{display:block;margin:0 0 7px}
+#detail>h1{margin:0 0 8px;line-height:1.35}
+#detail>#lead{margin:0;line-height:1.8}
+#detail .panel{margin:22px 0 0;padding:0;width:100%;max-width:none}
+#detail .panel>*:first-child{margin-top:0}
+#detail .panel>*{scroll-margin-top:82px}
+.system-page{display:grid;gap:18px;width:100%;max-width:1100px;margin:0}
+.system-page-head{display:grid;gap:5px;margin:0 0 2px;padding:0 0 17px;border-bottom:1px solid var(--surface-line)}
+.system-page-head>small,.system-section-head small,.settings-list article>div>small,.help-grid article>small{font-size:10px;font-weight:800;letter-spacing:.12em;color:var(--accent-strong)}
+.system-page-head h2{margin:0;font-size:clamp(21px,2vw,26px);font-weight:800;line-height:1.4}
+.system-page-head p{margin:0;color:#64736a;font-size:13px;line-height:1.8;font-weight:500}
+.settings-list{display:grid;gap:10px;margin:0}
+.settings-list article{display:flex;align-items:center;justify-content:space-between;gap:18px;padding:17px 19px;border:1px solid var(--surface-line);border-radius:10px;background:#fff}
+.settings-list article h3{margin:5px 0;font-size:15px;font-weight:800}
+.settings-list article p{margin:0;color:#66746b;font-size:12px;line-height:1.8}
+.status-pill{flex:none;padding:5px 9px;border-radius:20px;background:#f1f3ef;color:#647166;font-size:10px;font-weight:750}
+.status-pill.preview{background:#edf4ef;color:#27624c}
+.appearance-settings{margin:0;padding:19px 20px;border:1px solid var(--surface-line);border-radius:10px;background:#fff}
+.system-section-head{display:flex;align-items:end;justify-content:space-between;gap:12px;margin-bottom:8px}
+.system-section-head h3{margin:4px 0 0;font-size:17px;font-weight:800}
+.system-section-head p{margin:0;color:#78847c;font-size:11px}
+.appearance-row{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px 0;border-top:1px solid #edf0ed}
+.appearance-row b{font-size:13px;font-weight:800}
+.appearance-row p{margin:3px 0 0;color:#6b786f;font-size:12px;line-height:1.7}
+.appearance-row button{flex:none;min-width:94px}
+.help-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}
+.help-grid article{display:grid;align-content:start;gap:8px;padding:18px;border:1px solid var(--surface-line);border-radius:10px;background:#fff}
+.help-grid h3{margin:0;font-size:15px;font-weight:800}
+.help-grid p{margin:0;color:#65736a;font-size:12px;line-height:1.85}
+.help-grid button{justify-self:start;border:0;background:transparent;color:var(--accent-strong);font:inherit;font-size:12px;font-weight:800;padding:5px 0}
+.help-shortcut{justify-self:start;padding:5px 9px;border:1px solid #e3e9e3;border-radius:6px;background:#f8faf7;font-size:11px;font-weight:750}
+.privacy-notice{margin:0}
+.system-related{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding-top:14px;border-top:1px solid var(--surface-line)}
+.system-related>b{margin-right:5px;font-size:12px;font-weight:800}
+.system-related button{border:1px solid #dfe8e0;border-radius:7px;background:#fff;color:#285842;padding:8px 11px;font:inherit;font-size:11px;font-weight:750}
+@media(max-width:760px){
+ body.sidebar-collapsed .sidebar{width:min(300px,86vw);padding:24px 16px 18px}
+ body.sidebar-collapsed .brand{justify-content:flex-start;padding:0 8px 27px}
+ body.sidebar-collapsed .brand-word,body.sidebar-collapsed .sidebar-caption,body.sidebar-collapsed #nav .nav-section,body.sidebar-collapsed #nav .nav-link>span:not(.nav-symbol),body.sidebar-collapsed .privacy>div,body.sidebar-collapsed .user>div{display:initial!important}
+ body.sidebar-collapsed #nav .nav-link{display:flex;place-items:initial;width:100%;min-height:40px;padding:4px 9px}
+ body.sidebar-collapsed #nav .nav-symbol{display:inline-grid;width:30px;height:30px;margin-right:8px}
+ main,body.sidebar-collapsed main{margin-left:0;width:100%}
+ .menu{display:inline-grid}
+ #detail.content{padding:23px 16px 42px}
+ .settings-list article{align-items:flex-start;padding:15px;gap:10px}
+ .system-section-head{display:block}
+ .system-section-head p{margin-top:5px}
+ .help-grid{grid-template-columns:1fr}
+}
+@media(max-width:420px){.settings-list article{display:block}.settings-list article .status-pill{display:inline-block;margin-top:10px}.appearance-settings{padding:15px}.appearance-row{align-items:flex-start}.appearance-row button{min-width:80px}}
