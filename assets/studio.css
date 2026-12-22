@@ -214,3 +214,59 @@ html,body{width:100%;max-width:100%;overflow-x:hidden}
 @media(max-width:1024px){.inspector{transform:translateX(105%);opacity:0;pointer-events:none;display:block!important}.studio.inspector-open .inspector{transform:translateX(0);opacity:1;pointer-events:auto}.studio.inspector-open:after{content:"";position:fixed;inset:56px 0 0;background:rgba(20,30,24,.16);z-index:7;pointer-events:none}.inspector{z-index:8}}
 @media(max-width:560px){.studio-head{gap:7px}.head-actions button{min-height:34px}.toolbar{align-content:flex-start}.canvas-wrap{align-content:start}.paper{border-radius:5px}}
 @media(prefers-reduced-motion:reduce){.studio,.tool,.paper,.inspector{transition:none!important}}
+
+
+/* v0.30.0 — viewport-fit studio layout */
+html,body{width:100%;height:100%;min-height:0;overflow:hidden}
+body{display:flex;flex-direction:column}
+.studio-head{flex:0 0 56px;min-width:0;gap:clamp(7px,1vw,14px);padding-inline:clamp(10px,1.5vw,22px)}
+.studio-head .brand{min-width:0;overflow:hidden;text-overflow:ellipsis}
+.studio{flex:1 1 auto;width:100%;height:auto;min-height:0;grid-template-columns:50px minmax(0,1fr) clamp(250px,22vw,320px);overflow:hidden}
+.rail{min-height:0;overflow-y:auto}
+.work-area{min-height:0;min-width:0;grid-template-rows:auto minmax(0,1fr) auto}
+.toolbar{min-height:48px;max-height:26vh;overflow:auto;align-content:center;gap:clamp(6px,.8vw,12px);padding:8px clamp(8px,1vw,15px)}
+.tool-group{flex:0 1 auto;gap:clamp(4px,.6vw,8px)}
+.tool-group label{font-size:11px;white-space:nowrap}
+.tool-group button,.upload{min-height:34px;white-space:nowrap;font-size:11px}
+.canvas-wrap{min-height:0;min-width:0;overflow:auto;display:grid;place-items:center;padding:clamp(8px,1.5vw,22px)}
+.paper{width:min(100%,calc((100dvh - 190px)*1.7778));height:auto;aspect-ratio:16/9;flex:none}
+.canvas-wrap canvas{width:100%;height:100%;display:block}
+.pagebar{min-height:48px;max-height:64px;overflow-x:auto;overflow-y:hidden;flex-wrap:nowrap;white-space:nowrap}
+.inspector{min-height:0;max-height:100%;overflow-y:auto;overscroll-behavior:contain}
+@media(max-width:1100px){
+ .studio{grid-template-columns:44px minmax(0,1fr)}
+ .inspector{position:fixed;top:56px;right:10px;bottom:10px;width:min(340px,88vw);max-height:calc(100dvh - 66px);transform:translateX(110%);opacity:0;pointer-events:none;display:block!important;z-index:20}
+ .studio.inspector-open .inspector{transform:translateX(0);opacity:1;pointer-events:auto}
+ .studio.inspector-open:after{content:"";position:fixed;inset:56px 0 0;background:rgba(20,30,24,.18);z-index:19;pointer-events:none}
+ .mobile-inspector-toggle{display:inline-flex}
+}
+@media(max-width:650px){
+ .studio-head{flex:0 0 52px;height:52px;min-height:52px;padding-inline:9px;gap:5px}
+ .studio-head .brand{font-size:12px;gap:5px}
+ .studio-head .brand img{width:24px;height:24px}
+ .head-actions{gap:4px}
+ .head-actions button{min-height:32px;padding:6px 8px;font-size:10px}
+ .head-actions #saveState,.head-actions a{display:none}
+ .studio{grid-template-columns:40px minmax(0,1fr)}
+ .rail{width:40px;padding:8px 3px}
+ .tool{width:32px;height:32px}
+ .toolbar{max-height:30vh;justify-content:flex-start;align-items:center;overflow:auto;padding:7px;gap:6px}
+ .tool-group{flex-wrap:wrap}
+ .tool-group label{font-size:9px}
+ .tool-group button,.upload{min-height:30px;padding:5px 7px;font-size:9px}
+ .tool-group input[type=range]{width:54px}
+ .canvas-wrap{place-items:start center;padding:8px}
+ .paper{width:100%;max-width:100%;min-width:0}
+ .pagebar{min-height:44px;padding:5px 7px;gap:5px}
+ .pagebar button{padding:6px 8px;font-size:10px}
+ .pagebar span{font-size:10px}
+ .inspector{top:58px;right:7px;bottom:7px;width:min(310px,90vw);max-height:calc(100dvh - 65px)}
+}
+@media(max-height:620px) and (min-width:651px){
+ .studio-head{flex-basis:48px;height:48px;min-height:48px}
+ .studio{height:auto}
+ .toolbar{max-height:22vh}
+ .canvas-wrap{padding:7px}
+ .paper{width:min(100%,calc((100dvh - 150px)*1.7778))}
+}
+@media(prefers-reduced-motion:reduce){.studio-head,.studio,.rail,.tool,.toolbar,.canvas-wrap,.paper,.pagebar,.inspector{transition:none!important}}
