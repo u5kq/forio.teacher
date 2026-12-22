@@ -3,7 +3,7 @@
 ## Identity and interface
 - [x] Original application icon and web manifest
 - [x] Independent color system and BOARD STUDIO visual identity
-- [ ] Full design-system coverage across every module
+- [x] Task-based navigation and grouped module directory\n- [x] Module search and clear planned/available status labels\n- [ ] Full design-system coverage across every module
 - [x] Initial mobile inspector access and keyboard shortcuts
 - [ ] Full accessibility and responsive QA across target devices
 
