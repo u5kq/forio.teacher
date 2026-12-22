@@ -4,7 +4,7 @@
 
 forio.teacher は、授業づくり・教材制作・教室運営・校内業務を支援する総合プラットフォームです。
 
-- Current version: **v0.30.0**
+- Current version: **v0.31.0**
 - Stage: Interactive local-first prototype
 - Repository: Public / `main`
 
@@ -33,7 +33,7 @@ forio.teacher は、授業づくり・教材制作・教室運営・校内業務
 
 The navigation is organized around teacher tasks rather than technical subsystems. Planned modules are clearly labeled until implemented.
 
-## Core modules
+## Staffroom Desk\n\n- Personal local-first work queue for requests, documents, reminders and classroom preparation.\n- Tracks category, due date, note, priority and status (open / doing / done).\n- Search, filter, summary counts and JSON export.\n- Local browser storage only; no staff-wide synchronization or production personal-data handling.\n\n## Core modules
 
 - My Library: local draft creation, editing, duplication, search, print, and JSON export.
 - BOARD STUDIO lesson library: save, open, delete, and portable JSON import/export.
