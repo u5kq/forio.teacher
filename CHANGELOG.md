@@ -1,3 +1,16 @@
+## [v0.37.0] — 2026-12-22
+
+### Layout and usability refinement
+- Rebuild the VERSION HISTORY rows as a compact two-column list with consistent line-height, padding, separators, and wrapping on iPad and mobile.
+- Reduce excess footer and page-bottom spacing without forcing content to stretch vertically.
+- Align workbench intro, tabs, compose/list panels, saved-item headings, and related links to their content height.
+- Improve long titles, notes, and timestamps wrapping so they do not create overflow or oversized rows.
+- Align all app asset references and Service Worker cache to v0.37.0.
+
+### Verification scope
+- Source-level JavaScript and Service Worker syntax, CSS brace balance, duplicate IDs, and version references checked.
+- Real iPad/Safari visual checks and complete per-feature interaction tests remain to be performed.
+
 ## [v0.36.0] — 2026-12-22
 
 ### Workspace structure
