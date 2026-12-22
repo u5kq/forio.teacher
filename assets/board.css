@@ -44,3 +44,8 @@ body:not(.display-only) .primary:hover{background:#08090b}
 body:not(.display-only) .secondary{background:#fff;border-color:#e1e2e5;color:#33373e}
 body:not(.display-only) input,body:not(.display-only) textarea,body:not(.display-only) select{background:#fff;color:#17191d;border-color:#e1e2e5}
 body.display-only{background:#fff!important;color:#111!important}
+
+/* v0.14.2 — shared typography for board controls */
+body:not(.display-only){font-family:"Noto Sans JP","Hiragino Kaku Gothic ProN","Yu Gothic",Meiryo,sans-serif}
+body:not(.display-only) h1,body:not(.display-only) h2,body:not(.display-only) h3{font-family:"Klee One","Noto Sans JP",sans-serif;font-weight:600}
+body.display-only{font-family:"Noto Sans JP","Hiragino Kaku Gothic ProN","Yu Gothic",Meiryo,sans-serif}
