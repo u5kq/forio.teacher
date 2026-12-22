@@ -125,3 +125,23 @@ body.display-only{height:100%;min-height:100dvh;overflow:auto!important}
  .display-only .canvas h1{font-size:clamp(25px,7vw,42px);line-height:1.35}
  .display-only .board-body{font-size:clamp(16px,4vw,22px);line-height:1.75}
 }
+
+
+/* v0.24.0 — board control spacing and alignment */
+.control-shell{padding:30px clamp(18px,4vw,56px)}
+.control-top{gap:18px;margin-bottom:4px}
+.control-intro{padding:38px 0 26px}
+.control-intro h1{margin:7px 0 9px;line-height:1.4}
+.control-intro p{line-height:1.8;margin:0}
+.control-grid{gap:18px;margin-top:18px;align-items:start}
+.editor,.tools{padding:clamp(16px,2vw,24px);border-radius:10px}
+.field{margin-bottom:17px}
+.field label{display:block;margin-bottom:7px;line-height:1.6}
+.editor input,.editor textarea,.tools input,.tools textarea{padding:10px 12px;border-radius:7px;line-height:1.7}
+.themes,.actions,.timer-row{gap:8px}
+.actions{align-items:center;margin-top:19px}
+.mini-board{padding:clamp(18px,2.5vw,28px);border-radius:9px;line-height:1.8}
+.preview-label{margin-bottom:10px}
+.tools .notice{margin-top:17px;padding:14px;border-radius:8px;line-height:1.8}
+.control-footer{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:24px;padding-top:16px;border-top:1px solid #e7ebe6;font-size:11px}
+@media(max-width:760px){.control-shell{padding:20px 16px}.control-intro{padding:27px 0 20px}.control-grid{gap:12px}.editor,.tools{padding:16px}.control-footer{margin-top:18px}}
