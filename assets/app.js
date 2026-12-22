@@ -43,7 +43,7 @@ function show(key,options={}){
  if(options.history!==false){const state={forioView:key};if(history.state?.forioView!==key)history.pushState(state,"","#"+key)}
  document.querySelectorAll("#nav [data-view]").forEach(b=>b.classList.toggle("active",b.dataset.view===key));
  $("#crumb").textContent=key==="home"?"ホーム":modules[key][1];
- if(key==="home"){home.classList.remove("hidden");detail.classList.add("hidden");recent("home");return}
+ if(key==="home"){$("#sidebar").classList.remove("open");$("#menu").setAttribute("aria-expanded","false");home.classList.remove("hidden");detail.classList.add("hidden");recent("home");window.scrollTo({top:0,behavior:"smooth"});return}
  const m=modules[key];$("#eyebrow").textContent=m[0].toUpperCase();$("#title").textContent=m[1];$("#lead").textContent=m[2];
  home.classList.add("hidden");detail.classList.remove("hidden");$("#sidebar").classList.remove("open");
  recent(key);
@@ -169,7 +169,7 @@ $("#back").onclick=()=>show("home");
 $("#commandOpen").onclick=openCommand;
 $("#commandPalette").addEventListener("click",e=>{if(e.target.id==="commandPalette")closeCommand()});
 $("#commandInput").addEventListener("input",drawCommands);
-$("#commandInput").addEventListener("keydown",e=>{if(e.key==="ArrowDown"||e.key==="ArrowUp"){e.preventDefault();commandActive=(commandActive+(e.key==="ArrowDown"?1:-1)+commandItems.length)%commandItems.length;document.querySelectorAll(".command-result").forEach((b,i)=>b.classList.toggle("selected",i===commandActive))}if(e.key==="Enter")runCommand();if(e.key==="Escape")closeCommand()});
+$("#commandInput").addEventListener("keydown",e=>{if((e.key==="ArrowDown"||e.key==="ArrowUp")&&commandItems.length){e.preventDefault();commandActive=(commandActive+(e.key==="ArrowDown"?1:-1)+commandItems.length)%commandItems.length;document.querySelectorAll(".command-result").forEach((b,i)=>b.classList.toggle("selected",i===commandActive))}if(e.key==="Enter")runCommand();if(e.key==="Escape")closeCommand()});
 $("#commandResults").addEventListener("click",e=>{const b=e.target.closest("[data-command-index]");if(b){commandActive=Number(b.dataset.commandIndex);runCommand()}});
 document.addEventListener("keydown",e=>{if((e.metaKey||e.ctrlKey)&&e.key.toLowerCase()==="k"){e.preventDefault();openCommand()}if(e.key==="Escape"&&!$("#commandPalette").hidden)closeCommand();if(e.key==="/"&&!e.metaKey&&!e.ctrlKey&&!/input|textarea|select/i.test(document.activeElement.tagName)){e.preventDefault();$("#moduleSearch").focus()}});
 $("#backupImportFile").addEventListener("change",e=>{if(e.target.files?.[0])restoreFile(e.target.files[0]).finally(()=>e.target.value="")});
