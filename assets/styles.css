@@ -1568,3 +1568,42 @@ body{font-size:calc(14px * var(--user-scale,1))}
 @media(max-width:1050px){.settings-overview{grid-template-columns:repeat(2,minmax(0,1fr))}.page-workspace .workbench{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:760px){:root{--page-gutter:16px}.appearance-settings .system-section-head{display:block}.appearance-row{grid-template-columns:minmax(0,1fr);gap:10px;padding:14px 0}.appearance-row button{justify-self:start!important}.appearance-row select,.appearance-row input[type=range]{max-width:none}.settings-overview{grid-template-columns:repeat(2,minmax(0,1fr))}.page-workspace .workbench-compose,.page-workspace .workbench-list{padding:clamp(14px,4vw,18px)}}
 @media(max-width:390px){:root{--page-gutter:13px}.content,#detail.content{padding-inline:var(--page-gutter)}.settings-overview{gap:8px}.settings-overview>div{padding:11px}}
+
+/* v0.29.0 — unified shell geometry, transitions and home spacing */
+:root{--sidebar-expanded:260px;--sidebar-compact:76px;--page-gutter:clamp(18px,2.6vw,44px)}
+.sidebar{width:var(--sidebar-expanded);transition:width .28s cubic-bezier(.2,.75,.25,1),transform .28s cubic-bezier(.2,.75,.25,1),padding .28s ease;will-change:width}
+main{margin-left:var(--sidebar-expanded);width:calc(100% - var(--sidebar-expanded));min-width:0;transition:margin-left .28s cubic-bezier(.2,.75,.25,1),width .28s cubic-bezier(.2,.75,.25,1)}
+body.sidebar-collapsed .sidebar{width:var(--sidebar-compact);padding:22px 10px 16px}
+body.sidebar-collapsed main{margin-left:var(--sidebar-compact);width:calc(100% - var(--sidebar-compact))}
+body.sidebar-collapsed .brand{justify-content:center;padding-inline:0}
+body.sidebar-collapsed .brand-word,body.sidebar-collapsed .sidebar-caption,body.sidebar-collapsed #nav .nav-section,body.sidebar-collapsed #nav .nav-link>span:not(.nav-symbol),body.sidebar-collapsed .privacy>div,body.sidebar-collapsed .user>div{display:none!important}
+body.sidebar-collapsed #nav .nav-link{display:grid;place-items:center;width:100%;min-height:44px;padding:5px}
+body.sidebar-collapsed #nav .nav-link .nav-symbol{display:grid;place-items:center;width:34px;height:34px;margin:0;font-size:17px}
+#menu{display:grid;place-items:center;flex:0 0 38px;width:38px;height:38px;border:1px solid #e3e9e3;border-radius:9px;background:#fff;color:#315c50;cursor:pointer;transition:background .18s ease,border-color .18s ease,transform .18s ease}
+#menu:hover{background:#eef4ef;border-color:#c5d6c8}
+#menu:active{transform:scale(.94)}
+.top{justify-content:flex-start;gap:clamp(10px,1.5vw,20px)}
+.top>div:first-of-type{flex:0 1 auto;white-space:nowrap}
+.workspace-search{margin-left:auto}
+.content{padding-top:clamp(22px,2.4vw,34px);padding-bottom:clamp(38px,5vw,64px)}
+#welcome,.welcome{margin-bottom:clamp(18px,2.4vw,30px)}
+.welcome h1{font-size:clamp(25px,2.7vw,34px);line-height:1.4;font-weight:800}
+.welcome p{margin-top:8px;font-size:13px;line-height:1.85}
+.desk-overview,.prep-desk,.agenda-card,.hero,.home-extra,.catalog{margin-top:clamp(18px,2.2vw,28px)}
+.desk-overview-grid,.prep-grid,.home-extra,.catalog-grid{gap:clamp(10px,1.3vw,16px)}
+.prep-card,.desk-overview-grid>button,.agenda-card,.home-extra-card,.catalog-group{padding:clamp(15px,1.8vw,23px)}
+.prep-card h3,.agenda-head h3,.home-extra-card h3,.catalog-head h2{font-weight:800;line-height:1.45}
+.content p,.panel p{overflow-wrap:anywhere}
+#detail .panel{scroll-margin-top:76px}
+#detail .panel>*{animation:workspace-enter .24s ease both}
+@keyframes workspace-enter{from{opacity:.0;transform:translateY(7px)}to{opacity:1;transform:translateY(0)}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important}}
+@media(max-width:760px){
+ .sidebar{width:min(300px,86vw)!important;transition:transform .26s cubic-bezier(.2,.75,.25,1);padding:22px 15px 16px}
+ main,body.sidebar-collapsed main{margin-left:0!important;width:100%!important}
+ body.sidebar-collapsed .sidebar{width:min(300px,86vw)!important}
+ body.sidebar-collapsed .brand-word,body.sidebar-collapsed .sidebar-caption,body.sidebar-collapsed #nav .nav-section,body.sidebar-collapsed #nav .nav-link>span:not(.nav-symbol),body.sidebar-collapsed .privacy>div,body.sidebar-collapsed .user>div{display:initial!important}
+ body.sidebar-collapsed #nav .nav-link{display:flex;place-items:initial;width:100%;min-height:42px;padding:5px 9px}
+ .top{gap:8px}
+}
+@media(max-width:420px){.welcome{align-items:flex-start;gap:12px}.welcome h1{font-size:24px}.desk-overview-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
