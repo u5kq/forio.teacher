@@ -4,11 +4,15 @@
 
 forio.teacher は、授業づくり・教材制作・教室運営・校内業務を支援する総合プラットフォームです。
 
-- Current version: **v0.17.0**
+- Current version: **v0.19.0**
 - Stage: Interactive local-first prototype
 - Repository: Public / `main`
 
-## Product strategy\nSee [docs/PRODUCT-STRATEGY.md](docs/PRODUCT-STRATEGY.md) for the evidence-based problem map, product architecture and phased roadmap.\n\n## Product principles
+## Product strategy\nSee [docs/PRODUCT-STRATEGY.md](docs/PRODUCT-STRATEGY.md) for the evidence-based problem map, product architecture and phased roadmap.\n\n## Dashboard overview
+- Horizontal task-category navigation for quick access to teaching, classroom, collaboration and daily workflow modules.
+- Local summary cards for incomplete tasks, saved library items, registered events and announcements.
+
+## Product principles
 1. Teacher-first: 日々の業務に沿った、迷わず使える設計。
 2. One workspace: 授業・教材・クラス・校内業務を統合。
 3. Multi-device: PC、タブレット、スマートフォン、教室の大型画面を想定。
