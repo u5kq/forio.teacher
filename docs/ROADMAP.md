@@ -4,7 +4,8 @@
 - [x] Original application icon and web manifest
 - [x] Independent color system and BOARD STUDIO visual identity
 - [ ] Full design-system coverage across every module
-- [ ] Accessibility and responsive QA across target devices
+- [x] Initial mobile inspector access and keyboard shortcuts
+- [ ] Full accessibility and responsive QA across target devices
 
 ## DIGITAL BOARD
 - [x] Dedicated classroom display view
