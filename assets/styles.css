@@ -2284,10 +2284,10 @@ footer{
 @media(max-width:1180px){
  :root{--sidebar-expanded:218px;--sidebar-width:var(--sidebar-expanded);--layout-gutter:clamp(18px,2.5vw,30px)}
 }
-@media(max-width:820px) and (min-width:651px){
+@media(max-width:820px) and (min-width:761px){
  :root{--sidebar-expanded:204px;--sidebar-width:var(--sidebar-expanded);--layout-gutter:20px}
 }
-@media(max-width:650px){
+@media(max-width:760px){
  :root{--sidebar-expanded:0px;--sidebar-width:0px;--layout-gutter:15px}
  .sidebar{width:min(286px,86vw)!important}
  main,body.sidebar-collapsed main{
