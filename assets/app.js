@@ -262,7 +262,7 @@ function init(){
  let memoDelay;memo.addEventListener("input",()=>{countMemo();$("#memoState").textContent="保存中…";clearTimeout(memoDelay);memoDelay=setTimeout(()=>{try{localStorage.setItem(KEYS.memo,memo.value);$("#memoState").textContent="保存済み"}catch(e){$("#memoState").textContent="保存できません"}},300)});
  const slots=[...document.querySelectorAll("#scheduleList input")],stored=list(KEYS.periods);slots.forEach((x,i)=>x.value=stored[i]||"");
  let slotDelay;slots.forEach(x=>x.addEventListener("input",()=>{clearTimeout(slotDelay);$("#scheduleState").textContent="保存中…";slotDelay=setTimeout(()=>{$("#scheduleState").textContent=write(KEYS.periods,slots.map(y=>y.value))?"保存済み":"保存できません"},250)}));
- $("#version").textContent="v0.40.0";
+ $("#version").textContent="v0.41.0";
 }
 document.addEventListener("click",e=>{
  const nav=e.target.closest("[data-view]");if(nav){show(nav.dataset.view);return}
@@ -318,5 +318,5 @@ $("#installApp").onclick=async()=>{if(!installPrompt){alert("iPhone・iPadでは
 applyPrefs();applyInterfaceIcons();init();renderRecent();renderSummary();
 setInterval(workspaceChimeTick,1000);
 window.addEventListener("popstate",e=>show(e.state?.forioView||"home",{history:false}));
-if("serviceWorker" in navigator)window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js?v=0.40.0").then(reg=>reg.update()).catch(()=>{}));
+if("serviceWorker" in navigator)window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js?v=0.41.0").then(reg=>reg.update()).catch(()=>{}));
 })();
