@@ -1,5 +1,5 @@
-const CACHE="forio-teacher-v0.42.0";
-const CORE=["./index.html","./assets/styles.css?v=0.42.0","./assets/app.js?v=0.42.0","./assets/icon.svg?v=0.42.0","./manifest.webmanifest","./studio.html","./assets/studio.css?v=0.42.0","./assets/studio.js?v=0.42.0","./control.html","./board.html","./assets/board.css?v=0.42.0","./assets/board.js?v=0.42.0"];
+const CACHE="forio-teacher-v0.43.0";
+const CORE=["./index.html","./assets/styles.css?v=0.43.0","./assets/app.js?v=0.43.0","./assets/icon.svg?v=0.43.0","./manifest.webmanifest","./studio.html","./assets/studio.css?v=0.43.0","./assets/studio.js?v=0.43.0","./control.html","./board.html","./assets/board.css?v=0.43.0","./assets/board.js?v=0.43.0"];
 self.addEventListener("install",event=>{event.waitUntil(caches.open(CACHE).then(cache=>cache.addAll(CORE)).then(()=>self.skipWaiting()))});
 self.addEventListener("activate",event=>{event.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(key=>key.startsWith("forio-teacher-")&&key!==CACHE).map(key=>caches.delete(key)))).then(()=>self.clients.claim()))});
 self.addEventListener("fetch",event=>{
