@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f7f8f6">
+<title>自動チャイム設定 | forio.teacher</title>
+<style>
+:root{font-family:"Noto Sans JP",system-ui,sans-serif;color:#26332c;background:#f6f8f6;font-synthesis:none}
+*{box-sizing:border-box}body{margin:0}.wrap{max-width:1080px;margin:auto;padding:22px clamp(16px,4vw,42px) 48px}
+header{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:10px 0 22px;border-bottom:1px solid #e3e9e3}
+.brand{color:#25382e;text-decoration:none;font-weight:800;letter-spacing:-.5px}.brand span{color:#64836e}
+.back{color:#55715e;text-decoration:none;font-size:12px}
+.intro{padding:30px 0 20px}.eyebrow{font-size:10px;letter-spacing:1.5px;color:#7a897e;font-weight:700}.intro h1{font-size:clamp(25px,4vw,34px);margin:8px 0}.intro p{font-size:13px;color:#78837b;line-height:1.8;margin:0}
+.grid{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(250px,.8fr);gap:16px;align-items:start}
+.card{background:#fff;border:1px solid #e5ebe5;border-radius:12px;padding:20px;box-shadow:0 3px 12px #26332c08}
+.card h2{font-size:15px;margin:0 0 5px}.sub{font-size:11px;color:#859087;margin:0 0 16px}
+.toolbar{display:flex;justify-content:space-between;gap:10px;align-items:center;margin-bottom:14px}
+button,input,select{font:inherit}button{cursor:pointer}
+.primary,.secondary,.danger{border-radius:8px;padding:9px 13px;font-size:12px;font-weight:700}
+.primary{border:1px solid #365c45;background:#365c45;color:#fff}.secondary{border:1px solid #dce5dc;background:#fff;color:#425c49}.danger{border:1px solid #f0dddd;background:#fff;color:#a34f4f}
+.rows{display:grid;gap:9px}.rowitem{border:1px solid #e8ede8;border-radius:9px;padding:12px;display:grid;grid-template-columns:100px minmax(100px,1fr) auto;gap:10px;align-items:center}
+.rowitem input[type=time],.rowitem input[type=text]{width:100%;min-width:0;border:1px solid #dfe6df;border-radius:7px;padding:9px;color:#29372e;background:#fff}
+.rowitem input[type=time]{font-weight:700;font-size:16px}.rowitem input[type=text]{font-size:12px}
+.rowmeta{grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.days{display:flex;gap:5px;flex-wrap:wrap}.day{font-size:10px;color:#69766d;display:flex;align-items:center;gap:3px;background:#f6f8f6;border-radius:6px;padding:5px 6px}.day input{accent-color:#52745c}
+.rowactions{display:flex;gap:8px;align-items:center}.enabled{font-size:10px;color:#617267;display:flex;gap:5px;align-items:center}.enabled input{accent-color:#52745c}
+.status{font-size:11px;color:#738078;min-height:18px;margin-top:12px}
+.side{display:grid;gap:14px}.clock{font-size:34px;font-weight:700;letter-spacing:1px;font-variant-numeric:tabular-nums;margin:7px 0}.date{font-size:11px;color:#839087}
+.toggleline{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 0;border-bottom:1px solid #edf0ed;font-size:12px}.toggleline:last-child{border:0}
+.switch{width:42px;height:24px;appearance:none;background:#dce3dc;border-radius:20px;position:relative;cursor:pointer;transition:.2s}.switch:checked{background:#52745c}.switch:before{content:"";position:absolute;width:18px;height:18px;left:3px;top:3px;background:#fff;border-radius:50%;transition:.2s}.switch:checked:before{transform:translateX(18px)}
+.volume{width:100%;accent-color:#52745c}.hint{font-size:10px;line-height:1.7;color:#8a948d;margin:12px 0 0}.notice{background:#f5f8f5;border-radius:8px;padding:12px;font-size:11px;line-height:1.8;color:#657369;margin-top:14px}
+.empty{padding:24px 12px;text-align:center;color:#87928a;font-size:12px;border:1px dashed #dce5dc;border-radius:9px}
+footer{padding-top:25px;color:#9aa39c;font-size:10px;text-align:center}
+@media(max-width:720px){.grid{grid-template-columns:1fr}.rowitem{grid-template-columns:90px minmax(90px,1fr) auto}.card{padding:16px}.intro{padding-top:24px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header><a class="brand" href="index.html">forio<span>.</span>teacher</a><a class="back" href="index.html">← ワークスペースへ戻る</a></header>
+<section class="intro"><div class="eyebrow">CLASSROOM / AUTOMATIC BELL</div><h1>自動チャイム設定</h1><p>曜日と時刻を登録して、授業開始・終了などの合図を自動再生します。設定はこの端末のブラウザに保存されます。</p></section>
+<div class="grid">
+<section class="card">
+<div class="toolbar"><div><h2>チャイムスケジュール</h2><p class="sub">時刻・内容・曜日を自由に設定</p></div><button class="primary" id="add">＋ 時刻を追加</button></div>
+<div class="rows" id="rows"></div><div class="status" id="saveStatus" role="status">この端末に保存されます。</div>
+</section>
+<aside class="side">
+<section class="card"><h2>再生コントロール</h2><div class="clock" id="clock">--:--:--</div><div class="date" id="today">----</div>
+<div class="toggleline"><span>自動チャイム</span><input class="switch" id="auto" type="checkbox" aria-label="自動チャイムを有効にする"></div>
+<div class="toggleline"><span>音量</span><strong id="volumeLabel">60%</strong></div><input class="volume" id="volume" type="range" min="0" max="100" value="60">
+<div style="display:flex;gap:8px;margin-top:16px"><button class="secondary" id="unlock">音声を有効化</button><button class="secondary" id="test">試聴する</button></div>
+<p class="hint" id="audioStatus">最初に「音声を有効化」を押してください。</p>
+</section>
+<section class="card"><h2>運用上の注意</h2><div class="notice">自動再生には、このページを開いたままにし、最初に音声を有効化する必要があります。ブラウザや端末の省電力設定、画面ロック、バックグラウンド制限によって再生が止まる場合があります。学校の放送設備を確実に制御する機能ではありません。</div><p class="hint">設定・音量・ON/OFFは端末ごとに保存されます。別の端末にも同じ設定を反映するには、それぞれで設定してください。</p></section>
+</aside>
+</div>
+<footer>forio.teacher · Automatic Bell · Local preview</footer>
+</div>
+<script>
+(()=>{"use strict";
+const KEY="forio.teacher.chime.v1",PREF="forio.teacher.chime.prefs.v1";
+const $=s=>document.querySelector(s),days=["月","火","水","木","金","土","日"];
+const uid=()=>Math.random().toString(36).slice(2,10);
+const read=(k,f)=>{try{return JSON.parse(localStorage.getItem(k))??f}catch{return f}};
+let rows=read(KEY,[]),prefs=read(PREF,{enabled:false,volume:60}),audio=null,lastPlayed="";
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(rows));localStorage.setItem(PREF,JSON.stringify(prefs));$("#saveStatus").textContent="保存済み · "+new Date().toLocaleTimeString("ja-JP")}catch{$("#saveStatus").textContent="保存できません。ブラウザの保存領域を確認してください。"}};
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+function render(){const host=$("#rows");if(!rows.length){host.innerHTML='<div class="empty">チャイム時刻はまだ登録されていません。<br>「＋ 時刻を追加」から設定してください。</div>';return}
+host.innerHTML=rows.slice().sort((a,b)=>a.time.localeCompare(b.time)).map(r=>'<article class="rowitem" data-id="'+esc(r.id)+'"><input type="time" data-field="time" value="'+esc(r.time)+'" aria-label="再生時刻"><input type="text" data-field="label" maxlength="30" value="'+esc(r.label)+'" aria-label="チャイム名" placeholder="例：1時間目開始"><button class="danger" data-remove="'+esc(r.id)+'">削除</button><div class="rowmeta"><div class="days">'+days.map((d,i)=>'<label class="day"><input type="checkbox" data-day="'+i+'" '+(r.days.includes(i)?'checked':'')+'>'+d+'</label>').join("")+'</div><label class="enabled"><input type="checkbox" data-field="enabled" '+(r.enabled?'checked':'')+'> 有効</label></div></article>').join("")}
+function add(){rows.push({id:uid(),time:"08:50",label:"チャイム",days:[0,1,2,3,4],enabled:true});render();save()}
+function bind(){const host=$("#rows");host.addEventListener("change",e=>{const item=e.target.closest("[data-id]");if(!item)return;const r=rows.find(x=>x.id===item.dataset.id);if(!r)return;if(e.target.dataset.field==="time"||e.target.dataset.field==="label")r[e.target.dataset.field]=e.target.value;if(e.target.dataset.field==="enabled")r.enabled=e.target.checked;if(e.target.dataset.day!==undefined){const d=Number(e.target.dataset.day);r.days=e.target.checked?[...new Set([...r.days,d])]:r.days.filter(x=>x!==d)}save()});host.addEventListener("click",e=>{const id=e.target.dataset.remove;if(id){rows=rows.filter(x=>x.id!==id);render();save()}});$("#add").addEventListener("click",add)}
+function audioReady(){const C=window.AudioContext||window.webkitAudioContext;if(!C){$("#audioStatus").textContent="このブラウザはWeb Audioに対応していません。";return false}if(!audio)audio=new C();if(audio.state==="suspended")audio.resume();$("#audioStatus").textContent="音声を有効化しました。ページを開いたままご利用ください。";return true}
+function chime(){if(!audioReady())return;const now=audio.currentTime,vol=Number(prefs.volume)/100;[880,1174.66,880].forEach((hz,i)=>{const osc=audio.createOscillator(),gain=audio.createGain(),start=now+i*.24;osc.type="sine";osc.frequency.value=hz;gain.gain.setValueAtTime(0,start);gain.gain.linearRampToValueAtTime(.22*vol,start+.025);gain.gain.exponentialRampToValueAtTime(.001,start+.19);osc.connect(gain);gain.connect(audio.destination);osc.start(start);osc.stop(start+.21)})}
+function tick(){const now=new Date(),time=now.toTimeString().slice(0,5),day=(now.getDay()+6)%7;$("#clock").textContent=now.toLocaleTimeString("ja-JP");$("#today").textContent=now.toLocaleDateString("ja-JP",{year:"numeric",month:"long",day:"numeric",weekday:"long"});if(!prefs.enabled||document.visibilityState!=="visible")return;const key=now.toISOString().slice(0,10)+"-"+time;if(lastPlayed===key)return;const due=rows.filter(r=>r.enabled&&r.time===time&&r.days.includes(day));if(due.length){lastPlayed=key;chime();$("#audioStatus").textContent=due.map(r=>r.label||"チャイム").join(" / ")+" を再生しました。"}}
+$("#auto").checked=!!prefs.enabled;$("#volume").value=prefs.volume;$("#volumeLabel").textContent=prefs.volume+"%";$("#auto").addEventListener("change",e=>{prefs.enabled=e.target.checked;save();if(prefs.enabled)audioReady()});$("#volume").addEventListener("input",e=>{prefs.volume=Number(e.target.value);$("#volumeLabel").textContent=prefs.volume+"%";save()});$("#unlock").addEventListener("click",audioReady);$("#test").addEventListener("click",()=>{if(audioReady())chime()});bind();render();tick();setInterval(tick,1000);
+})();
+</script>
+</body></html>
