@@ -318,5 +318,5 @@ $("#installApp").onclick=async()=>{if(!installPrompt){alert("iPhone・iPadでは
 applyPrefs();applyInterfaceIcons();init();renderRecent();renderSummary();
 setInterval(workspaceChimeTick,1000);
 window.addEventListener("popstate",e=>show(e.state?.forioView||"home",{history:false}));
-if("serviceWorker" in navigator)window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js?v=0.41.0").then(reg=>reg.update()).catch(()=>{}));
+if("serviceWorker" in navigator)window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js?v=0.43.0").then(reg=>reg.update()).catch(()=>{}));
 })();
