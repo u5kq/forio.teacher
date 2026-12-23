@@ -2493,3 +2493,50 @@ footer{max-width:var(--content-limit);color:#7c887f;border-top:1px solid #e9eee9
 @media(prefers-reduced-motion:reduce){
  *,*::before,*::after{scroll-behavior:auto!important;transition-duration:.01ms!important;animation-duration:.01ms!important;animation-iteration-count:1!important}
 }
+
+
+/* v0.43.1 — tighten module entry and align the detail workspace */
+#detail.content:not(.hidden){
+ padding-top:18px!important;
+}
+#detail>.back,
+#detail>#eyebrow,
+#detail>#title,
+#detail>#lead,
+#detail>.panel{
+ width:100%;
+ max-width:var(--content-limit);
+ margin-left:auto;
+ margin-right:auto;
+}
+#detail>.back{
+ margin-top:0;
+ margin-bottom:12px;
+}
+#detail>#eyebrow{
+ display:block;
+ margin-bottom:5px;
+}
+#detail>#title{
+ margin-top:0;
+ margin-bottom:5px;
+ text-align:left;
+}
+#detail>#lead{
+ margin-top:0;
+ margin-bottom:16px;
+}
+#detail>.panel{
+ margin-top:0;
+}
+#detail>.panel:empty{
+ min-height:120px;
+ display:grid;
+ place-items:center;
+}
+@media(max-width:760px){
+ #detail.content:not(.hidden){padding-top:14px!important}
+ #detail>.back{margin-bottom:10px}
+ #detail>#title{font-size:23px;line-height:1.4}
+ #detail>#lead{margin-bottom:13px}
+}
