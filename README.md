@@ -4,7 +4,7 @@
 
 forio.teacher は、授業づくり・教材制作・教室運営・校内業務を支援する総合プラットフォームです。
 
-- Current version: **v0.39.0**
+- Current version: **v0.40.0**
 - Stage: Interactive local-first prototype
 - Repository: Public / `main`
 
@@ -41,7 +41,7 @@ The navigation is organized around teacher tasks rather than technical subsystem
 - Home agenda: the next seven days of locally saved events, sorted by date and time.
 - Local backup/restore: browser-local tasks, notes, schedule and library data.
 - Classroom timer, personal schedule and local notice drafts.
-- Automatic bell schedule with weekday/time rules, local persistence, volume control and browser-based synthesized chime audio (requires an active page and user audio activation).
+- Automatic bell schedule is configured inside Workspace Settings with weekday/time rules, local persistence, volume control and browser-based synthesized chime audio (requires the workspace to remain open and user audio activation).
 
 
 | Module | Purpose | Status |
