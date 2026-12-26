@@ -9,10 +9,10 @@ const groups=[
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const sidebar=document.querySelector(".sidebar");
 if(sidebar){sidebar.innerHTML='<a class="brand" href="./index.html" aria-label="NOA ホーム"><span class="brand-mark">N</span><span class="brand-lockup"><span class="brand-name">NOA</span><span class="brand-caption">TEACHER WORKSPACE</span></span></a>'+groups.map(g=>'<div class="workspace-label">'+g.label+'</div><nav class="primary-nav" aria-label="'+g.label+'">'+g.items.map(([id,icon,label,url,shortcut])=>'<a class="nav-link" href="./'+url+'" '+(shortcut?'data-shortcut="'+shortcut+'"':'')+'><span class="nav-icon">'+icon+'</span><span>'+label+'</span>'+(shortcut?'<kbd class="nav-key">'+shortcut+'</kbd>':'')+'</a>').join("")+'</nav>').join("")+'<div class="sidebar-note"><span class="sidebar-note-icon">✦</span><div><strong>先生の作業スペース</strong><p>必要な機能を、ここに集約。</p></div></div><div class="sidebar-bottom"><span class="status-dot"></span><span>NOA v2 · TEACHER WORKSPACE</span></div>';}
-const active=path;
-document.querySelectorAll(".sidebar a[href],.mobile-nav a[href]").forEach(a=>{const target=a.getAttribute("href").split("/").pop().split("#")[0];if(target===active){a.classList.add("is-active");a.setAttribute("aria-current","page")}else{a.classList.remove("is-active");a.removeAttribute("aria-current")}});
 const mobile=document.querySelector(".mobile-nav");
 if(mobile){mobile.innerHTML=[["index.html","⌂","ホーム"],["schedule.html","▦","予定"],["timetable.html","▤","時間割"],["weekly-plan.html","▤","週案"],["school-center.html","▣","学校運営"]].map(([url,icon,label])=>'<a class="mobile-nav-link" href="./'+url+'"><span>'+icon+'</span>'+label+'</a>').join("");}
+const active=path;
+document.querySelectorAll(".sidebar a[href],.mobile-nav a[href]").forEach(a=>{const target=a.getAttribute("href").split("/").pop().split("#")[0];if(target===active){a.classList.add("is-active");a.setAttribute("aria-current","page")}else{a.classList.remove("is-active");a.removeAttribute("aria-current")}});
 let prefs={};try{prefs=JSON.parse(localStorage.getItem("noa.personal.settings.v1")||"{}")}catch{}
 const colors={lavender:"#c8b9e7",mint:"#a9d5c2",peach:"#edc2ad",blue:"#afc4e8",gray:"#bdbdbd"};
 document.documentElement.style.setProperty("--noa-user-accent",colors[prefs.accent]||colors.lavender);
