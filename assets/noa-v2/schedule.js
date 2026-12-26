@@ -37,5 +37,6 @@ form.addEventListener("submit",e=>{e.preventDefault();const start=$("#event-star
 $("#delete-event").addEventListener("click",()=>{const id=$("#event-id").value;if(!id)return;if(!confirm("この予定を削除しますか？"))return;events=events.filter(e=>e.id!==id);persist();closeEditor();render();notify("予定を削除しました。");});
 $("#print-calendar").addEventListener("click",()=>window.print());
 document.addEventListener("keydown",e=>{if(e.key==="Escape")closeEditor();if(e.key==="n"&&!/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)){e.preventDefault();openEditor(dateKey(cursor));}});
+window.addEventListener("storage",event=>{if(["noa.timetable.v1","noa.timetable.exceptions.v1","noa.schedule.events.v1"].includes(event.key))render();});
 render();
 })();
