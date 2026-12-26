@@ -15,6 +15,11 @@ const read=(key,fallback)=>{try{const value=localStorage.getItem(key);return val
 const write=(key,value)=>{try{localStorage.setItem(key,JSON.stringify(value));return true}catch{return false}};
 let tasks=read(STORE.tasks,[]);if(!Array.isArray(tasks))tasks=[];
 let schedule=read(STORE.schedule,[]);if(!Array.isArray(schedule))schedule=[];
+const dateKey=(date=new Date())=>{const y=date.getFullYear(),m=String(date.getMonth()+1).padStart(2,"0"),d=String(date.getDate()).padStart(2,"0");return y+"-"+m+"-"+d};
+const todayKey=dateKey();
+let scheduleMigrated=false;
+schedule=schedule.map(item=>{if(!item.date){scheduleMigrated=true;return {...item,date:todayKey}}return item});
+if(scheduleMigrated)write(STORE.schedule,schedule);
 function toast(message){const el=$("#toast");el.textContent=message;el.classList.add("show");clearTimeout(toast.timer);toast.timer=setTimeout(()=>el.classList.remove("show"),2200)}
 function go(view){const target=$("#view-"+view);if(!target)return;$$(".view").forEach(el=>el.classList.toggle("active",el===target));$$("[data-view]").forEach(el=>el.classList.toggle("active",el.dataset.view===view));$("#breadcrumbCurrent").textContent=target.dataset.title;$("#sidebar").classList.remove("open");$("#mobileOverlay").classList.remove("show");window.scrollTo({top:0,behavior:"smooth"});history.replaceState(null,"","#"+view)}
 function renderTasks(){const list=$("#taskList"),empty=$("#taskEmpty");list.innerHTML="";tasks.forEach(task=>{const li=document.createElement("li");li.className="task-item"+(task.done?" done":"");const check=document.createElement("input");check.type="checkbox";check.className="task-check";check.checked=!!task.done;check.setAttribute("aria-label","タスクを完了");check.addEventListener("change",()=>{task.done=check.checked;persistTasks()});const text=document.createElement("span");text.className="task-text";text.textContent=task.text;const del=document.createElement("button");del.className="task-delete";del.type="button";del.textContent="×";del.setAttribute("aria-label","タスクを削除");del.addEventListener("click",()=>{tasks=tasks.filter(x=>x.id!==task.id);persistTasks()});li.append(check,text,del);list.append(li)});const done=tasks.filter(t=>t.done).length;$("#taskCount").textContent=done+" / "+tasks.length;empty.hidden=tasks.length>0}
@@ -28,16 +33,35 @@ function menuToggle(){const open=$("#sidebar").classList.toggle("open");$("#mobi
 $("#mobileMenu").addEventListener("click",menuToggle);$("#mobileOverlay").addEventListener("click",menuToggle);
 $("#globalSearch").addEventListener("keydown",e=>{if(e.key!=="Enter")return;const q=e.currentTarget.value.trim().toLowerCase();if(!q)return;const map=[["home",["ホーム","home","タスク","メモ"]],["teach",["授業","教材","テスト","黒板","teach"]],["class",["クラス","名簿","出欠","提出","評価","class"]],["library",["ライブラリ","資料","library"]],["workspace",["ワークスペース","予定","校務","連絡","共有","workspace"]]];const hit=map.find(([,words])=>words.some(w=>w.toLowerCase().includes(q)||q.includes(w.toLowerCase())));if(hit){go(hit[0]);e.currentTarget.value=""}else toast("該当するエリアが見つかりません")});
 document.addEventListener("keydown",e=>{if(e.key==="/"&&!["INPUT","TEXTAREA"].includes(document.activeElement.tagName)){e.preventDefault();$("#globalSearch").focus()}if(e.key==="Escape"){$("#sidebar").classList.remove("open");$("#mobileOverlay").classList.remove("show")}});
-function renderSchedule(){
- const list=$("#scheduleList"),empty=$("#scheduleEmpty"); if(!list||!empty)return; list.innerHTML="";
- schedule.sort((a,b)=>a.time.localeCompare(b.time));
- schedule.forEach(item=>{const row=document.createElement("div");row.className="schedule-item";const time=document.createElement("span");time.className="schedule-time";time.textContent=item.time;const title=document.createElement("span");title.className="schedule-event";title.textContent=item.title;const del=document.createElement("button");del.className="schedule-delete";del.type="button";del.textContent="×";del.setAttribute("aria-label","予定を削除");del.addEventListener("click",()=>{schedule=schedule.filter(x=>x.id!==item.id);persistSchedule()});row.append(time,title,del);list.append(row)});
- empty.hidden=schedule.length>0;
+function scheduleRow(item){
+ const row=document.createElement("div");row.className="schedule-item";
+ const time=document.createElement("span");time.className="schedule-time";time.textContent=item.time;
+ const title=document.createElement("span");title.className="schedule-event";title.textContent=item.title;
+ const del=document.createElement("button");del.className="schedule-delete";del.type="button";del.textContent="×";del.setAttribute("aria-label","予定を削除");
+ del.addEventListener("click",()=>{schedule=schedule.filter(x=>x.id!==item.id);persistSchedule()});
+ row.append(time,title,del);return row;
 }
-function persistSchedule(){if(!write(STORE.schedule,schedule)){toast("予定を保存できませんでした。");return}renderSchedule()}
-$("#scheduleForm").addEventListener("submit",e=>{e.preventDefault();const time=$("#scheduleTime").value,title=$("#scheduleTitle").value.trim();if(!time||!title)return;schedule.push({id:String(Date.now())+"-"+Math.random().toString(36).slice(2,7),time,title});$("#scheduleTitle").value="";persistSchedule();$("#scheduleTitle").focus()});
+function renderSchedule(){
+ const list=$("#scheduleList"),empty=$("#scheduleEmpty");if(!list||!empty)return;list.innerHTML="";
+ const todays=schedule.filter(item=>(item.date||todayKey)===todayKey).sort((a,b)=>a.time.localeCompare(b.time));
+ todays.forEach(item=>list.append(scheduleRow(item)));empty.hidden=todays.length>0;
+}
+function renderWorkspaceSchedule(){
+ const dateInput=$("#workspaceDate"),list=$("#workspaceScheduleList"),empty=$("#workspaceScheduleEmpty");
+ if(!dateInput||!list||!empty)return;
+ const selected=dateInput.value||todayKey;list.innerHTML="";
+ const items=schedule.filter(item=>(item.date||todayKey)===selected).sort((a,b)=>a.time.localeCompare(b.time));
+ items.forEach(item=>{const row=scheduleRow(item);row.classList.add("workspace-agenda-item");list.append(row)});
+ empty.hidden=items.length>0;
+}
+function persistSchedule(){if(!write(STORE.schedule,schedule)){toast("予定を保存できませんでした。");return}renderSchedule();renderWorkspaceSchedule()}
+$("#scheduleForm").addEventListener("submit",e=>{e.preventDefault();const time=$("#scheduleTime").value,title=$("#scheduleTitle").value.trim();if(!time||!title)return;schedule.push({id:String(Date.now())+"-"+Math.random().toString(36).slice(2,7),date:todayKey,time,title});$("#scheduleTitle").value="";persistSchedule();$("#scheduleTitle").focus()});
+const workspaceDate=$("#workspaceDate");
+if(workspaceDate){workspaceDate.value=todayKey;workspaceDate.addEventListener("change",renderWorkspaceSchedule)}
+$("#workspaceToday")?.addEventListener("click",()=>{workspaceDate.value=todayKey;renderWorkspaceSchedule()});
+$("#workspaceScheduleForm")?.addEventListener("submit",e=>{e.preventDefault();const date=workspaceDate.value,time=$("#workspaceScheduleTime").value,title=$("#workspaceScheduleTitle").value.trim();if(!date||!time||!title)return;schedule.push({id:String(Date.now())+"-"+Math.random().toString(36).slice(2,7),date,time,title});$("#workspaceScheduleTitle").value="";persistSchedule();$("#workspaceScheduleTitle").focus()});
 const today=new Date();$("#scheduleDateLabel").textContent=new Intl.DateTimeFormat("ja-JP",{month:"long",day:"numeric"}).format(today);
 const greeting=$("#greetingTitle");if(greeting){const hour=today.getHours();greeting.innerHTML=(hour<11?"おはようございます。":hour<17?"こんにちは。":"おつかれさまです。") + '<span class="wave">✳</span>'}
-renderSchedule();
+renderSchedule();renderWorkspaceSchedule();
 const initial=location.hash.replace("#","");if(["home","teach","class","library","workspace"].includes(initial))go(initial);else go("home");renderTasks();
 })();
