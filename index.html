@@ -19,8 +19,10 @@
     .section-head{display:flex;align-items:center;justify-content:space-between;gap:15px;margin:32px 0 15px}.section-head h2{font-size:16px;margin:0;letter-spacing:-.3px}.section-head span{font-size:11px;color:var(--muted)}
     .module-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}.module{background:#fff;border:1px solid var(--line);border-radius:17px;padding:19px;min-height:150px;transition:transform .2s,box-shadow .2s}.module:hover{transform:translateY(-3px);box-shadow:var(--shadow)}.module-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:18px}.module-icon{width:39px;height:39px;border-radius:13px;display:grid;place-items:center;font-size:18px}.lav{background:var(--violet-soft)}.mint{background:var(--mint)}.peach{background:var(--peach)}.blue{background:var(--blue)}.module-status{font-size:9px;font-weight:800;letter-spacing:.8px;color:#9ba0b1;background:#f5f6fa;padding:5px 8px;border-radius:20px}.module h3{font-size:14px;margin:0 0 6px}.module p{font-size:11px;color:var(--muted);line-height:1.7;margin:0}
     .principles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:16px}.principle{padding:17px;border-radius:15px;background:#fff;border:1px solid var(--line)}.principle b{font-size:12px;display:block;margin-bottom:5px}.principle span{font-size:11px;line-height:1.7;color:var(--muted)}
-    footer{border-top:1px solid var(--line);margin-top:38px;padding-top:18px;display:flex;justify-content:space-between;gap:12px;color:#a1a6b5;font-size:10px}
-    @media(max-width:1000px){.app{grid-template-columns:205px 1fr}.module-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+    .home-tools{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(250px,.85fr);gap:14px;margin:0 0 30px}.panel{background:#fff;border:1px solid var(--line);border-radius:18px;padding:20px;min-width:0}.panel-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:15px}.panel-head h2{font-size:14px;margin:0}.panel-kicker{font-size:10px;color:var(--muted)}.task-form{display:flex;gap:8px;margin-bottom:13px}.task-form input,.memo-input{min-width:0;width:100%;border:1px solid var(--line);border-radius:11px;padding:11px 12px;font:inherit;font-size:12px;outline:none;background:#fcfcff;color:var(--ink)}.task-form input:focus,.memo-input:focus{border-color:#a69cf3;box-shadow:0 0 0 3px #7667e81a}.add-btn{border:0;border-radius:11px;background:var(--violet);color:#fff;padding:0 15px;font-size:12px;font-weight:750;white-space:nowrap;cursor:pointer}.task-list{display:grid;gap:7px}.task-row{display:flex;align-items:center;gap:10px;padding:9px 10px;background:#fafaff;border-radius:10px;font-size:12px}.task-row input{accent-color:var(--violet);width:15px;height:15px}.task-row.done span{text-decoration:line-through;color:#a4a8b7}.empty-state{font-size:11px;color:var(--muted);padding:13px 4px}.task-progress{height:5px;background:#f0eff8;border-radius:9px;overflow:hidden;margin-top:14px}.task-progress span{display:block;height:100%;width:0;background:linear-gradient(90deg,#7667e8,#a69cf3);transition:width .2s}.task-count{font-size:10px;color:var(--muted);margin-top:7px}.memo-input{min-height:113px;resize:vertical;line-height:1.7}.save-state{font-size:10px;color:#8d93a7;margin-top:8px;min-height:15px}.quick-links{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-bottom:29px}.quick-link{display:flex;align-items:center;gap:10px;padding:13px 14px;border:1px solid var(--line);border-radius:14px;background:#fff;transition:.2s}.quick-link:hover{border-color:#c9c3fa;transform:translateY(-2px)}.quick-link i{font-style:normal;width:31px;height:31px;border-radius:10px;background:var(--violet-soft);display:grid;place-items:center;color:#6658d8}.quick-link b{font-size:11px;display:block}.quick-link small{font-size:9px;color:var(--muted);display:block;margin-top:3px}
+\n    footer{border-top:1px solid var(--line);margin-top:38px;padding-top:18px;display:flex;justify-content:space-between;gap:12px;color:#a1a6b5;font-size:10px}
+    @media(max-width:1000px){.home-tools{grid-template-columns:1fr}}\n    @media(max-width:680px){.quick-links{grid-template-columns:1fr 1fr}.quick-link{padding:11px}.panel{padding:16px}}\n    @media(max-width:1000px){.app{grid-template-columns:205px 1fr}.module-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
     @media(max-width:680px){.app{display:block}aside{position:sticky;top:0;z-index:5;padding:12px 14px;border-right:0;border-bottom:1px solid var(--line);display:flex;gap:0}.brand{padding:0 4px}.mark{width:34px;height:34px}.brand-name{font-size:19px}.nav-label,.side-note{display:none}.nav{display:flex;overflow-x:auto;margin-top:11px;gap:4px;padding-bottom:1px}.nav a{white-space:nowrap;padding:8px 10px;font-size:11px}.nav-icon{font-size:14px;width:auto}main{padding:22px 16px 38px}.topbar{margin-bottom:25px}.welcome{align-items:flex-start;flex-direction:column}.date-chip{padding:8px 11px}.hero{border-radius:18px}.module-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.module{padding:14px;min-height:145px}.module h3{font-size:12px}.module p{font-size:10px}.principles{grid-template-columns:1fr}.section-head{margin-top:26px}footer{flex-direction:column}}
     @media(max-width:380px){.module-grid{grid-template-columns:1fr}.nav a{padding:8px}.nav-icon{display:none}}
   </style>
@@ -50,6 +52,26 @@
     <section class="hero">
       <div class="hero-content"><div class="hero-tag">WELCOME TO THE NEW NOA</div><h2>先生に、帰れる時間を。</h2><p>NOAは、先生の仕事を整理し、繰り返し作業を減らし、授業に向き合う時間を生み出すための統合ワークスペースです。ここから一つずつ、必要な機能を丁寧につくっていきます。</p><div class="hero-foot"><span class="pulse"></span> NEW PROJECT · STEP-BY-STEP BUILD</div></div>
     </section>
+
+    <div class="section-head"><h2>今日のワークスペース</h2><span>この端末に保存</span></div>
+    <section class="home-tools">
+      <div class="panel">
+        <div class="panel-head"><h2>今日やること</h2><span class="panel-kicker">MY TASKS</span></div>
+        <form class="task-form" id="taskForm"><input id="taskInput" maxlength="80" placeholder="例：明日の授業プリントを準備する" aria-label="タスクを入力"><button class="add-btn" type="submit">追加 ＋</button></form>
+        <div class="task-list" id="taskList" aria-live="polite"></div>
+        <div class="task-progress"><span id="taskProgress"></span></div><div class="task-count" id="taskCount">0件のタスク</div>
+      </div>
+      <div class="panel">
+        <div class="panel-head"><h2>クイックメモ</h2><span class="panel-kicker">AUTO SAVE</span></div>
+        <textarea class="memo-input" id="quickMemo" maxlength="1200" placeholder="思いついたことや、忘れたくないことをメモ..."></textarea>
+        <div class="save-state" id="memoState">入力内容はこの端末のブラウザに自動保存されます。</div>
+      </div>
+    </section>
+    <section class="quick-links" aria-label="クイックアクセス">
+      <a class="quick-link" href="#modules"><i>✦</i><span><b>授業の準備</b><small>LESSON STUDIO</small></span></a>
+      <a class="quick-link" href="#modules"><i>▤</i><span><b>教材をつくる</b><small>MATERIAL STUDIO</small></span></a>
+      <a class="quick-link" href="#modules"><i>▣</i><span><b>画面に表示する</b><small>DISPLAY CENTER</small></span></a>
+    </section>
     <div class="section-head" id="modules"><h2>ワークスペース</h2><span>これから段階的に実装します</span></div>
     <section class="module-grid" aria-label="開発予定モジュール">
       <article class="module"><div class="module-top"><span class="module-icon lav">✦</span><span class="module-status">PLANNED</span></div><h3>WORK CENTER</h3><p>校務・タスク・日々の仕事を整理する。</p></article>
@@ -71,6 +93,40 @@
 <script>
   const now = new Date();
   document.getElementById('today').textContent = 'TODAY · ' + new Intl.DateTimeFormat('ja-JP',{year:'numeric',month:'long',day:'numeric',weekday:'short'}).format(now);
-</script>
+
+  const taskKey = 'noa.home.tasks.v1';
+  const memoKey = 'noa.home.memo.v1';
+  let tasks = [];
+  try { tasks = JSON.parse(localStorage.getItem(taskKey) || '[]'); if (!Array.isArray(tasks)) tasks = []; } catch { tasks = []; }
+  const taskList = document.getElementById('taskList');
+  const taskCount = document.getElementById('taskCount');
+  const taskProgress = document.getElementById('taskProgress');
+  function saveTasks(){ try { localStorage.setItem(taskKey, JSON.stringify(tasks)); } catch {} }
+  function renderTasks(){
+    taskList.replaceChildren();
+    if (!tasks.length){ const empty=document.createElement('div'); empty.className='empty-state'; empty.textContent='今日のタスクを追加して、ここで進み具合を確認しましょう。'; taskList.append(empty); }
+    tasks.forEach((task,index)=>{
+      const label=document.createElement('label'); label.className='task-row'+(task.done?' done':'');
+      const check=document.createElement('input'); check.type='checkbox'; check.checked=!!task.done; check.addEventListener('change',()=>{tasks[index].done=check.checked;saveTasks();renderTasks();});
+      const text=document.createElement('span'); text.textContent=task.text;
+      label.append(check,text); taskList.append(label);
+    });
+    const done=tasks.filter(t=>t.done).length;
+    taskCount.textContent=tasks.length ? done+' / '+tasks.length+' 件完了' : '0件のタスク';
+    taskProgress.style.width=tasks.length ? (done/tasks.length*100)+'%' : '0%';
+  }
+  document.getElementById('taskForm').addEventListener('submit',event=>{
+    event.preventDefault(); const input=document.getElementById('taskInput'); const value=input.value.trim();
+    if(!value)return; tasks.push({text:value,done:false}); saveTasks(); renderTasks(); input.value=''; input.focus();
+  });
+  const memo=document.getElementById('quickMemo'); const memoState=document.getElementById('memoState');
+  try { memo.value=localStorage.getItem(memoKey)||''; } catch {}
+  let memoTimer;
+  memo.addEventListener('input',()=>{
+    memoState.textContent='保存中...'; clearTimeout(memoTimer);
+    memoTimer=setTimeout(()=>{try{localStorage.setItem(memoKey,memo.value);memoState.textContent='保存しました · この端末のみ';}catch{memoState.textContent='保存できませんでした。';}},250);
+  });
+  renderTasks();
+\n</script>
 </body>
 </html>
