@@ -1,6 +1,6 @@
 (() => {
 "use strict";
-const $=s=>document.querySelector(s),key="noa.timetable.exceptions.v1",baseKey="noa.timetable.v1";
+const $=s=>document.querySelector(s),activeProfile=localStorage.getItem("noa.timetable.active-profile.v1")||"default",key=activeProfile==="default"?"noa.timetable.exceptions.v1":"noa.timetable.exceptions."+activeProfile+".v1",baseKey=activeProfile==="default"?"noa.timetable.v1":"noa.timetable.profile."+activeProfile;
 const labels={normal:"通常",changed:"授業変更",cancelled:"休講",makeup:"振替授業"};
 let special={};
 try{const saved=JSON.parse(localStorage.getItem(key)||"{}");if(saved&&typeof saved==="object"&&!Array.isArray(saved))special=saved;}catch{}
