@@ -9,8 +9,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Noto+Sans+JP:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/noa-next.css?v=1.1.0">
-<script src="assets/noa-next.js?v=1.1.0" defer></script>
+<link rel="stylesheet" href="assets/noa-next.css?v=1.2.0">
+<script src="assets/noa-next.js?v=1.2.0" defer></script>
 </head>
 <body>
 <div class="app-shell">
@@ -111,6 +111,28 @@
           <div id="lessonList" class="lesson-list"></div><p id="lessonEmpty" class="empty-state">保存した授業計画はまだありません。</p>
         </section>
       </section>
+
+
+        <section class="worksheet-studio" aria-labelledby="worksheetHeading">
+          <div class="studio-heading"><div><span class="eyebrow">WORKSHEET BUILDER</span><h2 id="worksheetHeading">教材・プリントをつくる</h2><p>問題や活動を並べて、配布用のプリントに。</p></div><span class="worksheet-mark">▤</span></div>
+          <form id="worksheetForm" class="worksheet-form">
+            <div class="worksheet-fields">
+              <label>プリント名<input id="worksheetTitle" maxlength="100" placeholder="例：植物のつくり 確認プリント" required></label>
+              <label>教科<select id="worksheetSubject"><option>国語</option><option>社会</option><option>数学</option><option>理科</option><option>英語</option><option>その他</option></select></label>
+              <label>学年<input id="worksheetGrade" maxlength="30" placeholder="例：中学1年"></label>
+            </div>
+            <label class="worksheet-wide">説明・取り組み方<textarea id="worksheetInstructions" rows="2" maxlength="500" placeholder="例：次の問いに答えましょう。わからない言葉は教科書で確認してください。"></textarea></label>
+            <div class="worksheet-wide"><div class="worksheet-items-heading"><b>問題・活動</b><span>問題文や作業内容を入力</span></div><div id="worksheetItems" class="worksheet-items">
+              <div class="worksheet-item"><span class="worksheet-item-number">1</span><textarea class="worksheet-question" rows="2" maxlength="600" placeholder="問題・活動の内容を入力"></textarea><button type="button" class="worksheet-remove" aria-label="この問題を削除">×</button></div>
+            </div><button type="button" class="worksheet-add" id="addWorksheetItem">＋ 問題を追加</button></div>
+            <div class="worksheet-actions"><span>保存先：このブラウザ</span><button type="submit" class="primary-action">プリントを保存</button></div>
+          </form>
+          <div class="worksheet-preview-wrap">
+            <div class="worksheet-preview-heading"><div><span class="eyebrow">LIVE PREVIEW</span><h3>印刷プレビュー</h3></div><div class="worksheet-preview-actions"><button type="button" id="copyWorksheet">内容をコピー</button><button type="button" class="primary-action" id="printWorksheet">印刷する</button></div></div>
+            <article id="worksheetPrintPreview" class="worksheet-paper"><div class="worksheet-paper-top"><span>NOA / LEARNING SHEET</span><span id="previewGrade">学年：________</span></div><h2 id="previewTitle">プリント名</h2><div class="worksheet-paper-meta"><span id="previewSubject">教科：—</span><span>名前：________________</span><span>日付：____月____日</span></div><p id="previewInstructions" class="worksheet-paper-instructions">ここに説明が表示されます。</p><div id="previewQuestions" class="worksheet-preview-questions"><div class="worksheet-preview-question"><b>1.</b><span>問題・活動の内容がここに表示されます。</span></div></div></article>
+          </div>
+          <section class="saved-worksheets"><div class="section-heading"><div><span class="eyebrow">YOUR WORKSHEETS</span><h3>保存したプリント</h3></div><span id="worksheetCount" class="count-pill">0件</span></div><div id="worksheetList" class="worksheet-list"></div><p id="worksheetEmpty" class="empty-state">保存したプリントはまだありません。</p></section>
+        </section>
 
       <section class="view" id="view-class" data-title="クラス">
         <div class="page-heading"><div><span class="eyebrow">02 / CLASS</span><h1>クラス</h1><p>一人ひとりと、クラス全体を見渡す。</p></div><span class="heading-orb orb-mint">⌂</span></div>
