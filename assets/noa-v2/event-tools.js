@@ -10,7 +10,7 @@ function setNames(){state.names=$("#names").value.split(/[\n,、]/).map(x=>x.tri
 function render(){
 $("#eventName").value=state.eventName||"";$("#eventType").value=state.type;$("#names").value=(state.names||[]).join("\n");
 $("#choirPanel").hidden=state.type!=="choir";$("#tripPanel").hidden=state.type!=="trip";
-const host=$("#assignmentList");host.replaceChildren();
+const host=$(state.type==="choir"?"#choirAssignmentList":"#tripAssignmentList");host.replaceChildren();
 if(state.type==="choir"){const parts=["ソプラノ","アルト","テノール","バス","伴奏・指揮","未設定"];(state.names||[]).forEach((n,i)=>{const row=document.createElement("label");row.className="et-person";const name=document.createElement("strong");name.textContent=n;const sel=document.createElement("select");sel.setAttribute("aria-label",n+"のパート");sel.innerHTML=parts.map(p=>'<option value="'+p+'">'+p+"</option>").join("");sel.value=state.assignments[i]||"未設定";sel.addEventListener("change",()=>{state.assignments[i]=sel.value;save();renderSummary()});row.append(name,sel);host.append(row)})}
 else{const size=Math.max(2,Math.min(10,Number($("#groupSize").value)||5));state.groupSize=size;(state.names||[]).forEach((n,i)=>{const row=document.createElement("div");row.className="et-person";const group=Math.floor(i/size)+1;const seat=(i%size)+1;row.innerHTML='<strong>'+esc(n)+'</strong><span>班 '+group+' · 座席 '+seat+'</span>';host.append(row)})}
 renderSummary();$("#participantCount").textContent=(state.names||[]).length+"名";
