@@ -158,6 +158,49 @@
     memoTimer=setTimeout(()=>{try{localStorage.setItem(memoKey,memo.value);memoState.textContent='保存しました · この端末のみ';}catch{memoState.textContent='保存できませんでした。';}},250);
   });
   renderTasks();
+\n
+  const workKey='noa.workcenter.items.v1';
+  let workItems=[];
+  try{workItems=JSON.parse(localStorage.getItem(workKey)||'[]');if(!Array.isArray(workItems))workItems=[];}catch{workItems=[];}
+  let workFilter='all';
+  const workList=document.getElementById('workItems');
+  const todayKey=new Date().toLocaleDateString('sv-SE');
+  function saveWork(){try{localStorage.setItem(workKey,JSON.stringify(workItems));}catch{}}
+  function renderWork(){
+    const open=workItems.filter(x=>!x.done);
+    document.getElementById('workOpen').textContent=open.length;
+    document.getElementById('workToday').textContent=open.filter(x=>x.due===todayKey).length;
+    document.getElementById('workDone').textContent=workItems.filter(x=>x.done).length;
+    const q=document.getElementById('workSearch').value.trim().toLowerCase();
+    const shown=workItems.filter(x=>{
+      const match=workFilter==='all'||(workFilter==='open'&&!x.done)||(workFilter==='done'&&x.done)||(workFilter==='today'&&!x.done&&x.due===todayKey);
+      return match&&(!q||(x.title+' '+x.category).toLowerCase().includes(q));
+    }).sort((a,b)=>Number(a.done)-Number(b.done)||(a.due||'9999').localeCompare(b.due||'9999'));
+    workList.replaceChildren();
+    if(!shown.length){const empty=document.createElement('div');empty.className='work-empty';empty.textContent='該当する仕事はありません。新しい仕事を追加してみましょう。';workList.append(empty);return;}
+    shown.forEach(item=>{
+      const row=document.createElement('div');row.className='work-item'+(item.done?' done':'');
+      const check=document.createElement('input');check.type='checkbox';check.className='work-check';check.checked=!!item.done;check.setAttribute('aria-label','完了にする');check.addEventListener('change',()=>{item.done=check.checked;saveWork();renderWork();});
+      const body=document.createElement('div');const title=document.createElement('div');title.className='work-title';title.textContent=item.title;
+      const meta=document.createElement('div');meta.className='work-meta';
+      const cat=document.createElement('span');cat.className='work-pill';cat.textContent=item.category;
+      const pri=document.createElement('span');pri.className='work-pill '+item.priority;pri.textContent=item.priority==='high'?'優先度 高':item.priority==='low'?'優先度 低':'優先度 ふつう';
+      meta.append(cat,pri);if(item.due){const due=document.createElement('span');due.textContent='期限 '+item.due;meta.append(due);}
+      body.append(title,meta);
+      const del=document.createElement('button');del.type='button';del.className='work-delete';del.textContent='×';del.setAttribute('aria-label','この仕事を削除');del.addEventListener('click',()=>{workItems=workItems.filter(x=>x.id!==item.id);saveWork();renderWork();});
+      row.append(check,body,del);workList.append(row);
+    });
+  }
+  document.getElementById('workForm').addEventListener('submit',e=>{
+    e.preventDefault();const title=document.getElementById('workTitle');const value=title.value.trim();if(!value)return;
+    workItems.push({id:Date.now().toString(36)+Math.random().toString(36).slice(2,7),title:value,category:document.getElementById('workCategory').value,due:document.getElementById('workDue').value,priority:document.getElementById('workPriority').value,done:false});
+    saveWork();renderWork();e.target.reset();title.focus();
+  });
+  document.querySelectorAll('.work-filter').forEach(btn=>btn.addEventListener('click',()=>{
+    workFilter=btn.dataset.filter;document.querySelectorAll('.work-filter').forEach(b=>b.classList.toggle('active',b===btn));renderWork();
+  }));
+  document.getElementById('workSearch').addEventListener('input',renderWork);
+  renderWork();
 \n</script>
 </body>
 </html>
