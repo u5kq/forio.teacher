@@ -270,3 +270,16 @@ body{display:flex;flex-direction:column}
  .paper{width:min(100%,calc((100dvh - 150px)*1.7778))}
 }
 @media(prefers-reduced-motion:reduce){.studio-head,.studio,.rail,.tool,.toolbar,.canvas-wrap,.paper,.pagebar,.inspector{transition:none!important}}
+
+/* NOA BOARD STUDIO visual alignment */
+body.noa-tool-page{background:#f7f7f7!important;color:#171717!important;font-family:"Zen Maru Gothic","Noto Sans JP",sans-serif!important}
+.noa-tool-page .studio-head{background:#fff!important;border-bottom:1px solid #e5e5e5!important;box-shadow:none!important;color:#171717!important}
+.noa-tool-page .studio-head .brand{color:#171717!important;font-family:"M PLUS Rounded 1c","Zen Maru Gothic",sans-serif!important}
+.noa-tool-page .studio-head .brand span{color:#777!important}
+.noa-tool-page .head-actions button{background:#222!important;color:#fff!important;border:1px solid #222!important;border-radius:8px!important;box-shadow:none!important}
+.noa-tool-page .head-actions a{color:#444!important}
+.noa-tool-page .studio{background:#f3f3f3!important}
+.noa-tool-page .rail,.noa-tool-page .toolbar,.noa-tool-page .inspector{background:#fff!important;border-color:#e5e5e5!important}
+.noa-tool-page .tool{border-radius:7px!important;color:#555!important}
+.noa-tool-page .tool.active{background:#ededed!important;color:#111!important;box-shadow:inset 3px 0 #171717!important}
+.noa-tool-page .paper{box-shadow:0 2px 12px rgba(0,0,0,.08)!important}
