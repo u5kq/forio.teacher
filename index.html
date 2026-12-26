@@ -55,6 +55,42 @@
           <div class="welcome-art" aria-hidden="true"><div class="art-orbit orbit-one"></div><div class="art-orbit orbit-two"></div><div class="art-center">N<span>✦</span></div><div class="art-chip chip-a">PLAN</div><div class="art-chip chip-b">CLASS</div><div class="art-chip chip-c">TOOLS</div></div>
         </section>
 
+        <section class="today-dashboard" aria-labelledby="today-title">
+          <div class="today-heading">
+            <div><div class="section-kicker">YOUR DAY AT A GLANCE</div><h2 id="today-title">今日のダッシュボード</h2><p id="today-date" class="today-date">今日の予定を確認しましょう。</p></div>
+            <span class="today-demo-label">サンプル表示</span>
+          </div>
+          <div class="today-summary">
+            <article class="summary-card summary-blue"><span class="summary-symbol">▦</span><div><strong id="summary-classes">3</strong><span>今日の授業</span></div><small>予定</small></article>
+            <article class="summary-card summary-mint"><span class="summary-symbol">✓</span><div><strong id="summary-tasks">2</strong><span>未完了タスク</span></div><small>To-do</small></article>
+            <article class="summary-card summary-yellow"><span class="summary-symbol">✉</span><div><strong>2</strong><span>お知らせ</span></div><small>確認用</small></article>
+          </div>
+          <div class="today-grid">
+            <section class="today-panel schedule-panel" aria-labelledby="schedule-title">
+              <div class="today-panel-heading"><div><span class="today-panel-icon icon-blue">▦</span><div><h3 id="schedule-title">今日の時間割</h3><p>授業の流れをひと目で確認</p></div></div><span class="panel-mini-label">SCHEDULE</span></div>
+              <ol class="day-schedule">
+                <li><time>08:50</time><span class="schedule-dot dot-blue"></span><div><strong>1時間目 · 国語</strong><small>2年1組 · 教室</small></div><span class="schedule-period">50分</span></li>
+                <li><time>09:50</time><span class="schedule-dot dot-mint"></span><div><strong>2時間目 · 数学</strong><small>2年1組 · 教室</small></div><span class="schedule-period">50分</span></li>
+                <li><time>10:50</time><span class="schedule-dot dot-yellow"></span><div><strong>3時間目 · 学級活動</strong><small>2年1組 · 教室</small></div><span class="schedule-period">50分</span></li>
+              </ol>
+              <p class="dashboard-disclaimer">※ 時間割・クラス名は画面確認用の架空データです。</p>
+            </section>
+            <section class="today-panel tasks-panel" aria-labelledby="tasks-title">
+              <div class="today-panel-heading"><div><span class="today-panel-icon icon-mint">✓</span><div><h3 id="tasks-title">今日のTo-do</h3><p>終わった項目にチェック</p></div></div><span class="task-progress" id="task-progress">0 / 2 完了</span></div>
+              <form class="task-add-form" id="task-add-form"><label class="sr-only" for="task-input">タスクを追加</label><input id="task-input" type="text" maxlength="80" placeholder="タスクを入力..." autocomplete="off"><button type="submit" aria-label="タスクを追加">＋</button></form>
+              <ul class="task-list" id="task-list">
+                <li class="task-item"><label><input type="checkbox"><span>明日の授業準備</span></label><button type="button" aria-label="タスクを削除">×</button></li>
+                <li class="task-item"><label><input type="checkbox"><span>配布プリントの確認</span></label><button type="button" aria-label="タスクを削除">×</button></li>
+              </ul>
+              <div class="task-footer"><span>タスクはこの端末内に保存されます</span><button type="button" id="clear-done-tasks">完了分を整理</button></div>
+            </section>
+          </div>
+          <section class="today-panel notices-panel" aria-labelledby="notices-title">
+            <div class="today-panel-heading"><div><span class="today-panel-icon icon-coral">✦</span><div><h3 id="notices-title">お知らせ・メモ</h3><p>大切な情報を見落とさないために</p></div></div><span class="panel-mini-label">NOTICES</span></div>
+            <div class="notice-list"><article class="notice-item"><span class="notice-tag notice-tag-pink">校内行事</span><div><strong>来週の行事予定を確認</strong><p>行事の準備や担当を確認するためのサンプル通知です。</p></div><time>サンプル</time></article><article class="notice-item"><span class="notice-tag notice-tag-purple">校務連絡</span><div><strong>提出物の締切をチェック</strong><p>提出日・担当者などを整理するためのサンプル通知です。</p></div><time>サンプル</time></article></div>
+          </section>
+        </section>
+
         <section class="desktop-workspace" aria-label="ワークスペース概要">
           <div class="workspace-main">
             <div class="section-heading"><div><div class="section-kicker">QUICK ACCESS</div><h2>よく使う場所</h2></div><span class="section-count">SHORTCUT NAVIGATION</span></div>
