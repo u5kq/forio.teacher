@@ -3,7 +3,7 @@ const KEY="noa.school.center.v1",D=["月","火","水","木","金","土","日"],S
 const fresh=()=>({school:"",classes:["1年1組","1年2組","1年3組","2年1組","2年2組","2年3組","3年1組","3年2組","3年3組"],teachers:[],facilities:["体育館","音楽室","理科室","美術室","家庭科室","図書室","コンピュータ室"],lessons:[],events:[],bookings:[],subjectColors:{...SUBJECTS},periods:[["1限","08:50","09:40"],["2限","09:50","10:40"],["3限","10:50","11:40"],["4限","11:50","12:40"],["5限","13:25","14:15"],["6限","14:25","15:15"]]});
 let db=fresh(),mode="",editing="";
 try{const x=JSON.parse(localStorage.getItem(KEY)||"null");if(x&&Array.isArray(x.classes))db={...fresh(),...x}}catch{}
-function save(){try{localStorage.setItem(KEY,JSON.stringify(db));localStorage.setItem("noa.subject.colors.v1",JSON.stringify({...SUBJECTS,...(db.subjectColors||{})}))}catch{alert("端末内に保存できません。容量を確認してください。")}}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(db));if(window.NOASchoolData)window.NOASchoolData.syncCenter(db);localStorage.setItem("noa.subject.colors.v1",JSON.stringify({...SUBJECTS,...(db.subjectColors||{})}))}catch{alert("端末内に保存できません。容量を確認してください。")}}
 function empty(t){return '<p class="sc-empty">'+t+'</p>'}
 function row(title,sub,buttons){return '<div class="sc-row"><div><strong>'+esc(title)+'</strong><small>'+esc(sub)+'</small></div><div>'+buttons+'</div></div>'}
 function opts(arr,sel){return arr.map(x=>'<option value="'+esc(x)+'" '+(x===sel?'selected':'')+'>'+esc(x)+'</option>').join("")}
@@ -44,5 +44,5 @@ $("#suggest").onclick=()=>{let fields=sel("教科","subject",Object.keys(SUBJECT
 const originalSubmit=$("#entry-form").onsubmit;
 $("#export").onclick=()=>{let a=document.createElement("a"),u=URL.createObjectURL(new Blob([JSON.stringify(db,null,2)],{type:"application/json"}));a.href=u;a.download="noa-school-center.json";a.click();URL.revokeObjectURL(u)};
 $("#import").onchange=async e=>{try{let x=JSON.parse(await e.target.files[0].text());if(!Array.isArray(x.classes)||!Array.isArray(x.lessons))throw 0;db={...fresh(),...x};save();render()}catch{alert("バックアップを読み込めませんでした。")}e.target.value=""};
-render();
+render();if(window.NOASchoolData)window.NOASchoolData.syncCenter(db);
 })();
