@@ -36,3 +36,40 @@
 .workspace-agenda-item .schedule-time{font-size:11px}
 .workspace-agenda-item .schedule-event{font-size:10px}
 @media(max-width:760px){.workspace-agenda-form{grid-template-columns:94px minmax(0,1fr)}.workspace-agenda-form button{grid-column:1/-1;width:100%}}
+
+/* STEP 9 — clear, colorful teaching studio */
+:root{--pop-blue:#3977e8;--pop-coral:#f07862;--pop-yellow:#f4c94e;--pop-mint:#45b88b;--pop-lilac:#8b78e8}
+.teach-studio{margin-top:22px;padding:clamp(17px,3vw,28px);border-radius:18px;background:#fff;border:1px solid var(--line)}
+.studio-heading{display:flex;align-items:flex-start;justify-content:space-between;gap:15px;margin-bottom:21px}
+.studio-heading h2{margin:5px 0;font-size:20px;letter-spacing:-.5px}
+.studio-heading p{margin:0;color:#68748a;font-size:12px}
+.studio-mark{display:grid;place-items:center;width:46px;height:46px;border-radius:14px;background:#fff0e9;color:#dc7258;font-size:23px}
+.lesson-form{display:grid;gap:17px}
+.lesson-fields{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:11px}
+.lesson-form label{display:grid;gap:6px;color:#536078;font-size:11px;font-weight:700}
+.lesson-form input,.lesson-form select,.lesson-form textarea{width:100%;min-width:0;border:1px solid #dfe4ed;border-radius:10px;background:#fbfcff;color:#263047;padding:10px 11px;font:inherit;font-size:12px;font-weight:400;outline:none}
+.lesson-form input,.lesson-form select{height:42px}
+.lesson-form textarea{resize:vertical;line-height:1.65}
+.lesson-form input:focus,.lesson-form select:focus,.lesson-form textarea:focus{border-color:#6b91ed;box-shadow:0 0 0 3px #3977e817}
+.lesson-wide{display:grid;gap:8px}
+.lesson-steps-title{display:flex;align-items:center;gap:10px;margin-bottom:7px;font-size:12px}
+.lesson-steps-title span{color:#7e899c;font-size:10px;font-weight:400}
+.lesson-steps{display:grid;gap:7px}
+.lesson-step{display:grid;grid-template-columns:100px minmax(0,1fr);gap:8px}
+.lesson-step .step-time{background:#fff8df;border-color:#f5e5ad}
+.lesson-step .step-content{background:#f7f9ff}
+.add-step{justify-self:start;border:0;border-radius:9px;background:#edf3ff;color:#326bd0;padding:9px 12px;font-size:11px;font-weight:700}
+.lesson-actions{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-top:4px}
+.lesson-actions>span{font-size:10px;color:#778398}
+.primary-action{border:0;border-radius:10px;background:#3977e8;color:white;padding:11px 20px;font-size:12px;font-weight:800}
+.primary-action:hover{background:#2865d2}
+.saved-lessons{margin-top:28px}
+.lesson-list{display:grid;gap:9px}
+.lesson-saved{display:flex;align-items:center;gap:12px;padding:14px 15px;border:1px solid var(--line);border-radius:13px;background:#fff}
+.lesson-color{width:9px;height:40px;flex:none;border-radius:9px;background:#3977e8}
+.lesson-saved:nth-child(4n+2) .lesson-color{background:#f07862}.lesson-saved:nth-child(4n+3) .lesson-color{background:#45b88b}.lesson-saved:nth-child(4n+4) .lesson-color{background:#8b78e8}
+.lesson-saved-main{flex:1;min-width:0}.lesson-saved-main b{display:block;font-size:12px}.lesson-saved-main small{color:#718096;font-size:10px}
+.lesson-saved-actions{display:flex;gap:6px}.lesson-saved-actions button{border:1px solid #e4e8ef;border-radius:8px;background:#fff;color:#536078;padding:7px 9px;font-size:10px}
+.lesson-saved-actions .lesson-delete{color:#d35e5e}
+@media(max-width:850px){.lesson-fields{grid-template-columns:1fr 1fr}}
+@media(max-width:520px){.studio-heading h2{font-size:18px}.studio-heading p{font-size:11px}.lesson-fields{grid-template-columns:1fr 1fr;gap:9px}.lesson-step{grid-template-columns:78px minmax(0,1fr)}.lesson-form input,.lesson-form select,.lesson-form textarea{font-size:12px}.lesson-actions{align-items:stretch;flex-direction:column}.primary-action{width:100%}.lesson-saved{align-items:flex-start}.lesson-saved-actions{flex-direction:column}.lesson-saved-actions button{padding:7px}}
