@@ -239,12 +239,17 @@ if (homeScheduleList) {
   const savedTimetable = (() => { try { return JSON.parse(localStorage.getItem("noa.timetable.v1") || "null"); } catch { return null; } })();
   const savedEvents = (() => { try { const value = JSON.parse(localStorage.getItem("noa.schedule.events.v1") || "[]"); return Array.isArray(value) ? value : []; } catch { return []; } })();
   const todayKey = [now.getFullYear(), String(now.getMonth()+1).padStart(2,"0"), String(now.getDate()).padStart(2,"0")].join("-");
-  const lessons = savedTimetable && Array.isArray(savedTimetable.days) && Array.isArray(savedTimetable.periods)
-    ? (savedTimetable.days[dayIndex] || []).map((entry,i) => ({...entry, ...(savedTimetable.periods[i] || {}), order:i})).filter(entry => entry.subject)
-    : [];
+  const specialDays = (() => { try { return JSON.parse(localStorage.getItem("noa.timetable.exceptions.v1") || "{}"); } catch { return {}; } })();
+  const specialToday = specialDays && specialDays[todayKey];
+  const lessonPeriods = specialToday && Array.isArray(specialToday.periods)
+    ? specialToday.periods.map((entry,i) => ({...entry, order:i}))
+    : savedTimetable && Array.isArray(savedTimetable.days) && Array.isArray(savedTimetable.periods)
+      ? (savedTimetable.days[dayIndex] || []).map((entry,i) => ({...entry, ...(savedTimetable.periods[i] || {}), order:i, status:"normal"}))
+      : [];
+  const lessons = lessonPeriods.filter(entry => entry.subject || entry.status === "cancelled");
   const extras = savedEvents.filter(event => event.date === todayKey);
   const rows = [
-    ...lessons.map(item => ({start:item.start || "00:00", end:item.end || "", title:(item.name || (item.order+1)+"時間目")+" · "+item.subject, detail:[item.className,item.room].filter(Boolean).join(" · ")})),
+    ...lessons.map(item => ({start:item.start || "00:00", end:item.end || "", title:(item.status==="cancelled"?"休講 · ":"")+(item.name || (item.order+1)+"時間目")+" · "+(item.subject || "授業"), detail:[item.className,item.room].filter(Boolean).join(" · ")})),
     ...extras.map(item => ({start:item.start,end:item.end,title:item.title,detail:item.location || "予定"}))
   ].sort((a,b) => a.start.localeCompare(b.start));
   homeScheduleList.replaceChildren();
