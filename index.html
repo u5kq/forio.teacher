@@ -67,6 +67,35 @@
             <section class="side-panel shortcut-panel"><div class="panel-heading"><span class="panel-icon panel-icon-blue">⌘</span><span>QUICK KEYS</span></div><div class="key-row"><span>検索を開く</span><kbd>⌘ K</kbd></div><div class="key-row"><span>ホームへ移動</span><kbd>G H</kbd></div><div class="key-row"><span>予定へ移動</span><kbd>G S</kbd></div><div class="key-row"><span>一覧を表示</span><kbd>?</kbd></div></section>
           </aside>
         </section>
+
+        <section class="ui-kit-section" aria-labelledby="ui-kit-title">
+          <div class="ui-kit-heading"><div><div class="section-kicker">NOA DESIGN SYSTEM</div><h2 id="ui-kit-title">共通パーツ・プレビュー</h2><p>どの機能でも同じ見た目・同じ操作で使えるように。</p></div><span class="ui-kit-label">STEP 03</span></div>
+          <div class="ui-kit-grid">
+            <article class="ui-kit-card">
+              <div class="ui-kit-card-title"><span class="ui-kit-icon ui-icon-blue">●</span><div><strong>ボタン</strong><small>操作の重要度を色で区別</small></div></div>
+              <div class="ui-button-row"><button class="noa-button noa-primary" type="button" data-demo-toast="保存しました。">保存する</button><button class="noa-button noa-secondary" type="button" data-demo-toast="プレビューを開きました。">プレビュー</button><button class="noa-button noa-quiet" type="button" data-open-demo-confirm>確認画面</button></div>
+            </article>
+            <article class="ui-kit-card">
+              <div class="ui-kit-card-title"><span class="ui-kit-icon ui-icon-mint">⌕</span><div><strong>入力欄</strong><small>ラベル・補足・検索をセットに</small></div></div>
+              <label class="noa-field-label" for="demo-filter">サンプル名簿を検索</label><input class="noa-input" id="demo-filter" type="search" placeholder="名前・担当を入力..." autocomplete="off"><p class="noa-field-help">入力すると下のサンプル表を絞り込みます。</p>
+            </article>
+            <article class="ui-kit-card ui-kit-table-card">
+              <div class="ui-kit-card-title"><span class="ui-kit-icon ui-icon-yellow">▤</span><div><strong>一覧・テーブル</strong><small>情報を見比べやすく整理</small></div><span class="ui-sample-tag">表示例</span></div>
+              <div class="noa-table-wrap"><table class="noa-table"><thead><tr><th>名前</th><th>担当</th><th>状態</th></tr></thead><tbody id="demo-table-body">
+                <tr data-search="佐藤 花子 国語"><td><strong>佐藤 花子</strong></td><td>国語</td><td><span class="noa-status status-green">確認済み</span></td></tr>
+                <tr data-search="田中 翔 数学"><td><strong>田中 翔</strong></td><td>数学</td><td><span class="noa-status status-yellow">確認待ち</span></td></tr>
+                <tr data-search="山本 葵 理科"><td><strong>山本 葵</strong></td><td>理科</td><td><span class="noa-status status-blue">作業中</span></td></tr>
+              </tbody></table><p class="noa-empty-row" id="demo-empty" hidden>一致する項目がありません。</p></div>
+              <p class="noa-demo-note">※ ここに表示されているのは操作確認用の架空データです。</p>
+            </article>
+            <article class="ui-kit-card">
+              <div class="ui-kit-card-title"><span class="ui-kit-icon ui-icon-coral">✦</span><div><strong>通知・ステータス</strong><small>結果を短く、見落としにくく</small></div></div>
+              <div class="noa-inline-notice"><span>✓</span><div><strong>変更を保存できます</strong><small>入力内容を確認してから実行してください。</small></div></div>
+              <div class="ui-button-row"><button class="noa-button noa-soft" type="button" data-demo-toast="操作が完了しました。">通知を試す</button><span class="noa-status status-green">正常</span><span class="noa-status status-yellow">確認待ち</span></div>
+            </article>
+          </div>
+        </section>
+
         <footer class="page-footer"><span>NOA — A calmer way to work.</span><span>© <span id="year"></span> folio.</span></footer>
       </main>
     </div>
@@ -98,6 +127,8 @@
     </section>
   </div>
 
+  <div class="noa-toast-region" id="noa-toast-region" aria-live="polite" aria-atomic="true"></div>
+  <div class="overlay" id="demo-confirm-overlay" hidden><section class="noa-confirm-dialog" role="dialog" aria-modal="true" aria-labelledby="demo-confirm-title"><div class="noa-confirm-mark">?</div><h2 id="demo-confirm-title">この操作を確認しますか？</h2><p>これは共通確認画面の表示サンプルです。実際のデータは変更されません。</p><div class="noa-confirm-actions"><button class="noa-button noa-secondary" type="button" data-close-demo-confirm>戻る</button><button class="noa-button noa-primary" type="button" data-accept-demo-confirm>確認する</button></div></section></div>
   <script type="module" src="./assets/noa-v2/app.js"></script>
 </body>
 </html>
