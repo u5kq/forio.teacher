@@ -42,7 +42,7 @@
     <div class="page-wrap">
       <section class="view active" id="view-home" data-title="ホーム">
         <div class="home-intro">
-          <div><div class="eyebrow"><span class="eyebrow-dot"></span> YOUR DAY, IN ONE PLACE</div><h1>今日も、いい一日に。<span class="wave">✳</span></h1><p>必要なことを、必要な順番で。ここから始めましょう。</p></div>
+          <div><div class="eyebrow"><span class="eyebrow-dot"></span> YOUR DAY, IN ONE PLACE</div><h1 id="greetingTitle">今日も、いい一日に。<span class="wave">✳</span></h1><p>必要なことを、必要な順番で。ここから始めましょう。</p></div>
           <div class="today-chip"><span data-icon="calendar"></span><span id="todayDate">—</span></div>
         </div>
 
@@ -60,6 +60,11 @@
           <button class="area-card area-work" data-go="workspace"><span class="area-card-top"><span class="area-symbol" data-icon="workspace"></span><span class="area-number">04</span></span><b>ワークスペース</b><span>予定・校務・共有・タスク</span><span class="area-arrow">↗</span></button>
         </div>
 
+        <section class="surface schedule-surface">
+          <div class="surface-heading"><div><span class="eyebrow">TODAY SCHEDULE</span><h3>今日の予定</h3></div><span class="schedule-date" id="scheduleDateLabel">今日</span></div>
+          <form class="schedule-form" id="scheduleForm"><label><span>時刻</span><input id="scheduleTime" type="time" value="09:00" required></label><label><span>予定</span><input id="scheduleTitle" type="text" maxlength="80" placeholder="例：2年1組 数学" required></label><button type="submit">追加</button></form>
+          <div class="schedule-list" id="scheduleList"></div><p class="empty-state" id="scheduleEmpty">予定がまだありません。最初の予定を追加しましょう。</p>
+        </section>
         <div class="home-columns">
           <section class="surface task-surface">
             <div class="surface-heading"><div><span class="eyebrow">MY TASKS</span><h3>今日やること</h3></div><span class="count-pill" id="taskCount">0 / 0</span></div>
