@@ -100,3 +100,47 @@ document.querySelectorAll(".nav-link, .mobile-nav-link").forEach(link => {
     });
   });
 });
+
+
+// STEP 03 — reusable component demonstrations and accessible feedback.
+const toastRegion = document.querySelector("#noa-toast-region");
+let toastTimer;
+function showToast(message) {
+  if (!toastRegion) return;
+  toastRegion.replaceChildren();
+  const toast = document.createElement("div");
+  toast.className = "noa-toast";
+  const mark = document.createElement("span");
+  mark.className = "noa-toast-mark";
+  mark.textContent = "✓";
+  const text = document.createElement("span");
+  text.textContent = message;
+  toast.append(mark, text);
+  toastRegion.append(toast);
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => toast.remove(), 3200);
+}
+document.querySelectorAll("[data-demo-toast]").forEach(button => {
+  button.addEventListener("click", () => showToast(button.dataset.demoToast || "操作が完了しました。"));
+});
+const demoConfirm = document.querySelector("#demo-confirm-overlay");
+document.querySelectorAll("[data-open-demo-confirm]").forEach(button => button.addEventListener("click", () => { demoConfirm.hidden = false; }));
+document.querySelectorAll("[data-close-demo-confirm]").forEach(button => button.addEventListener("click", () => { demoConfirm.hidden = true; }));
+document.querySelectorAll("[data-accept-demo-confirm]").forEach(button => button.addEventListener("click", () => {
+  demoConfirm.hidden = true;
+  showToast("確認しました。サンプルのためデータ変更はありません。");
+}));
+if (demoConfirm) demoConfirm.addEventListener("click", event => { if (event.target === demoConfirm) demoConfirm.hidden = true; });
+const demoFilter = document.querySelector("#demo-filter");
+if (demoFilter) demoFilter.addEventListener("input", () => {
+  const query = demoFilter.value.trim().toLocaleLowerCase("ja");
+  const rows = [...document.querySelectorAll("#demo-table-body tr")];
+  let visible = 0;
+  rows.forEach(row => {
+    const match = row.dataset.search.toLocaleLowerCase("ja").includes(query);
+    row.hidden = !match;
+    if (match) visible++;
+  });
+  const empty = document.querySelector("#demo-empty");
+  if (empty) empty.hidden = visible !== 0;
+});
