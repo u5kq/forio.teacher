@@ -113,6 +113,17 @@
       <section class="view" id="view-workspace" data-title="ワークスペース">
         <div class="page-heading"><div><span class="eyebrow">04 / WORKSPACE</span><h1>ワークスペース</h1><p>毎日の仕事を、すっきり整える。</p></div><span class="heading-orb orb-yellow">✳</span></div>
         <div class="feature-banner banner-yellow"><div><span class="mini-label">BEHIND THE CLASSROOM</span><h2>授業の外にも、<br>頼れる場所を。</h2><p>予定、校務、連絡、共有をひとつにつなぐ。</p></div><span class="banner-illustration">⌘</span></div>
+        <section class="surface workspace-agenda">
+          <div class="surface-heading"><div><span class="eyebrow">SCHEDULE MANAGER</span><h3>予定を管理する</h3></div><button class="text-button" type="button" id="workspaceToday">今日に戻る</button></div>
+          <div class="workspace-agenda-controls"><label>表示する日付<input id="workspaceDate" type="date"></label></div>
+          <form class="workspace-agenda-form" id="workspaceScheduleForm">
+            <label><span>時刻</span><input id="workspaceScheduleTime" type="time" value="09:00" required></label>
+            <label><span>予定</span><input id="workspaceScheduleTitle" type="text" maxlength="80" placeholder="予定の内容を入力" required></label>
+            <button type="submit">予定を追加</button>
+          </form>
+          <div class="workspace-agenda-list" id="workspaceScheduleList"></div>
+          <p class="empty-state" id="workspaceScheduleEmpty">この日の予定はありません。</p>
+        </section>
         <div class="tool-grid">
           <article class="tool-card"><span class="tool-icon yellow" data-icon="calendar"></span><div><b>スケジュール</b><p>予定や締切を整理</p></div><span class="coming">準備中</span></article>
           <article class="tool-card"><span class="tool-icon mint" data-icon="check"></span><div><b>タスク</b><p>日々の仕事を見える化</p></div><span class="coming">HOMEで利用可能</span></article>
