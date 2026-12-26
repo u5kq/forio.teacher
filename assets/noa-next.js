@@ -1,0 +1,31 @@
+(()=>{
+"use strict";
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>Array.from(r.querySelectorAll(s));
+const STORE={tasks:"noa.next.v1.tasks",memo:"noa.next.v1.memo"};
+const icons={
+home:'<path d="m3 10 9-7 9 7"/><path d="M5 9v11h14V9M9 20v-6h6v6"/>',
+teach:'<rect x="3" y="4" width="18" height="14" rx="2"/><path d="M8 22h8M12 18v4M8 9h8M8 13h5"/>',
+class:'<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/>',
+library:'<path d="M4 4.5A2.5 2.5 0 0 1 6.5 2H20v17H6.5A2.5 2.5 0 0 0 4 21.5z"/><path d="M4 4.5v17M8 6h8M8 10h8"/>',
+workspace:'<rect x="3" y="3" width="8" height="8" rx="2"/><rect x="13" y="3" width="8" height="5" rx="2"/><rect x="13" y="10" width="8" height="11" rx="2"/><rect x="3" y="13" width="8" height="8" rx="2"/>',
+menu:'<path d="M4 6h16M4 12h16M4 18h16"/>',search:'<circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 5 5"/>',bell:'<path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M10 21h4"/>',calendar:'<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18"/>',plan:'<path d="M4 4h16v16H4zM8 8h8M8 12h5M8 16h7"/>',file:'<path d="M5 3h9l5 5v13H5zM14 3v6h5M8 13h8M8 17h8"/>',check:'<path d="m5 12 4 4L19 6"/><circle cx="12" cy="12" r="10"/>',board:'<rect x="3" y="3" width="18" height="14" rx="2"/><path d="M8 21h8M12 17v4"/>',users:'<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.9M16 3.1a4 4 0 0 1 0 7.8"/>',inbox:'<path d="M4 4h16l2 11v5H2v-5zM2 15h6l2 3h4l2-3h6"/>',chart:'<path d="M4 19V5M4 19h17M8 15l4-4 3 2 5-7"/>',message:'<path d="M21 11.5a8.5 8.5 0 0 1-8.5 8.5 9 9 0 0 1-4-.9L3 21l1.9-5.5a9 9 0 0 1-.9-4A8.5 8.5 0 0 1 12.5 3h.5a8.5 8.5 0 0 1 8 8z"/>',briefcase:'<rect x="3" y="7" width="18" height="14" rx="2"/><path d="M8 7V4h8v3M3 12h18M10 12v2h4v-2"/>'};
+function svg(name){return '<svg viewBox="0 0 24 24" aria-hidden="true">'+(icons[name]||icons.file)+'</svg>'}
+$$("[data-icon]").forEach(el=>el.innerHTML=svg(el.dataset.icon));
+const read=(key,fallback)=>{try{const value=localStorage.getItem(key);return value===null?fallback:JSON.parse(value)}catch{return fallback}};
+const write=(key,value)=>{try{localStorage.setItem(key,JSON.stringify(value));return true}catch{return false}};
+let tasks=read(STORE.tasks,[]);if(!Array.isArray(tasks))tasks=[];
+function toast(message){const el=$("#toast");el.textContent=message;el.classList.add("show");clearTimeout(toast.timer);toast.timer=setTimeout(()=>el.classList.remove("show"),2200)}
+function go(view){const target=$("#view-"+view);if(!target)return;$$(".view").forEach(el=>el.classList.toggle("active",el===target));$$("[data-view]").forEach(el=>el.classList.toggle("active",el.dataset.view===view));$("#breadcrumbCurrent").textContent=target.dataset.title;$("#sidebar").classList.remove("open");$("#mobileOverlay").classList.remove("show");window.scrollTo({top:0,behavior:"smooth"});history.replaceState(null,"","#"+view)}
+function renderTasks(){const list=$("#taskList"),empty=$("#taskEmpty");list.innerHTML="";tasks.forEach(task=>{const li=document.createElement("li");li.className="task-item"+(task.done?" done":"");const check=document.createElement("input");check.type="checkbox";check.className="task-check";check.checked=!!task.done;check.setAttribute("aria-label","タスクを完了");check.addEventListener("change",()=>{task.done=check.checked;persistTasks()});const text=document.createElement("span");text.className="task-text";text.textContent=task.text;const del=document.createElement("button");del.className="task-delete";del.type="button";del.textContent="×";del.setAttribute("aria-label","タスクを削除");del.addEventListener("click",()=>{tasks=tasks.filter(x=>x.id!==task.id);persistTasks()});li.append(check,text,del);list.append(li)});const done=tasks.filter(t=>t.done).length;$("#taskCount").textContent=done+" / "+tasks.length;empty.hidden=tasks.length>0}
+function persistTasks(){if(!write(STORE.tasks,tasks)){toast("保存できませんでした。端末の空き容量をご確認ください。");return}renderTasks()}
+$("#taskForm").addEventListener("submit",e=>{e.preventDefault();const input=$("#taskInput"),text=input.value.trim();if(!text){input.focus();return}tasks.unshift({id:Date.now()+"-"+Math.random().toString(36).slice(2,7),text,done:false});input.value="";persistTasks();input.focus()});
+const memo=$("#dailyMemo");memo.value=read(STORE.memo,"")||"";function updateMemo(){const ok=write(STORE.memo,memo.value);$("#memoLength").textContent=memo.value.length+" / 1200";$("#memoState").textContent=ok?"自動保存":"保存エラー"}memo.addEventListener("input",updateMemo);updateMemo();
+$("#todayDate").textContent=new Intl.DateTimeFormat("ja-JP",{year:"numeric",month:"long",day:"numeric",weekday:"short"}).format(new Date());
+$$("[data-view]").forEach(el=>el.addEventListener("click",()=>go(el.dataset.view)));
+$$("[data-go]").forEach(el=>el.addEventListener("click",()=>go(el.dataset.go)));
+function menuToggle(){const open=$("#sidebar").classList.toggle("open");$("#mobileOverlay").classList.toggle("show",open)}
+$("#mobileMenu").addEventListener("click",menuToggle);$("#mobileOverlay").addEventListener("click",menuToggle);
+$("#globalSearch").addEventListener("keydown",e=>{if(e.key!=="Enter")return;const q=e.currentTarget.value.trim().toLowerCase();if(!q)return;const map=[["home",["ホーム","home","タスク","メモ"]],["teach",["授業","教材","テスト","黒板","teach"]],["class",["クラス","名簿","出欠","提出","評価","class"]],["library",["ライブラリ","資料","library"]],["workspace",["ワークスペース","予定","校務","連絡","共有","workspace"]]];const hit=map.find(([,words])=>words.some(w=>w.toLowerCase().includes(q)||q.includes(w.toLowerCase())));if(hit){go(hit[0]);e.currentTarget.value=""}else toast("該当するエリアが見つかりません")});
+document.addEventListener("keydown",e=>{if(e.key==="/"&&!["INPUT","TEXTAREA"].includes(document.activeElement.tagName)){e.preventDefault();$("#globalSearch").focus()}if(e.key==="Escape"){$("#sidebar").classList.remove("open");$("#mobileOverlay").classList.remove("show")}});
+const initial=location.hash.replace("#","");if(["home","teach","class","library","workspace"].includes(initial))go(initial);else go("home");renderTasks();
+})();
