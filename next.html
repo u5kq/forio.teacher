@@ -9,8 +9,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Noto+Sans+JP:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/noa-next.css?v=1.0.0">
-<script src="assets/noa-next.js?v=1.0.0" defer></script>
+<link rel="stylesheet" href="assets/noa-next.css?v=1.1.0">
+<script src="assets/noa-next.js?v=1.1.0" defer></script>
 </head>
 <body>
 <div class="app-shell">
@@ -84,13 +84,32 @@
       <section class="view" id="view-teach" data-title="授業">
         <div class="page-heading"><div><span class="eyebrow">01 / TEACH</span><h1>授業</h1><p>考える、つくる、教室で使う。</p></div><span class="heading-orb orb-peach">✳</span></div>
         <div class="feature-banner banner-peach"><div><span class="mini-label">TEACHING STUDIO</span><h2>授業づくりを、<br>もっと自由に。</h2><p>授業のアイデアから教室で使う道具まで、ここに。</p></div><span class="banner-illustration">✎</span></div>
-        <div class="section-heading"><div><span class="eyebrow">YOUR TEACHING TOOLS</span><h2>授業の道具</h2></div></div>
-        <div class="tool-grid">
-          <article class="tool-card"><span class="tool-icon peach" data-icon="plan"></span><div><b>授業計画</b><p>単元や本時の流れを組み立てる</p></div><span class="coming">準備中</span></article>
-          <article class="tool-card"><span class="tool-icon yellow" data-icon="file"></span><div><b>教材・プリント</b><p>授業で使う資料をつくる</p></div><span class="coming">準備中</span></article>
-          <article class="tool-card"><span class="tool-icon lilac" data-icon="check"></span><div><b>テスト・解答</b><p>問題、解答、評価基準をまとめる</p></div><span class="coming">準備中</span></article>
-          <article class="tool-card"><span class="tool-icon mint" data-icon="board"></span><div><b>授業ツール</b><p>黒板、タイマー、資料提示</p></div><span class="coming">準備中</span></article>
-        </div>
+        <section class="teach-studio">
+          <div class="studio-heading"><div><span class="eyebrow">LESSON PLANNER</span><h2>授業計画をつくる</h2><p>必要な項目だけ入力して、授業の流れを整理。</p></div><span class="studio-mark">✎</span></div>
+          <form id="lessonForm" class="lesson-form">
+            <div class="lesson-fields">
+              <label>授業名<input id="lessonTitle" maxlength="80" placeholder="例：植物のつくりとはたらき" required></label>
+              <label>教科<select id="lessonSubject"><option>国語</option><option>社会</option><option>数学</option><option>理科</option><option>英語</option><option>その他</option></select></label>
+              <label>学年<input id="lessonGrade" maxlength="20" placeholder="例：中学1年"></label>
+              <label>授業時間<select id="lessonDuration"><option value="45">45分</option><option value="50" selected>50分</option><option value="60">60分</option><option value="その他">その他</option></select></label>
+            </div>
+            <label class="lesson-wide">今日の目標<textarea id="lessonGoal" maxlength="300" rows="2" placeholder="授業の終わりに、何ができるようになる？"></textarea></label>
+            <div class="lesson-wide"><div class="lesson-steps-title"><b>授業の流れ</b><span>時間と活動を入力</span></div>
+              <div id="lessonSteps" class="lesson-steps">
+                <div class="lesson-step"><input class="step-time" type="text" maxlength="15" placeholder="5分"><input class="step-content" type="text" maxlength="120" placeholder="導入・前回のふり返り"></div>
+                <div class="lesson-step"><input class="step-time" type="text" maxlength="15" placeholder="35分"><input class="step-content" type="text" maxlength="120" placeholder="展開・中心となる活動"></div>
+                <div class="lesson-step"><input class="step-time" type="text" maxlength="15" placeholder="10分"><input class="step-content" type="text" maxlength="120" placeholder="まとめ・ふり返り"></div>
+              </div>
+              <button type="button" class="add-step" id="addLessonStep">＋ 流れを追加</button>
+            </div>
+            <label class="lesson-wide">準備物・メモ<textarea id="lessonMemo" maxlength="500" rows="2" placeholder="教材、板書、配慮事項など"></textarea></label>
+            <div class="lesson-actions"><span id="lessonSaveState">保存先：このブラウザ</span><button type="submit" class="primary-action">計画を保存</button></div>
+          </form>
+        </section>
+        <section class="saved-lessons">
+          <div class="section-heading"><div><span class="eyebrow">YOUR LESSONS</span><h2>保存した授業計画</h2></div><span id="lessonCount" class="count-pill">0件</span></div>
+          <div id="lessonList" class="lesson-list"></div><p id="lessonEmpty" class="empty-state">保存した授業計画はまだありません。</p>
+        </section>
       </section>
 
       <section class="view" id="view-class" data-title="クラス">
