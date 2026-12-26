@@ -249,7 +249,7 @@ if (homeScheduleList) {
   const lessons = lessonPeriods.filter(entry => entry.subject || entry.status === "cancelled");
   const extras = savedEvents.filter(event => event.date === todayKey);
   const rows = [
-    ...lessons.map(item => ({start:item.start || "00:00", end:item.end || "", title:(item.status==="cancelled"?"休講 · ":"")+(item.name || (item.order+1)+"時間目")+" · "+(item.subject || "授業"), detail:[item.className,item.room].filter(Boolean).join(" · ")})),
+    ...lessons.map(item => ({start:item.start || "00:00", end:item.end || "", title:(item.status==="cancelled"?"休講 · ":item.status==="makeup"?"振替 · ":item.status==="changed"?"変更 · ":"")+(item.name || (item.order+1)+"時間目")+" · "+(item.subject || "授業"), detail:[item.className,item.room,item.sourceDate?"振替元 "+item.sourceDate:"",item.note||""].filter(Boolean).join(" · ")})),
     ...extras.map(item => ({start:item.start,end:item.end,title:item.title,detail:item.location || "予定"}))
   ].sort((a,b) => a.start.localeCompare(b.start));
   homeScheduleList.replaceChildren();
