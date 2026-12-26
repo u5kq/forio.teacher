@@ -8,3 +8,28 @@
 @media(max-width:1050px){.timetable-actions{align-items:flex-start;flex-direction:column}.period-settings{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:680px){.timetable-content{padding:18px 10px}.timetable-hero{align-items:flex-start;flex-direction:column;padding:18px}.timetable-hero h1{font-size:22px}.timetable-section-title{align-items:flex-start;flex-direction:column}.period-settings{grid-template-columns:1fr 1fr}.timetable-settings,.timetable-editor{padding:12px}.timetable-bottom{align-items:flex-start;flex-direction:column}.template-actions select{min-width:0;flex:1}.template-actions{width:100%}.editor-actions{width:100%;flex-wrap:wrap}}
 @media print{.sidebar,.topbar,.mobile-nav,.timetable-actions,.editor-actions,.timetable-note,.local-save-pill{display:none!important}.main-column{width:100%;margin:0}.timetable-content{padding:0}.timetable-hero{padding:0;border:0;background:white}.timetable-settings{display:none}.timetable-table{min-width:0}.timetable-cell{print-color-adjust:exact;-webkit-print-color-adjust:exact}}
+
+/* STEP 08: readable, consistent controls and accessible focus states */
+.timetable-content,.schedule-content{font-family:"Zen Maru Gothic",sans-serif;font-size:13px}
+.timetable-content h1,.timetable-content h2,.schedule-content h1,.schedule-content h2,.timetable-content button,.schedule-content button{font-family:"M PLUS Rounded 1c","Zen Maru Gothic",sans-serif}
+.timetable-content button,.timetable-content select,.timetable-content input,.timetable-content textarea,.schedule-content button,.schedule-content input,.schedule-content select,.schedule-content textarea{font-size:12px}
+.timetable-content button,.schedule-content button{min-height:38px}
+.timetable-content button:focus-visible,.timetable-content a:focus-visible,.timetable-content input:focus-visible,.timetable-content select:focus-visible,.timetable-content textarea:focus-visible,.schedule-content button:focus-visible,.schedule-content a:focus-visible,.schedule-content input:focus-visible,.schedule-content select:focus-visible,.schedule-content textarea:focus-visible{outline:3px solid #9ba9ff;outline-offset:2px}
+.timetable-content button:disabled{opacity:.45;cursor:not-allowed}
+.special-day-section{margin:18px 0;padding:20px;border:1px solid #e9e8f1;border-radius:16px;background:linear-gradient(135deg,#fff 0%,#fbfaff 100%)}
+.special-badge{padding:7px 10px;border-radius:20px;background:#fff0df;color:#a96b35;font-size:10px;font-weight:800}
+.special-day-toolbar{display:flex;align-items:center;gap:9px;flex-wrap:wrap;padding:13px;border:1px solid #eeedf4;border-radius:12px;background:#fff}
+.special-day-toolbar label{font-size:11px;font-weight:800;color:#6c7890}.special-day-toolbar input{height:38px;padding:0 10px;border:1px solid #e4e7f0;border-radius:9px;font:inherit;color:#4b5872}
+.special-primary{padding:0 14px;border:0;border-radius:9px;background:#6579df;color:#fff;font-weight:800;cursor:pointer}
+.special-day-summary{padding:12px 2px;color:#7d879b;font-size:11px}
+.special-period-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+.special-period-card{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px;border:1px solid #ececf3;border-radius:11px;background:#fff}
+.special-period-main{min-width:0}.special-period-main strong,.special-period-main small{display:block;overflow-wrap:anywhere}.special-period-main strong{color:#4c5875;font-size:12px}.special-period-main small{margin-top:4px;color:#8d96a9;font-size:10px}
+.special-period-card button{flex:none;padding:7px 10px;border:1px solid #e5e7f0;border-radius:8px;background:#f8f8fc;color:#6372c7;font-weight:800}
+.special-status{display:inline-block;margin-right:5px;padding:3px 7px;border-radius:12px;background:#eef0ff;color:#5e70c9;font-size:9px;font-weight:800}
+.special-status.is-cancelled{background:#f3f3f5;color:#777}.special-status.is-makeup{background:#e8f7ef;color:#34876b}.special-status.is-changed{background:#fff1df;color:#a76e2f}
+.special-day-footer{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:12px;color:#929bad;font-size:10px}
+.special-time-fields{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.timetable-dialog textarea{width:100%;padding:10px;border:1px solid #e7e9f0;border-radius:9px;font:inherit;font-size:12px;resize:vertical}
+@media(max-width:700px){.special-day-section{padding:13px}.special-period-list{grid-template-columns:1fr}.special-day-toolbar{align-items:stretch}.special-day-toolbar input,.special-primary{width:100%;min-height:42px}.special-day-footer{align-items:flex-start;flex-direction:column}}
+@media print{.special-day-section,.timetable-dialog{display:none!important}}
