@@ -26,7 +26,7 @@
       <div class="workspace-label">WORKSPACE</div>
       <nav class="primary-nav">
         <a class="nav-link is-active" href="#home" data-shortcut="G H"><span class="nav-icon">⌂</span><span>ホーム</span><kbd class="nav-key">G H</kbd></a>
-        <a class="nav-link" href="./schedule.html" data-shortcut="G S"><span class="nav-icon">▦</span><span>スケジュール</span><span class="nav-soon">準備中</span><kbd class="nav-key">G S</kbd></a>
+        <a class="nav-link" href="./schedule.html" data-shortcut="G S"><span class="nav-icon">▦</span><span>スケジュール</span><kbd class="nav-key">G S</kbd></a>
         <a class="nav-link" href="#class" data-shortcut="G C"><span class="nav-icon">▤</span><span>クラス</span><span class="nav-soon">準備中</span><kbd class="nav-key">G C</kbd></a>
         <a class="nav-link" href="#tools" data-shortcut="G T"><span class="nav-icon">✳</span><span>ツール</span><span class="nav-soon">準備中</span><kbd class="nav-key">G T</kbd></a>
       </nav>
@@ -62,19 +62,17 @@
             <span class="today-demo-label">サンプル表示</span>
           </div>
           <div class="today-summary">
-            <article class="summary-card summary-blue"><span class="summary-symbol">▦</span><div><strong id="summary-classes">3</strong><span>今日の授業</span></div><small>予定</small></article>
+            <article class="summary-card summary-blue"><span class="summary-symbol">▦</span><div><strong id="summary-classes">0</strong><span>今日の授業</span></div><small>予定</small></article>
             <article class="summary-card summary-mint"><span class="summary-symbol">✓</span><div><strong id="summary-tasks">2</strong><span>未完了タスク</span></div><small>To-do</small></article>
             <article class="summary-card summary-yellow"><span class="summary-symbol">✉</span><div><strong>2</strong><span>お知らせ</span></div><small>確認用</small></article>
           </div>
           <div class="today-grid">
             <section class="today-panel schedule-panel" aria-labelledby="schedule-title">
               <div class="today-panel-heading"><div><span class="today-panel-icon icon-blue">▦</span><div><h3 id="schedule-title">今日の時間割</h3><p>授業の流れをひと目で確認</p></div></div><span class="panel-mini-label">SCHEDULE</span></div>
-              <ol class="day-schedule">
-                <li><time>08:50</time><span class="schedule-dot dot-blue"></span><div><strong>1時間目 · 国語</strong><small>2年1組 · 教室</small></div><span class="schedule-period">50分</span></li>
-                <li><time>09:50</time><span class="schedule-dot dot-mint"></span><div><strong>2時間目 · 数学</strong><small>2年1組 · 教室</small></div><span class="schedule-period">50分</span></li>
-                <li><time>10:50</time><span class="schedule-dot dot-yellow"></span><div><strong>3時間目 · 学級活動</strong><small>2年1組 · 教室</small></div><span class="schedule-period">50分</span></li>
+              <ol class="day-schedule" id="home-day-schedule">
+                
               </ol>
-              <p class="dashboard-disclaimer">※ 時間割・クラス名は画面確認用の架空データです。</p>
+              <p class="dashboard-disclaimer">登録した時間割と予定を表示します。</p>
             </section>
             <section class="today-panel tasks-panel" aria-labelledby="tasks-title">
               <div class="today-panel-heading"><div><span class="today-panel-icon icon-mint">✓</span><div><h3 id="tasks-title">今日のTo-do</h3><p>終わった項目にチェック</p></div></div><span class="task-progress" id="task-progress">0 / 2 完了</span></div>
