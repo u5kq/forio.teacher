@@ -15,7 +15,7 @@
 <body>
 <div class="app-shell">
   <aside class="sidebar" id="sidebar">
-    <a class="brand" href="next.html" aria-label="NOA ホーム"><span class="brand-mark">n</span><span class="brand-name">noa<span>.</span></span></a>
+    <a class="brand" href="#home" aria-label="NOA ホーム"><span class="brand-mark">n</span><span class="brand-name">noa<span>.</span></span></a>
     <div class="side-label">YOUR WORKSPACE</div>
     <nav class="primary-nav" aria-label="メインメニュー">
       <button class="nav-item active" data-view="home"><span class="nav-icon" data-icon="home"></span><span>ホーム</span><kbd>01</kbd></button>
@@ -26,7 +26,7 @@
     </nav>
     <div class="sidebar-bottom">
       <div class="local-note"><span class="status-dot"></span><span><b>この端末で利用中</b><small>データはブラウザ内に保存</small></span></div>
-      <div class="profile"><span class="avatar">T</span><span><b>マイワークスペース</b><small>NOA preview</small></span><span class="profile-more">···</span></div>
+      <div class="profile"><span class="avatar">T</span><span><b>マイワークスペース</b><small>PERSONAL WORKSPACE</small></span><span class="profile-more">···</span></div>
     </div>
   </aside>
 
@@ -55,7 +55,7 @@
         <div class="section-heading"><div><span class="eyebrow">START HERE</span><h2>どこから始めますか？</h2></div><span class="subtle-note">よく使う場所へすぐに</span></div>
         <div class="area-grid">
           <button class="area-card area-teach" data-go="teach"><span class="area-card-top"><span class="area-symbol" data-icon="teach"></span><span class="area-number">01</span></span><b>授業</b><span>計画・教材・授業ツール</span><span class="area-arrow">↗</span></button>
-          <button class="area-card area-class" data-go="class"><span class="area-card-top"><span class="area-symbol" data-icon="class"></span><span class="area-number">02</span></span><b>クラス</b><span>名簿・出欠・提出・評価</span><span class="area-arrow">↗</span></button>
+          <button class="area-card area-class" data-go="class"><span class="area-card-top"><span class="area-symbol" data-icon="class"></span><span class="area-number">02</span></span><b>クラス</b><span>行事・名簿・活動管理</span><span class="area-arrow">↗</span></button>
           <button class="area-card area-library" data-go="library"><span class="area-card-top"><span class="area-symbol" data-icon="library"></span><span class="area-number">03</span></span><b>ライブラリ</b><span>教材・資料・テンプレート</span><span class="area-arrow">↗</span></button>
           <button class="area-card area-work" data-go="workspace"><span class="area-card-top"><span class="area-symbol" data-icon="workspace"></span><span class="area-number">04</span></span><b>ワークスペース</b><span>予定・校務・共有・タスク</span><span class="area-arrow">↗</span></button>
         </div>
@@ -158,11 +158,14 @@
               </div></section></div><p class="event-local-note">行事データはこの端末のブラウザに保存されます。CSVはExcelで開けます。</p>
         </section>
 
-        <div class="tool-grid">
-          <article class="tool-card"><span class="tool-icon mint" data-icon="users"></span><div><b>クラス・名簿</b><p>クラス情報と名簿を管理</p></div><span class="coming">準備中</span></article>
-          <article class="tool-card"><span class="tool-icon peach" data-icon="calendar"></span><div><b>出欠管理</b><p>出席状況を記録・確認</p></div><span class="coming">準備中</span></article>
-          <article class="tool-card"><span class="tool-icon yellow" data-icon="inbox"></span><div><b>提出物</b><p>課題と提出状況を整理</p></div><span class="coming">準備中</span></article>
-          <article class="tool-card"><span class="tool-icon lilac" data-icon="chart"></span><div><b>評価・記録</b><p>学習の記録や評価を管理</p></div><span class="coming">準備中</span></article>
+        <div class="class-roadmap">
+          <div class="section-heading"><div><span class="eyebrow">CLASSROOM TOOLS</span><h2>クラス運営ツール</h2></div><span class="subtle-note">順次追加予定</span></div>
+          <div class="tool-grid">
+            <article class="tool-card"><span class="tool-icon mint" data-icon="users"></span><div><b>クラス・名簿</b><p>クラス情報と名簿を管理</p></div><span class="coming">NEXT</span></article>
+            <article class="tool-card"><span class="tool-icon peach" data-icon="calendar"></span><div><b>出欠管理</b><p>出席状況を記録・確認</p></div><span class="coming">NEXT</span></article>
+            <article class="tool-card"><span class="tool-icon yellow" data-icon="inbox"></span><div><b>提出物</b><p>課題と提出状況を整理</p></div><span class="coming">NEXT</span></article>
+            <article class="tool-card"><span class="tool-icon lilac" data-icon="chart"></span><div><b>評価・記録</b><p>学習の記録や評価を管理</p></div><span class="coming">NEXT</span></article>
+          </div>
         </div>
       </section>
 
@@ -212,7 +215,7 @@
   <button class="mobile-nav-item" data-view="teach"><span data-icon="teach"></span><small>授業</small></button>
   <button class="mobile-nav-item" data-view="class"><span data-icon="class"></span><small>クラス</small></button>
   <button class="mobile-nav-item" data-view="library"><span data-icon="library"></span><small>ライブラリ</small></button>
-  <button class="mobile-nav-item" data-view="workspace"><span data-icon="workspace"></span><small>その他</small></button>
+  <button class="mobile-nav-item" data-view="workspace"><span data-icon="workspace"></span><small>仕事</small></button>
 </nav>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 </body>
