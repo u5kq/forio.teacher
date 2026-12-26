@@ -82,7 +82,7 @@ document.addEventListener("keydown", event => {
   if (event.key === "?") { event.preventDefault(); openShortcuts(); return; }
   if (pendingG) {
     clearTimeout(gTimer); pendingG = false;
-    const routes = {h:"#home",s:"./schedule.html",c:"#class",t:"#tools"};
+    const routes = {h:"#home",s:"./schedule.html",e:"./timetable.html",c:"#class",t:"#tools"};
     if (routes[event.key.toLowerCase()]) { event.preventDefault(); goTo(routes[event.key.toLowerCase()]); }
     return;
   }
