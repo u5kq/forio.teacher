@@ -2,6 +2,7 @@
 "use strict";
 const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>Array.from(r.querySelectorAll(s));
 const STORE={tasks:"noa.next.v1.tasks",memo:"noa.next.v1.memo",schedule:"noa.next.v1.schedule"};
+const LESSON_STORE="noa.next.v1.lessons";
 const icons={
 home:'<path d="m3 10 9-7 9 7"/><path d="M5 9v11h14V9M9 20v-6h6v6"/>',
 teach:'<rect x="3" y="4" width="18" height="14" rx="2"/><path d="M8 22h8M12 18v4M8 9h8M8 13h5"/>',
@@ -63,5 +64,34 @@ $("#workspaceScheduleForm")?.addEventListener("submit",e=>{e.preventDefault();co
 const today=new Date();$("#scheduleDateLabel").textContent=new Intl.DateTimeFormat("ja-JP",{month:"long",day:"numeric"}).format(today);
 const greeting=$("#greetingTitle");if(greeting){const hour=today.getHours();greeting.innerHTML=(hour<11?"おはようございます。":hour<17?"こんにちは。":"おつかれさまです。") + '<span class="wave">✳</span>'}
 renderSchedule();renderWorkspaceSchedule();
+let lessons=read(LESSON_STORE,[]);if(!Array.isArray(lessons))lessons=[];
+function lessonFormData(){
+ const steps=$(".lesson-step").map(row=>({time:row.querySelector(".step-time").value.trim(),content:row.querySelector(".step-content").value.trim()})).filter(x=>x.time||x.content);
+ return {id:String(Date.now())+"-"+Math.random().toString(36).slice(2,7),title:$("#lessonTitle").value.trim(),subject:$("#lessonSubject").value,grade:$("#lessonGrade").value.trim(),duration:$("#lessonDuration").value,goal:$("#lessonGoal").value.trim(),steps,memo:$("#lessonMemo").value.trim(),updatedAt:new Date().toISOString()};
+}
+function renderLessons(){
+ const list=$("#lessonList"),empty=$("#lessonEmpty");if(!list||!empty)return;list.innerHTML="";
+ lessons.slice().sort((a,b)=>b.updatedAt.localeCompare(a.updatedAt)).forEach(item=>{
+  const card=document.createElement("article");card.className="lesson-saved";
+  const stripe=document.createElement("span");stripe.className="lesson-color";
+  const main=document.createElement("div");main.className="lesson-saved-main";
+  const title=document.createElement("b");title.textContent=item.title;
+  const meta=document.createElement("small");meta.textContent=[item.subject,item.grade,item.duration==="その他"?"時間未設定":item.duration+"分"].filter(Boolean).join(" ・ ");
+  main.append(title,meta);
+  const actions=document.createElement("div");actions.className="lesson-saved-actions";
+  const exportBtn=document.createElement("button");exportBtn.type="button";exportBtn.textContent="コピー";
+  exportBtn.addEventListener("click",()=>{const text=lessonAsText(item);if(navigator.clipboard?.writeText){navigator.clipboard.writeText(text).then(()=>toast("授業計画をコピーしました")).catch(()=>toast("コピーできませんでした"))}else toast("このブラウザではコピーに対応していません")});
+  const del=document.createElement("button");del.type="button";del.className="lesson-delete";del.textContent="削除";
+  del.addEventListener("click",()=>{if(!confirm("この授業計画を削除しますか？"))return;lessons=lessons.filter(x=>x.id!==item.id);persistLessons()});
+  actions.append(exportBtn,del);card.append(stripe,main,actions);list.append(card);
+ });
+ $("#lessonCount").textContent=lessons.length+"件";empty.hidden=lessons.length>0;
+}
+function lessonAsText(item){return [item.title,item.subject+(item.grade?" / "+item.grade:""),"授業時間："+item.duration+"分","目標："+(item.goal||"未入力"),"授業の流れ：",...item.steps.map((s,i)=>(i+1)+". "+s.time+" "+s.content),"準備物・メモ："+(item.memo||"なし")].join("\n")}
+function persistLessons(){if(!write(LESSON_STORE,lessons)){toast("保存できませんでした。端末の空き容量をご確認ください。");return}renderLessons();$("#lessonSaveState").textContent="保存しました"}
+$("#lessonForm")?.addEventListener("submit",e=>{e.preventDefault();const item=lessonFormData();if(!item.title){$("#lessonTitle").focus();return}lessons.push(item);if(!write(LESSON_STORE,lessons)){lessons.pop();toast("保存できませんでした");return}$("#lessonForm").reset();$("#lessonSteps").innerHTML='<div class="lesson-step"><input class="step-time" type="text" maxlength="15" placeholder="5分"><input class="step-content" type="text" maxlength="120" placeholder="導入・前回のふり返り"></div><div class="lesson-step"><input class="step-time" type="text" maxlength="15" placeholder="35分"><input class="step-content" type="text" maxlength="120" placeholder="展開・中心となる活動"></div><div class="lesson-step"><input class="step-time" type="text" maxlength="15" placeholder="10分"><input class="step-content" type="text" maxlength="120" placeholder="まとめ・ふり返り"></div>';$("#lessonDuration").value="50";$("#lessonSaveState").textContent="保存先：このブラウザ";renderLessons();toast("授業計画を保存しました")});
+$("#addLessonStep")?.addEventListener("click",()=>{const row=document.createElement("div");row.className="lesson-step";const time=document.createElement("input");time.className="step-time";time.maxLength=15;time.placeholder="時間";time.setAttribute("aria-label","活動時間");const content=document.createElement("input");content.className="step-content";content.maxLength=120;content.placeholder="活動内容";content.setAttribute("aria-label","活動内容");row.append(time,content);$("#lessonSteps").append(row);content.focus()});
+renderLessons();
+
 const initial=location.hash.replace("#","");if(["home","teach","class","library","workspace"].includes(initial))go(initial);else go("home");renderTasks();
 })();
