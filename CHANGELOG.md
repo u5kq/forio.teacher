@@ -1,3 +1,11 @@
+## v0.48.0 — 2026-12-26
+
+- Rebuilt the workspace navigation, dashboard hierarchy, action placement and responsive layout as a new experience layer.
+- Introduced a desktop-first dashboard with clearer task, library, schedule and notice entry points.
+- Reworked mobile navigation and compact layouts while retaining existing module hooks and browser-local storage keys.
+- Added `assets/experience.css`; the previous stylesheet remains as a compatibility layer for existing modules.
+- Source-level implementation only; visual and interaction verification on physical devices remains pending.
+
 ## [v0.47.0] — 2026-12-26
 
 ### NOA visual redesign
