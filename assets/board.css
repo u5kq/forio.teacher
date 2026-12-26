@@ -188,3 +188,12 @@ body:not(.display-only){min-height:100dvh;overflow-x:hidden;background:#f7f8f6;c
  .control-footer{font-size:10px}
 }
 @media(prefers-reduced-motion:reduce){.control-shell *{transition:none!important}}
+
+/* NOA BOARD CONTROL visual alignment */
+body.noa-tool-page{background:#f7f7f7!important;color:#171717!important;font-family:"Zen Maru Gothic","Noto Sans JP",sans-serif!important}
+.noa-tool-page .control-top{background:#fff!important;border-bottom:1px solid #e5e5e5!important}
+.noa-tool-page .wordmark,.noa-tool-page .control-top .eyebrow{color:#171717!important}
+.noa-tool-page .control-intro{background:#fff!important;border:1px solid #e5e5e5!important;border-left:4px solid #222!important;box-shadow:none!important}
+.noa-tool-page .editor,.noa-tool-page .tools{background:#fff!important;border:1px solid #e5e5e5!important;box-shadow:none!important}
+.noa-tool-page .primary{background:#222!important;border-color:#222!important;color:#fff!important}
+.noa-tool-page .theme-choice.selected{border-color:#222!important;background:#eee!important;color:#111!important}
