@@ -1,0 +1,26 @@
+:root {
+  color-scheme: light;
+  --color-bg: #f7f8fc;
+  --color-surface: #ffffff;
+  --color-text: #202438;
+  --color-muted: #81879b;
+  --color-line: #eaecf3;
+  --color-primary: #5268d8;
+  --color-primary-soft: #edf0ff;
+  --color-sidebar: #ffffff;
+  --radius-sm: 10px;
+  --radius-md: 16px;
+  --radius-lg: 24px;
+  --shadow-card: 0 8px 28px rgba(34, 45, 92, .045);
+  --sidebar-width: 248px;
+  --topbar-height: 68px;
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-10: 40px;
+  --font-sans: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Yu Gothic UI", "Meiryo", sans-serif;
+}
