@@ -3,7 +3,7 @@ const $=s=>document.querySelector(s),KEY="noa.weekly-plans.v1",weekdays=["月","
 const today=new Date();today.setHours(0,0,0,0);const monday=d=>{const x=new Date(d);x.setDate(x.getDate()-((x.getDay()+6)%7));return x},iso=d=>{const x=new Date(d);return x.getFullYear()+"-"+String(x.getMonth()+1).padStart(2,"0")+"-"+String(x.getDate()).padStart(2,"0")},from=s=>{const [y,m,d]=s.split("-").map(Number);return new Date(y,m-1,d)},plus=(d,n)=>{const x=new Date(d);x.setDate(x.getDate()+n);return x},esc=s=>String(s||"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 let all={};try{const v=JSON.parse(localStorage.getItem(KEY)||"{}");if(v&&typeof v==="object"&&!Array.isArray(v))all=v}catch{}
 let scope="school",scopeName="",week=iso(monday(today)),timer;
-const master=(k)=>{try{const a=JSON.parse(localStorage.getItem(k)||"[]");return Array.isArray(a)?a.filter(x=>typeof x==="string"):[]}catch{return[]}};
+const master=(k)=>{if(k==="noa.master.classes.v1"&&window.NOASchoolData){const d=window.NOASchoolData.get();return Array.isArray(d.classes)?d.classes:[]}try{const a=JSON.parse(localStorage.getItem(k)||"[]");return Array.isArray(a)?a.filter(x=>typeof x==="string"):[]}catch{return[]}};
 const scopeKey=()=>scope+"|"+(scope==="school"?"all":scopeName)+"|"+week;
 const blank=()=>({days:Array.from({length:7},()=>[])});
 let plan=blank();
