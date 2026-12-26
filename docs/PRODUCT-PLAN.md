@@ -21,7 +21,7 @@ Legend: Local = implemented in this browser; Draft = local draft workflow; Shell
 | Area | Current state | Next product work |
 |---|---|---|
 | Home dashboard | Local summaries and links | Agenda by date, due-soon queue, recent work, quick capture; all counts derived from real local records |
-| Staffroom Desk | Local inbox, due date, status, pin, search, export | Add owner, priority, source, next action, categories, filters, archive, overdue views; link to schedule and documents |
+| Staffroom Desk | Local workflow with priority, next action, source, due date, status, search, edit, pin, archive, restore and export | Add date-aware views, task-to-calendar links, reminders, recurring items and improved review/hand-off |
 | Worksheet / materials | Draft create, edit, duplicate, search, export via workbench | Structured question editor, reusable question bank, image/diagram placement, page layout, print preview |
 | Tests | Draft workbench | Section/question builder, point allocation, total validation, test variants, answer-sheet output |
 | Answers / rubrics | Draft workbench | Link to a test, answer-by-question, explanation, partial-credit rubric, consistency check |
