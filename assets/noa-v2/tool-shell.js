@@ -1,6 +1,6 @@
 (()=>{"use strict";
 const path=location.pathname.split("/").pop();
-const active=path==="control.html"?"control":path==="studio.html"?"studio":path==="my-settings.html"?"settings":"chime";
+const active=path==="control.html"?"control":path==="studio.html"?"studio":path==="my-settings.html"?"settings":path==="event-tools.html"?"event-tools":"chime";
 const groups=[
  {label:"基本メニュー",items:[["home","⌂","ホーム","./index.html"],["schedule","▦","スケジュール","./schedule.html"],["timetable","▤","時間割エディター","./timetable.html"]]},
  {label:"学校運営",items:[["school-center","▦","学校運営センター","./school-center.html"],["annual","▦","年間指導計画","./annual-plan.html"],["weekly","▤","週案・指導計画","./weekly-plan.html"],["events","✦","行事運営","./events.html"],["event-tools","▦","名簿・行事配席","./event-tools.html"],["master","▣","学校・クラス管理","./master-data.html"]]},
