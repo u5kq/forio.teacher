@@ -9,8 +9,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Noto+Sans+JP:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/noa-next.css?v=1.6.0">
-<script src="assets/noa-next.js?v=1.5.0" defer></script>
+<link rel="stylesheet" href="assets/noa-next.css?v=1.7.0">
+<script src="assets/noa-next.js?v=1.7.0" defer></script>
 </head>
 <body>
 <div class="app-shell">
@@ -110,7 +110,7 @@
           <div class="section-heading"><div><span class="eyebrow">YOUR LESSONS</span><h2>保存した授業計画</h2></div><span id="lessonCount" class="count-pill">0件</span></div>
           <div id="lessonList" class="lesson-list"></div><p id="lessonEmpty" class="empty-state">保存した授業計画はまだありません。</p>
         </section>
-      </section>
+
 
 
         <section class="worksheet-studio" aria-labelledby="worksheetHeading">
@@ -133,6 +133,7 @@
           </div>
           <section class="saved-worksheets"><div class="section-heading"><div><span class="eyebrow">YOUR WORKSHEETS</span><h3>保存したプリント</h3></div><span id="worksheetCount" class="count-pill">0件</span></div><div id="worksheetList" class="worksheet-list"></div><p id="worksheetEmpty" class="empty-state">保存したプリントはまだありません。</p></section>
         </section>
+      </section>
 
       <section class="view" id="view-class" data-title="クラス">
         <div class="page-heading"><div><span class="eyebrow">02 / CLASS</span><h1>クラス</h1><p>一人ひとりと、クラス全体を見渡す。</p></div><span class="heading-orb orb-mint">⌂</span></div>
@@ -168,7 +169,16 @@
       <section class="view" id="view-library" data-title="ライブラリ">
         <div class="page-heading"><div><span class="eyebrow">03 / LIBRARY</span><h1>ライブラリ</h1><p>つくったものも、集めたものも。</p></div><span class="heading-orb orb-lilac">▤</span></div>
         <div class="feature-banner banner-lilac"><div><span class="mini-label">YOUR COLLECTION</span><h2>必要なものが、<br>すぐ見つかる。</h2><p>教材や資料を整理して、いつでも使えるように。</p></div><span class="banner-illustration">▤</span></div>
-        <div class="library-empty"><span class="empty-illustration">▱</span><h3>あなたのライブラリを準備中です</h3><p>保存・検索・分類の仕組みを、使いやすさから設計していきます。</p></div>
+        <section class="library-hub">
+          <div class="library-toolbar">
+            <label class="library-search"><span data-icon="search"></span><input id="librarySearch" type="search" placeholder="タイトル・教科・学年で検索" aria-label="ライブラリを検索"></label>
+            <div class="library-filters" role="group" aria-label="種類で絞り込み"><button type="button" class="library-filter active" data-library-filter="all">すべて</button><button type="button" class="library-filter" data-library-filter="lesson">授業計画</button><button type="button" class="library-filter" data-library-filter="worksheet">プリント</button></div>
+          </div>
+          <div class="library-summary"><div><span class="eyebrow">YOUR COLLECTION</span><h2>保存した教材・計画</h2><p>授業で使うものを、ここから探して再利用できます。</p></div><div class="library-total"><b id="libraryTotal">0</b><span>件のアイテム</span></div></div>
+          <div id="libraryGrid" class="library-grid"></div>
+          <div id="libraryEmpty" class="library-empty"><span class="empty-illustration">▱</span><h3>まだアイテムがありません</h3><p>授業計画やプリントを保存すると、ここに自動で集まります。</p><button type="button" class="primary-action" data-go="teach">授業づくりを始める</button></div>
+          <p id="libraryNoResults" class="library-no-results" hidden>条件に一致するアイテムがありません。検索語や絞り込みを変えてみてください。</p>
+        </section>
       </section>
 
       <section class="view" id="view-workspace" data-title="ワークスペース">
@@ -185,15 +195,14 @@
           <div class="workspace-agenda-list" id="workspaceScheduleList"></div>
           <p class="empty-state" id="workspaceScheduleEmpty">この日の予定はありません。</p>
         </section>
-        <div class="tool-grid">
-          <article class="tool-card"><span class="tool-icon yellow" data-icon="calendar"></span><div><b>スケジュール</b><p>予定や締切を整理</p></div><span class="coming">準備中</span></article>
-          <article class="tool-card"><span class="tool-icon mint" data-icon="check"></span><div><b>タスク</b><p>日々の仕事を見える化</p></div><span class="coming">HOMEで利用可能</span></article>
-          <article class="tool-card"><span class="tool-icon peach" data-icon="message"></span><div><b>連絡・共有</b><p>情報や資料を共有</p></div><span class="coming">準備中</span></article>
-          <article class="tool-card"><span class="tool-icon lilac" data-icon="briefcase"></span><div><b>校務・書類</b><p>日常業務や文書を整理</p></div><span class="coming">準備中</span></article>
-        </div>
+        <section class="workspace-task-center">
+          <div class="surface-heading"><div><span class="eyebrow">TASK CENTER</span><h3>タスク一覧</h3><p>ホームと共通のタスクを、ここでも管理できます。</p></div><span class="count-pill" id="workspaceTaskCount">0件</span></div>
+          <form id="workspaceTaskForm" class="workspace-task-form"><input id="workspaceTaskInput" maxlength="100" placeholder="新しいタスクを入力" aria-label="新しいタスク"><button type="submit" class="primary-action">タスクを追加</button></form>
+          <ul id="workspaceTaskList" class="workspace-task-list"></ul><p id="workspaceTaskEmpty" class="empty-state">タスクはまだありません。最初の1件を追加しましょう。</p>
+        </section><div class="workspace-footnote"><span class="status-dot"></span><span>予定とタスクはこの端末のブラウザに自動保存されます。</span></div>
       </section>
 
-      <footer class="app-footer"><span class="footer-brand">noa<span>.</span></span><span>Thoughtfully made for teachers.</span><span>NOA WORKSPACE / 1.6.0</span></footer>
+      <footer class="app-footer"><span class="footer-brand">noa<span>.</span></span><span>Thoughtfully made for teachers.</span><span>NOA WORKSPACE / 1.7.0</span></footer>
     </div>
   </main>
 </div>
