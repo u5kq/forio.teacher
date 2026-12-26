@@ -41,3 +41,35 @@
 .calendar-event.event-changed{border-color:#e0a04b;background:#fff3df;color:#986827}
 .calendar-event:focus-visible{outline:3px solid #9ba9ff;outline-offset:2px}
 @media print{.calendar-event.event-cancelled{print-color-adjust:exact;-webkit-print-color-adjust:exact}}
+
+/* Shared NOA workspace sidebar: one width, rhythm, grouping and monochrome state. */
+:root{--sidebar-width:260px;--noa-sidebar-width:260px}
+.sidebar,.noa-tool-page .noa-tool-sidebar{width:260px!important;padding:24px 16px 18px!important;background:#fff!important;border-right:1px solid #e5e5e5!important;color:#171717!important;box-sizing:border-box!important}
+.sidebar .brand,.noa-tool-page .noa-tool-sidebar .brand{min-height:42px;padding:0 8px;gap:11px;text-decoration:none;color:#171717}
+.sidebar .brand-mark,.noa-tool-page .noa-tool-sidebar .brand-mark{width:38px;height:38px;border-radius:10px;background:#171717!important;color:#fff!important;box-shadow:none!important}
+.sidebar .brand-name,.noa-tool-page .noa-tool-sidebar .brand-name{font-size:17px;font-weight:900;letter-spacing:1px}
+.sidebar .brand-caption,.noa-tool-page .noa-tool-sidebar .brand-caption{font-size:8px;letter-spacing:1.2px;color:#888}
+.sidebar .workspace-label,.noa-tool-page .noa-tool-sidebar .workspace-label{margin:24px 9px 9px;color:#858585!important;font-size:9px;font-weight:850;letter-spacing:1.1px}
+.sidebar .primary-nav,.noa-tool-page .noa-tool-sidebar .primary-nav{display:grid;gap:3px}
+.sidebar .nav-link,.noa-tool-page .noa-tool-sidebar .nav-link{display:flex;align-items:center;gap:10px;min-height:39px;padding:0 10px;border-radius:8px;background:transparent!important;color:#555!important;font-size:12px;font-weight:750;box-shadow:none!important;transform:none!important;text-decoration:none}
+.sidebar .nav-link:hover,.noa-tool-page .noa-tool-sidebar .nav-link:hover{background:#f3f3f3!important;color:#111!important}
+.sidebar .nav-link.is-active,.sidebar .nav-link[aria-current=page],.noa-tool-page .noa-tool-sidebar .nav-link.is-active{background:#ededed!important;color:#111!important;box-shadow:inset 3px 0 #171717!important}
+.sidebar .nav-icon,.noa-tool-page .noa-tool-sidebar .nav-icon{width:22px;height:22px;display:grid;place-items:center;border-radius:6px;background:#f1f1f1!important;color:#555!important;font-size:15px}
+.sidebar .nav-key{margin-left:auto;color:#999;font-size:9px;background:#f7f7f7;border:1px solid #e8e8e8;border-radius:4px;padding:2px 4px}
+.sidebar .sidebar-note,.noa-tool-page .noa-tool-sidebar .sidebar-note{margin-top:auto;background:#fafafa!important;border:1px solid #e8e8e8!important;border-radius:10px;padding:11px}
+.sidebar .sidebar-bottom,.noa-tool-page .noa-tool-sidebar .sidebar-bottom{color:#888;font-size:9px}
+.sidebar .status-dot,.noa-tool-page .noa-tool-sidebar .status-dot{background:#777!important;box-shadow:none!important}
+.main-column{width:calc(100% - 260px)!important;margin-left:260px!important}
+.noa-tool-page{--noa-sidebar-width:260px!important;padding-left:260px!important}
+.noa-tool-page .noa-tool-sidebar{position:fixed!important;inset:0 auto 0 0!important}
+@media(max-width:850px) and (min-width:681px){:root{--sidebar-width:220px;--noa-sidebar-width:220px}.sidebar,.noa-tool-page .noa-tool-sidebar{width:220px!important}.main-column{width:calc(100% - 220px)!important;margin-left:220px!important}.noa-tool-page{--noa-sidebar-width:220px!important;padding-left:220px!important}}
+@media(max-width:680px){.sidebar,.noa-tool-page .noa-tool-sidebar{display:none!important}.main-column{width:100%!important;margin-left:0!important}.noa-tool-page{padding-left:0!important}.mobile-nav,.noa-tool-page .mobile-nav{grid-template-columns:repeat(5,minmax(0,1fr))!important}.mobile-nav-link[aria-current=page],.mobile-nav-link.is-active{color:#171717!important}}
+/* Consistent monochrome calendar and timetable work surfaces */
+.schedule-hero,.timetable-hero{background:#fff!important;border:1px solid #e5e5e5!important;border-radius:14px!important;box-shadow:none!important}
+.schedule-hero h1,.timetable-hero h1{color:#171717!important}.schedule-hero h1 span,.timetable-hero h1 span{color:#777!important}
+.schedule-add-main,.event-save,.special-primary{background:#222!important;color:#fff!important;box-shadow:none!important}
+.calendar-toolbar,.calendar-panel,.timetable-actions,.timetable-settings,.timetable-editor,.special-day-section{border-color:#e5e5e5!important}
+.calendar-panel,.timetable-actions,.timetable-settings,.timetable-editor,.special-day-section{background:#fff!important;border-radius:12px!important}
+.view-switch button.is-active,.calendar-nav button,.soft-action,.print-button{border-color:#ddd!important;background:#f5f5f5!important;color:#222!important}
+.local-save-pill{background:#f1f1f1!important;color:#444!important}.local-save-pill i{background:#777!important}
+@media print{.sidebar,.mobile-nav,.topbar,.no-print{display:none!important}.main-column{width:100%!important;margin:0!important}.main-content{max-width:none!important;padding:0!important}}
