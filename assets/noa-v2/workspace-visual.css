@@ -43,7 +43,7 @@ body.noa-tool-page{--noa-sidebar-width:260px;margin:0!important;padding:0 0 0 va
 @media(prefers-reduced-motion:reduce){.noa-tool-page *{scroll-behavior:auto!important;transition:none!important}}
 
 /* User-configurable accent and personal density preferences */
-.sidebar .nav-link[aria-current="page"]::before,.noa-tool-page .noa-tool-sidebar .nav-link.is-active{border-color:var(--noa-user-accent,#c8b9e7)}
+.sidebar .nav-link[aria-current="page"]::before,.noa-tool-page .noa-tool-sidebar .nav-link.is-active{border-color:var(--noa-user-accent,#c8b9e7);box-shadow:inset 3px 0 var(--noa-user-accent,#c8b9e7)}
 .noa-user-compact .sidebar .nav-link{min-height:34px}.noa-user-compact .st-panel,.noa-user-compact .side-panel{padding-top:12px;padding-bottom:12px}
 .noa-user-reduced-motion *{scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important}
 
