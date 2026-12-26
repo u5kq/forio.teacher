@@ -1,0 +1,14 @@
+/* NOA monochrome-first system */
+:root{--color-bg:#f7f7f7;--color-surface:#fff;--color-text:#171717;--color-muted:#707070;--color-line:#e7e7e7;--color-primary:#202020;--color-primary-soft:#f1f1f1;--color-sidebar:#fff;--color-blue:#b8c9ee;--color-mint:#b8dfd0;--color-yellow:#f2dfaa;--color-coral:#edc2bd;--color-lavender:#d5c9ef;--shadow-card:0 4px 18px rgba(0,0,0,.035)}
+body,.app-shell{background:#f7f7f7;color:#171717}.sidebar,.topbar,.timetable-settings,.timetable-editor,.special-day-section,.summary-card{background:#fff;border-color:#e7e7e7}
+.brand-mark{background:#171717!important;color:#fff!important;box-shadow:none!important}.nav-link{color:#555}.nav-link:hover{background:#f4f4f4;color:#111}.nav-link.is-active,.mobile-nav-link.is-active{background:#f0f0f0;color:#111}
+.sidebar-note{background:#fafafa;border-color:#e9e9e9}.sidebar-note-icon{background:#eee;color:#555}.workspace-label,.sidebar-section-label{color:#888}
+.welcome-panel,.timetable-hero,.schedule-hero{background:#fff!important;border:1px solid #e7e7e7!important;box-shadow:none!important}
+.welcome-panel h1,.timetable-hero h1,.schedule-hero h1,.today-heading h2,.section-heading h2{color:#171717!important}
+.summary-card{box-shadow:none}.summary-blue .summary-symbol{background:#eaf0fb;color:#526b9c}.summary-mint .summary-symbol{background:#e7f4ee;color:#4f806c}.summary-yellow .summary-symbol{background:#fbf3df;color:#92763a}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid #b9a9e6!important;outline-offset:2px}
+.timetable-cell{background:#f6f6f6;color:#242424}.timetable-cell:hover{background:#f0eff9;border-color:#cfc5e9}.timetable-cell.is-empty{background:#fcfcfc;color:#777;border-color:#dedede}
+.special-primary,.event-save,.noa-button.noa-primary{background:#202020!important;color:#fff!important;border-color:#202020!important}
+.special-badge{background:#f2edf9;color:#65527f}.special-status{background:#efedf5;color:#514a66}.special-status.is-cancelled{background:#eee;color:#555}.special-status.is-makeup{background:#e7f3ed;color:#416c58}.special-status.is-changed{background:#f7efdc;color:#80652e}
+.calendar-event.event-cancelled{background:#f1f1f1;color:#555}.calendar-event.event-makeup{background:#eaf4ee;color:#426c57}.calendar-event.event-changed{background:#f7f0df;color:#80662f}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important}}
