@@ -51,3 +51,16 @@ h1 { position: relative; z-index: 1; margin: 20px 0 14px; font-size: clamp(32px,
   .page-footer { margin-top: 34px; }
 }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { animation-duration: .01ms !important; transition-duration: .01ms !important; } }
+
+/* NOA global monochrome sidebar and shared navigation system */
+.sidebar,.noa-tool-page .noa-tool-sidebar{background:#fff!important;border-right:1px solid #e5e5e5!important;color:#171717!important}
+.brand-mark,.noa-tool-page .noa-tool-sidebar .brand-mark{background:#171717!important;color:#fff!important;box-shadow:none!important}
+.workspace-label,.noa-tool-page .noa-tool-sidebar .workspace-label{color:#858585!important;letter-spacing:1.1px!important}
+.nav-link,.noa-tool-page .noa-tool-sidebar .nav-link{color:#555!important;background:transparent!important;border-radius:9px!important;box-shadow:none!important;transform:none!important;min-height:40px!important}
+.nav-link:hover,.noa-tool-page .noa-tool-sidebar .nav-link:hover{background:#f4f4f4!important;color:#111!important}
+.nav-link.is-active,.nav-link[aria-current=page],.noa-tool-page .noa-tool-sidebar .nav-link.is-active{background:#ededed!important;color:#111!important;box-shadow:inset 3px 0 #171717!important}
+.nav-icon,.noa-tool-page .noa-tool-sidebar .nav-icon{background:#f2f2f2!important;color:#555!important;border-radius:7px!important}
+.nav-link.is-active .nav-icon{background:#fff!important;color:#111!important}
+.sidebar-note,.noa-tool-page .noa-tool-sidebar .sidebar-note{background:#fafafa!important;border-color:#e8e8e8!important}
+.status-dot,.noa-tool-page .noa-tool-sidebar .status-dot{background:#777!important;box-shadow:none!important}
+.build-label{background:#eee!important;color:#333!important}
