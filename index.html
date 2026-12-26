@@ -1,231 +1,63 @@
 <!doctype html>
 <html lang="ja">
 <head>
-<style id="noa-full-reset">html,body{width:100%;min-height:100%;margin:0!important;background:#fff!important;overflow:hidden!important}body>*{display:none!important}</style>
-<script id="noa-data-reset">
-(()=>{try{
-  for(let i=localStorage.length-1;i>=0;i--){const k=localStorage.key(i);if(k&&(k.startsWith("noa.")||k.startsWith("forio.teacher.")))localStorage.removeItem(k)}
-  for(let i=sessionStorage.length-1;i>=0;i--){const k=sessionStorage.key(i);if(k&&(k.startsWith("noa.")||k.startsWith("forio.teacher.")))sessionStorage.removeItem(k)}
-  if("caches" in window)caches.keys().then(keys=>Promise.all(keys.filter(k=>k.startsWith("noa-")||k.startsWith("forio-teacher-")).map(k=>caches.delete(k))));
-  if("serviceWorker" in navigator)navigator.serviceWorker.getRegistrations().then(regs=>regs.filter(r=>r.scope.startsWith(location.origin+"/forio.teacher/")).forEach(r=>r.unregister()));
-}catch(e){} })();
-</script>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#f7f8fc">
-<meta name="description" content="NOA — 先生の仕事を、ひとつの場所に。">
-<title>NOA — New Workspace</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Noto+Sans+JP:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/noa-next.css?v=1.7.0">
-<script src="assets/noa-next.js?v=1.7.0" defer></script>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f7f8fc">
+  <meta name="description" content="NOA — 先生の仕事をひとつにつなぐワークスペース">
+  <title>NOA — Teacher Workspace</title>
+  <link rel="icon" href="./assets/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./assets/noa-v2/tokens.css">
+  <link rel="stylesheet" href="./assets/noa-v2/base.css">
+  <link rel="stylesheet" href="./assets/noa-v2/shell.css">
 </head>
 <body>
-<div class="app-shell">
-  <aside class="sidebar" id="sidebar">
-    <a class="brand" href="#home" aria-label="NOA ホーム"><span class="brand-mark">n</span><span class="brand-name">noa<span>.</span></span></a>
-    <div class="side-label">YOUR WORKSPACE</div>
-    <nav class="primary-nav" aria-label="メインメニュー">
-      <button class="nav-item active" data-view="home"><span class="nav-icon" data-icon="home"></span><span>ホーム</span><kbd>01</kbd></button>
-      <button class="nav-item" data-view="teach"><span class="nav-icon" data-icon="teach"></span><span>授業</span><kbd>02</kbd></button>
-      <button class="nav-item" data-view="class"><span class="nav-icon" data-icon="class"></span><span>クラス</span><kbd>03</kbd></button>
-      <button class="nav-item" data-view="library"><span class="nav-icon" data-icon="library"></span><span>ライブラリ</span><kbd>04</kbd></button>
-      <button class="nav-item" data-view="workspace"><span class="nav-icon" data-icon="workspace"></span><span>ワークスペース</span><kbd>05</kbd></button>
-    </nav>
-    <div class="sidebar-bottom">
-      <div class="local-note"><span class="status-dot"></span><span><b>この端末で利用中</b><small>データはブラウザ内に保存</small></span></div>
-      <div class="profile"><span class="avatar">T</span><span><b>マイワークスペース</b><small>PERSONAL WORKSPACE</small></span><span class="profile-more">···</span></div>
+  <div class="app-shell">
+    <aside class="sidebar" aria-label="メインメニュー">
+      <a class="brand" href="./" aria-label="NOA ホーム"><span class="brand-mark">N</span><span class="brand-name">NOA</span></a>
+      <div class="workspace-label">WORKSPACE</div>
+      <nav class="primary-nav">
+        <a class="nav-link is-active" href="#home" aria-current="page"><span class="nav-icon">⌂</span><span>ホーム</span></a>
+        <a class="nav-link" href="#schedule"><span class="nav-icon">▦</span><span>スケジュール</span><span class="nav-soon">準備中</span></a>
+        <a class="nav-link" href="#class"><span class="nav-icon">▤</span><span>クラス</span><span class="nav-soon">準備中</span></a>
+        <a class="nav-link" href="#tools"><span class="nav-icon">✳</span><span>ツール</span><span class="nav-soon">準備中</span></a>
+      </nav>
+      <div class="sidebar-bottom"><span class="status-dot"></span> 新しいNOAを構築中</div>
+    </aside>
+
+    <div class="main-column">
+      <header class="topbar">
+        <div class="topbar-context"><span class="mobile-brand">NOA</span><span class="breadcrumb">ワークスペース <span>/</span> ホーム</span></div>
+        <div class="topbar-right"><span class="build-label">FOUNDATION PREVIEW</span><button class="avatar" type="button" aria-label="プロフィール">U</button></div>
+      </header>
+
+      <main id="home" class="main-content">
+        <section class="welcome">
+          <div class="eyebrow"><span class="eyebrow-line"></span> YOUR TEACHER WORKSPACE</div>
+          <h1>先生の毎日を、<br class="mobile-break">もっとシンプルに。</h1>
+          <p class="welcome-copy">必要な仕事が、ひとつにつながる場所。<br>NOAの新しいワークスペースを準備しています。</p>
+          <div class="welcome-meta"><span class="status-pill"><span class="status-dot"></span> FOUNDATION BUILDING</span><span class="version">VERSION 2.0 / STEP 01</span></div>
+        </section>
+
+        <section class="section-block" aria-labelledby="foundation-title">
+          <div class="section-heading"><div><div class="section-kicker">STARTING POINT</div><h2 id="foundation-title">新しいNOAの基盤</h2></div><span class="section-count">01 — 04</span></div>
+          <div class="foundation-grid">
+            <article class="foundation-card"><div class="card-icon card-icon-blue">⌘</div><div class="card-number">01</div><h3>ひとつの操作感</h3><p>どの機能でも迷わない、共通の画面設計。</p><span class="card-state">BASE LAYER</span></article>
+            <article class="foundation-card"><div class="card-icon card-icon-violet">◫</div><div class="card-number">02</div><h3>どの端末でも</h3><p>スマートフォンからPCまで、自然に使える。</p><span class="card-state">RESPONSIVE</span></article>
+            <article class="foundation-card"><div class="card-icon card-icon-orange">◇</div><div class="card-number">03</div><h3>機能を独立</h3><p>機能ごとに整理し、追加・変更しやすく。</p><span class="card-state">MODULAR</span></article>
+            <article class="foundation-card"><div class="card-icon card-icon-green">↗</div><div class="card-number">04</div><h3>データを大切に</h3><p>保存方法を統一し、安心して拡張できる設計。</p><span class="card-state">DATA READY</span></article>
+          </div>
+        </section>
+        <footer class="page-footer"><span>NOA — A calmer way to work.</span><span>© <span id="year"></span> folio.</span></footer>
+      </main>
     </div>
-  </aside>
-
-  <main class="main-area">
-    <header class="topbar">
-      <button class="mobile-menu icon-button" id="mobileMenu" aria-label="メニューを開く"><span data-icon="menu"></span></button>
-      <div class="breadcrumb"><span>NOA</span><i>/</i><b id="breadcrumbCurrent">ホーム</b></div>
-      <label class="search-box"><span data-icon="search"></span><input id="globalSearch" type="search" placeholder="機能やページを検索" autocomplete="off"><kbd>/</kbd></label>
-      <button class="icon-button notification-button" aria-label="通知"><span data-icon="bell"></span><i></i></button>
-      <button class="avatar top-avatar" aria-label="プロフィール">T</button>
-    </header>
-
-    <div class="page-wrap">
-      <section class="view active" id="view-home" data-title="ホーム">
-        <div class="home-intro">
-          <div><div class="eyebrow"><span class="eyebrow-dot"></span> YOUR DAY, IN ONE PLACE</div><h1 id="greetingTitle">今日も、いい一日に。<span class="wave">✳</span></h1><p>必要なことを、必要な順番で。ここから始めましょう。</p></div>
-          <div class="today-chip"><span data-icon="calendar"></span><span id="todayDate">—</span></div>
-        </div>
-
-        <section class="welcome-panel">
-          <div class="welcome-copy"><span class="mini-label">A CLEAR START</span><h2>先生の仕事に、<br>ちょうどいい余白を。</h2><p>授業も、クラスも、日々の仕事も。<br>NOAがひとつにつなぎます。</p></div>
-          <div class="welcome-art" aria-hidden="true"><div class="art-sun"></div><div class="art-card art-card-back"></div><div class="art-card art-card-front"><span>YOUR</span><b>ideas<br>into action.</b><i>NOA / TEACHER WORKSPACE</i></div><div class="art-spark">✳</div></div>
-          <span class="panel-index">01 — 05</span>
-        </section>
-
-        <div class="section-heading"><div><span class="eyebrow">START HERE</span><h2>どこから始めますか？</h2></div><span class="subtle-note">よく使う場所へすぐに</span></div>
-        <div class="area-grid">
-          <button class="area-card area-teach" data-go="teach"><span class="area-card-top"><span class="area-symbol" data-icon="teach"></span><span class="area-number">01</span></span><b>授業</b><span>計画・教材・授業ツール</span><span class="area-arrow">↗</span></button>
-          <button class="area-card area-class" data-go="class"><span class="area-card-top"><span class="area-symbol" data-icon="class"></span><span class="area-number">02</span></span><b>クラス</b><span>行事・名簿・活動管理</span><span class="area-arrow">↗</span></button>
-          <button class="area-card area-library" data-go="library"><span class="area-card-top"><span class="area-symbol" data-icon="library"></span><span class="area-number">03</span></span><b>ライブラリ</b><span>教材・資料・テンプレート</span><span class="area-arrow">↗</span></button>
-          <button class="area-card area-work" data-go="workspace"><span class="area-card-top"><span class="area-symbol" data-icon="workspace"></span><span class="area-number">04</span></span><b>ワークスペース</b><span>予定・校務・共有・タスク</span><span class="area-arrow">↗</span></button>
-        </div>
-
-        <section class="surface schedule-surface">
-          <div class="surface-heading"><div><span class="eyebrow">TODAY SCHEDULE</span><h3>今日の予定</h3></div><span class="schedule-date" id="scheduleDateLabel">今日</span></div>
-          <form class="schedule-form" id="scheduleForm"><label><span>時刻</span><input id="scheduleTime" type="time" value="09:00" required></label><label><span>予定</span><input id="scheduleTitle" type="text" maxlength="80" placeholder="例：2年1組 数学" required></label><button type="submit">追加</button></form>
-          <div class="schedule-list" id="scheduleList"></div><p class="empty-state" id="scheduleEmpty">予定がまだありません。最初の予定を追加しましょう。</p>
-        </section>
-        <div class="home-columns">
-          <section class="surface task-surface">
-            <div class="surface-heading"><div><span class="eyebrow">MY TASKS</span><h3>今日やること</h3></div><span class="count-pill" id="taskCount">0 / 0</span></div>
-            <form class="task-form" id="taskForm"><input id="taskInput" maxlength="100" placeholder="タスクを追加する…" aria-label="新しいタスク"><button type="submit" aria-label="タスクを追加">＋</button></form>
-            <ul class="task-list" id="taskList"></ul>
-            <p class="empty-state" id="taskEmpty">小さなことから、ひとつずつ。<br>今日のタスクを追加してみましょう。</p>
-          </section>
-          <section class="surface focus-surface">
-            <div class="surface-heading"><div><span class="eyebrow">A LITTLE NOTE</span><h3>今日のメモ</h3></div><span class="save-state" id="memoState">自動保存</span></div>
-            <textarea id="dailyMemo" maxlength="1200" placeholder="授業のアイデア、忘れたくないこと、あとで確認すること…"></textarea>
-            <div class="memo-footer"><span>このブラウザに保存されます</span><span id="memoLength">0 / 1200</span></div>
-          </section>
-        </div>
-        <div class="bottom-note"><span class="note-spark">✳</span><span><b>シンプルに、ひとつずつ。</b><small>NOAは、先生の毎日に合わせて育っていきます。</small></span><span class="note-version">FOUNDATION / 1.0</span></div>
-      </section>
-
-      <section class="view" id="view-teach" data-title="授業">
-        <div class="page-heading"><div><span class="eyebrow">01 / TEACH</span><h1>授業</h1><p>考える、つくる、教室で使う。</p></div><span class="heading-orb orb-peach">✳</span></div>
-        <div class="feature-banner banner-peach"><div><span class="mini-label">TEACHING STUDIO</span><h2>授業づくりを、<br>もっと自由に。</h2><p>授業のアイデアから教室で使う道具まで、ここに。</p></div><span class="banner-illustration">✎</span></div>
-        <section class="teach-studio">
-          <div class="studio-heading"><div><span class="eyebrow">LESSON PLANNER</span><h2>授業計画をつくる</h2><p>必要な項目だけ入力して、授業の流れを整理。</p></div><span class="studio-mark">✎</span></div>
-          <form id="lessonForm" class="lesson-form">
-            <div class="lesson-fields">
-              <label>授業名<input id="lessonTitle" maxlength="80" placeholder="例：植物のつくりとはたらき" required></label>
-              <label>教科<select id="lessonSubject"><option>国語</option><option>社会</option><option>数学</option><option>理科</option><option>英語</option><option>その他</option></select></label>
-              <label>学年<input id="lessonGrade" maxlength="20" placeholder="例：中学1年"></label>
-              <label>授業時間<select id="lessonDuration"><option value="45">45分</option><option value="50" selected>50分</option><option value="60">60分</option><option value="その他">その他</option></select></label>
-            </div>
-            <label class="lesson-wide">今日の目標<textarea id="lessonGoal" maxlength="300" rows="2" placeholder="授業の終わりに、何ができるようになる？"></textarea></label>
-            <div class="lesson-wide"><div class="lesson-steps-title"><b>授業の流れ</b><span>時間と活動を入力</span></div>
-              <div id="lessonSteps" class="lesson-steps">
-                <div class="lesson-step"><input class="step-time" type="text" maxlength="15" placeholder="5分"><input class="step-content" type="text" maxlength="120" placeholder="導入・前回のふり返り"></div>
-                <div class="lesson-step"><input class="step-time" type="text" maxlength="15" placeholder="35分"><input class="step-content" type="text" maxlength="120" placeholder="展開・中心となる活動"></div>
-                <div class="lesson-step"><input class="step-time" type="text" maxlength="15" placeholder="10分"><input class="step-content" type="text" maxlength="120" placeholder="まとめ・ふり返り"></div>
-              </div>
-              <button type="button" class="add-step" id="addLessonStep">＋ 流れを追加</button>
-            </div>
-            <label class="lesson-wide">準備物・メモ<textarea id="lessonMemo" maxlength="500" rows="2" placeholder="教材、板書、配慮事項など"></textarea></label>
-            <div class="lesson-actions"><span id="lessonSaveState">保存先：このブラウザ</span><button type="submit" class="primary-action">計画を保存</button></div>
-          </form>
-        </section>
-        <section class="saved-lessons">
-          <div class="section-heading"><div><span class="eyebrow">YOUR LESSONS</span><h2>保存した授業計画</h2></div><span id="lessonCount" class="count-pill">0件</span></div>
-          <div id="lessonList" class="lesson-list"></div><p id="lessonEmpty" class="empty-state">保存した授業計画はまだありません。</p>
-        </section>
-
-
-
-        <section class="worksheet-studio" aria-labelledby="worksheetHeading">
-          <div class="studio-heading"><div><span class="eyebrow">WORKSHEET BUILDER</span><h2 id="worksheetHeading">教材・プリントをつくる</h2><p>問題や活動を並べて、配布用のプリントに。</p></div><span class="worksheet-mark">▤</span></div>
-          <form id="worksheetForm" class="worksheet-form">
-            <div class="worksheet-fields">
-              <label>プリント名<input id="worksheetTitle" maxlength="100" placeholder="例：植物のつくり 確認プリント" required></label>
-              <label>教科<select id="worksheetSubject"><option>国語</option><option>社会</option><option>数学</option><option>理科</option><option>英語</option><option>その他</option></select></label>
-              <label>学年<input id="worksheetGrade" maxlength="30" placeholder="例：中学1年"></label>
-            </div>
-            <label class="worksheet-wide">説明・取り組み方<textarea id="worksheetInstructions" rows="2" maxlength="500" placeholder="例：次の問いに答えましょう。わからない言葉は教科書で確認してください。"></textarea></label>
-            <div class="worksheet-wide"><div class="worksheet-items-heading"><b>問題・活動</b><span>問題文や作業内容を入力</span></div><div id="worksheetItems" class="worksheet-items">
-              <div class="worksheet-item"><span class="worksheet-item-number">1</span><textarea class="worksheet-question" rows="2" maxlength="600" placeholder="問題・活動の内容を入力"></textarea><button type="button" class="worksheet-remove" aria-label="この問題を削除">×</button></div>
-            </div><button type="button" class="worksheet-add" id="addWorksheetItem">＋ 問題を追加</button></div>
-            <div class="worksheet-actions"><span>保存先：このブラウザ</span><button type="submit" class="primary-action">プリントを保存</button></div>
-          </form>
-          <div class="worksheet-preview-wrap">
-            <div class="worksheet-preview-heading"><div><span class="eyebrow">LIVE PREVIEW</span><h3>印刷プレビュー</h3></div><div class="worksheet-preview-actions"><button type="button" id="copyWorksheet">内容をコピー</button><button type="button" class="primary-action" id="printWorksheet">印刷する</button></div></div>
-            <article id="worksheetPrintPreview" class="worksheet-paper"><div class="worksheet-paper-top"><span>NOA / LEARNING SHEET</span><span id="previewGrade">学年：________</span></div><h2 id="previewTitle">プリント名</h2><div class="worksheet-paper-meta"><span id="previewSubject">教科：—</span><span>名前：________________</span><span>日付：____月____日</span></div><p id="previewInstructions" class="worksheet-paper-instructions">ここに説明が表示されます。</p><div id="previewQuestions" class="worksheet-preview-questions"><div class="worksheet-preview-question"><b>1.</b><span>問題・活動の内容がここに表示されます。</span></div></div></article>
-          </div>
-          <section class="saved-worksheets"><div class="section-heading"><div><span class="eyebrow">YOUR WORKSHEETS</span><h3>保存したプリント</h3></div><span id="worksheetCount" class="count-pill">0件</span></div><div id="worksheetList" class="worksheet-list"></div><p id="worksheetEmpty" class="empty-state">保存したプリントはまだありません。</p></section>
-        </section>
-      </section>
-
-      <section class="view" id="view-class" data-title="クラス">
-        <div class="page-heading"><div><span class="eyebrow">02 / CLASS</span><h1>クラス</h1><p>一人ひとりと、クラス全体を見渡す。</p></div><span class="heading-orb orb-mint">⌂</span></div>
-        <div class="feature-banner banner-mint"><div><span class="mini-label">CLASSROOM CARE</span><h2>クラスのことを、<br>ひとつの場所に。</h2><p>日々の記録や確認を、わかりやすく整理。</p></div><span class="banner-illustration">♧</span></div>
-
-        <section class="event-studio" aria-labelledby="eventStudioHeading">
-          <div class="studio-heading"><div><span class="eyebrow">EVENT WORKSPACE</span><h2 id="eventStudioHeading">学校行事をまとめて管理</h2><p>行事ごとに必要な道具を切り替えて使えます。</p></div><span class="event-studio-mark">✳</span></div>
-          <form id="eventCreateForm" class="event-create-form"><label>行事名<input id="eventName" maxlength="80" placeholder="例：2027年度 合唱コンクール" required></label><label>行事の種類<select id="eventType"><option value="chorus">合唱コンクール</option><option value="sports">体育祭</option><option value="trip">校外学習・修学旅行</option><option value="culture">文化祭</option><option value="other">その他の行事</option></select></label><label>開催日<input id="eventDate" type="date"></label><button type="submit" class="primary-action">行事を作成</button></form>
-          <div class="event-layout"><aside class="event-list-panel"><div class="event-list-heading"><b>行事一覧</b><span id="eventCount" class="count-pill">0件</span></div><div id="eventList" class="event-list"></div><p id="eventEmpty" class="empty-state">行事を作成すると、ここに表示されます。</p></aside>
-            <section class="event-detail-panel"><div id="eventNoSelection" class="event-no-selection"><span>✳</span><b>行事を選択してください</b><p>左の一覧から行事を選ぶと、専用の管理ツールが開きます。</p></div>
-              <div id="eventDetail" hidden><div class="event-detail-heading"><div><span class="eyebrow" id="eventTypeLabel">EVENT</span><h3 id="eventDetailTitle">行事名</h3><p id="eventDetailDate"></p></div><button type="button" id="deleteEvent" class="event-delete">行事を削除</button><button type="button" id="downloadAllEventData" class="event-export">行事データ一括出力 ↓</button></div>
-                <div class="event-tabs" role="tablist" aria-label="行事管理ツール"><button type="button" class="event-tab active" data-event-tab="roster">名簿</button><button type="button" class="event-tab" data-event-tab="competitions">競技管理</button><button type="button" class="event-tab" data-event-tab="parts">合唱パート</button><button type="button" class="event-tab" data-event-tab="chorus">並び順</button><button type="button" class="event-tab" data-event-tab="blocks">ブロック</button><button type="button" class="event-tab" data-event-tab="seating">配置図</button><button type="button" class="event-tab" data-event-tab="timeline">日程表</button><button type="button" class="event-tab" data-event-tab="diary">日誌</button></div>
-                <section class="event-tool active" id="eventTool-roster"><div class="event-tool-heading"><div><b>参加者名簿</b><small>名前を1行ずつ入力、または追加できます。</small></div><button type="button" id="downloadRoster" class="event-export">Excel用CSV ↓</button></div><form id="rosterAddForm" class="event-inline-form"><input id="rosterName" maxlength="50" placeholder="参加者の名前" required><button type="submit">追加</button></form><label class="roster-bulk-label">まとめて登録<textarea id="rosterBulk" rows="3" maxlength="10000" placeholder="鈴木 太郎&#10;佐藤 花子&#10;田中 一郎"></textarea></label><button type="button" id="importRoster" class="event-secondary">名簿に追加する</button><div id="eventRoster" class="event-roster"></div><p id="rosterEmpty" class="empty-state">まだ参加者がいません。</p></section>
-                <section class="event-tool" id="eventTool-chorus" hidden><div class="event-tool-heading"><div><b>合唱コンクールの並び順</b><small>名簿の順番を上下ボタンで調整できます。</small></div><button type="button" id="downloadChorus" class="event-export">並び順をCSV保存 ↓</button></div><p class="event-helper">まず「名簿」に参加者を登録してください。ここでの順番がステージの並び順になります。</p><div id="chorusOrder" class="event-order-list"></div><p id="chorusEmpty" class="empty-state">参加者を登録すると並び順を設定できます。</p></section>
-                <section class="event-tool" id="eventTool-blocks" hidden><div class="event-tool-heading"><div><b>体育祭ブロック編成</b><small>ブロックを作り、参加者を割り当てます。</small></div><button type="button" id="downloadBlocks" class="event-export">ブロック名簿CSV ↓</button></div><form id="blockAddForm" class="event-inline-form"><input id="blockName" maxlength="40" placeholder="例：赤ブロック" required><button type="submit">ブロック追加</button></form><div id="eventBlocks" class="event-block-grid"></div><p id="blocksEmpty" class="empty-state">ブロックを追加して編成を始めましょう。</p></section>
-                <section class="event-tool" id="eventTool-diary" hidden><div class="event-tool-heading"><div><b>行事日誌</b><small>準備や練習、本番の記録を残せます。</small></div><button type="button" id="downloadDiary" class="event-export">日誌をCSV保存 ↓</button></div><form id="eventDiaryForm" class="event-diary-form"><label>日付<input id="diaryDate" type="date" required></label><label>記録<textarea id="diaryText" rows="4" maxlength="3000" placeholder="今日の活動・決まったこと・次回までの準備など" required></textarea></label><button type="submit" class="primary-action">日誌を保存</button></form><div id="eventDiaryList" class="event-diary-list"></div><p id="diaryEmpty" class="empty-state">日誌はまだありません。</p></section>
-
-                <section class="event-tool" id="eventTool-competitions" hidden><div class="event-tool-heading"><div><b>競技・出場者管理</b><small>競技ごとに出場者とチームを整理します。</small></div><button type="button" id="downloadCompetitions" class="event-export">競技一覧CSV ↓</button></div><form id="competitionAddForm" class="event-inline-form"><input id="competitionName" maxlength="60" placeholder="例：クラス対抗リレー" required><button type="submit">競技を追加</button></form><div id="competitionList" class="event-competition-list"></div><p id="competitionEmpty" class="empty-state">競技を追加すると、出場者を登録できます。</p></section>
-                <section class="event-tool" id="eventTool-parts" hidden><div class="event-tool-heading"><div><b>合唱パート別名簿</b><small>参加者をパートごとに振り分けます。</small></div><button type="button" id="downloadParts" class="event-export">パート名簿CSV ↓</button></div><form id="partAssignForm" class="event-inline-form"><select id="partPerson" required><option value="">参加者を選択</option></select><select id="partName"><option>ソプラノ</option><option>アルト</option><option>テノール</option><option>バス</option><option>その他</option></select><button type="submit">割り当て</button></form><div id="partRoster" class="event-part-grid"></div><p id="partsEmpty" class="empty-state">名簿を登録して、パートを割り当てましょう。</p></section>
-                <section class="event-tool" id="eventTool-seating" hidden><div class="event-tool-heading"><div><b>座席・立ち位置の配置図</b><small>人数に合わせてマス目を作り、参加者を配置します。</small></div><button type="button" id="downloadSeating" class="event-export">配置図CSV ↓</button></div><div class="seating-settings"><label>行数<input id="seatRows" type="number" min="1" max="12" value="3"></label><label>列数<input id="seatCols" type="number" min="1" max="12" value="4"></label><button type="button" id="applySeating" class="event-secondary">配置図を更新</button></div><div class="stage-label">前方・ステージ側</div><div id="seatingGrid" class="seating-grid"></div><p class="event-helper">各マスを選択して配置します。同じ人を複数のマスに登録することもできます。</p></section>
-                <section class="event-tool" id="eventTool-timeline" hidden><div class="event-tool-heading"><div><b>行事全体のスケジュール</b><small>準備・集合・本番・片付けまで時系列で管理。</small></div><button type="button" id="downloadTimeline" class="event-export">日程表CSV ↓</button></div><form id="eventTimelineForm" class="event-timeline-form"><label>日付<input id="timelineDate" type="date" required></label><label>時刻<input id="timelineTime" type="time" value="09:00" required></label><label class="timeline-activity">内容<input id="timelineTitle" maxlength="100" placeholder="例：開会式・集合・リハーサル" required></label><label>場所<input id="timelinePlace" maxlength="80" placeholder="例：校庭・体育館"></label><button type="submit" class="primary-action">予定を追加</button></form><div id="eventTimelineList" class="event-timeline-list"></div><p id="timelineEmpty" class="empty-state">行事の予定はまだありません。</p></section>
-              </div></section></div><p class="event-local-note">行事データはこの端末のブラウザに保存されます。CSVはExcelで開けます。</p>
-        </section>
-
-        <div class="class-roadmap">
-          <div class="section-heading"><div><span class="eyebrow">CLASSROOM TOOLS</span><h2>クラス運営ツール</h2></div><span class="subtle-note">順次追加予定</span></div>
-          <div class="tool-grid">
-            <article class="tool-card"><span class="tool-icon mint" data-icon="users"></span><div><b>クラス・名簿</b><p>クラス情報と名簿を管理</p></div><span class="coming">NEXT</span></article>
-            <article class="tool-card"><span class="tool-icon peach" data-icon="calendar"></span><div><b>出欠管理</b><p>出席状況を記録・確認</p></div><span class="coming">NEXT</span></article>
-            <article class="tool-card"><span class="tool-icon yellow" data-icon="inbox"></span><div><b>提出物</b><p>課題と提出状況を整理</p></div><span class="coming">NEXT</span></article>
-            <article class="tool-card"><span class="tool-icon lilac" data-icon="chart"></span><div><b>評価・記録</b><p>学習の記録や評価を管理</p></div><span class="coming">NEXT</span></article>
-          </div>
-        </div>
-      </section>
-
-      <section class="view" id="view-library" data-title="ライブラリ">
-        <div class="page-heading"><div><span class="eyebrow">03 / LIBRARY</span><h1>ライブラリ</h1><p>つくったものも、集めたものも。</p></div><span class="heading-orb orb-lilac">▤</span></div>
-        <div class="feature-banner banner-lilac"><div><span class="mini-label">YOUR COLLECTION</span><h2>必要なものが、<br>すぐ見つかる。</h2><p>教材や資料を整理して、いつでも使えるように。</p></div><span class="banner-illustration">▤</span></div>
-        <section class="library-hub">
-          <div class="library-toolbar">
-            <label class="library-search"><span data-icon="search"></span><input id="librarySearch" type="search" placeholder="タイトル・教科・学年で検索" aria-label="ライブラリを検索"></label>
-            <div class="library-filters" role="group" aria-label="種類で絞り込み"><button type="button" class="library-filter active" data-library-filter="all">すべて</button><button type="button" class="library-filter" data-library-filter="lesson">授業計画</button><button type="button" class="library-filter" data-library-filter="worksheet">プリント</button></div>
-          </div>
-          <div class="library-summary"><div><span class="eyebrow">YOUR COLLECTION</span><h2>保存した教材・計画</h2><p>授業で使うものを、ここから探して再利用できます。</p></div><div class="library-total"><b id="libraryTotal">0</b><span>件のアイテム</span></div></div>
-          <div id="libraryGrid" class="library-grid"></div>
-          <div id="libraryEmpty" class="library-empty"><span class="empty-illustration">▱</span><h3>まだアイテムがありません</h3><p>授業計画やプリントを保存すると、ここに自動で集まります。</p><button type="button" class="primary-action" data-go="teach">授業づくりを始める</button></div>
-          <p id="libraryNoResults" class="library-no-results" hidden>条件に一致するアイテムがありません。検索語や絞り込みを変えてみてください。</p>
-        </section>
-      </section>
-
-      <section class="view" id="view-workspace" data-title="ワークスペース">
-        <div class="page-heading"><div><span class="eyebrow">04 / WORKSPACE</span><h1>ワークスペース</h1><p>毎日の仕事を、すっきり整える。</p></div><span class="heading-orb orb-yellow">✳</span></div>
-        <div class="feature-banner banner-yellow"><div><span class="mini-label">BEHIND THE CLASSROOM</span><h2>授業の外にも、<br>頼れる場所を。</h2><p>予定、校務、連絡、共有をひとつにつなぐ。</p></div><span class="banner-illustration">⌘</span></div>
-        <section class="surface workspace-agenda">
-          <div class="surface-heading"><div><span class="eyebrow">SCHEDULE MANAGER</span><h3>予定を管理する</h3></div><button class="text-button" type="button" id="workspaceToday">今日に戻る</button></div>
-          <div class="workspace-agenda-controls"><label>表示する日付<input id="workspaceDate" type="date"></label></div>
-          <form class="workspace-agenda-form" id="workspaceScheduleForm">
-            <label><span>時刻</span><input id="workspaceScheduleTime" type="time" value="09:00" required></label>
-            <label><span>予定</span><input id="workspaceScheduleTitle" type="text" maxlength="80" placeholder="予定の内容を入力" required></label>
-            <button type="submit">予定を追加</button>
-          </form>
-          <div class="workspace-agenda-list" id="workspaceScheduleList"></div>
-          <p class="empty-state" id="workspaceScheduleEmpty">この日の予定はありません。</p>
-        </section>
-        <section class="workspace-task-center">
-          <div class="surface-heading"><div><span class="eyebrow">TASK CENTER</span><h3>タスク一覧</h3><p>ホームと共通のタスクを、ここでも管理できます。</p></div><span class="count-pill" id="workspaceTaskCount">0件</span></div>
-          <form id="workspaceTaskForm" class="workspace-task-form"><input id="workspaceTaskInput" maxlength="100" placeholder="新しいタスクを入力" aria-label="新しいタスク"><button type="submit" class="primary-action">タスクを追加</button></form>
-          <ul id="workspaceTaskList" class="workspace-task-list"></ul><p id="workspaceTaskEmpty" class="empty-state">タスクはまだありません。最初の1件を追加しましょう。</p>
-        </section><div class="workspace-footnote"><span class="status-dot"></span><span>予定とタスクはこの端末のブラウザに自動保存されます。</span></div>
-      </section>
-
-      <footer class="app-footer"><span class="footer-brand">noa<span>.</span></span><span>Thoughtfully made for teachers.</span><span>NOA WORKSPACE / 1.7.0</span></footer>
-    </div>
-  </main>
-</div>
-<div class="mobile-overlay" id="mobileOverlay"></div>
-<nav class="mobile-nav" aria-label="スマホ用メニュー">
-  <button class="mobile-nav-item active" data-view="home"><span data-icon="home"></span><small>ホーム</small></button>
-  <button class="mobile-nav-item" data-view="teach"><span data-icon="teach"></span><small>授業</small></button>
-  <button class="mobile-nav-item" data-view="class"><span data-icon="class"></span><small>クラス</small></button>
-  <button class="mobile-nav-item" data-view="library"><span data-icon="library"></span><small>ライブラリ</small></button>
-  <button class="mobile-nav-item" data-view="workspace"><span data-icon="workspace"></span><small>仕事</small></button>
-</nav>
-<div class="toast" id="toast" role="status" aria-live="polite"></div>
+  </div>
+  <nav class="mobile-nav" aria-label="モバイルメニュー">
+    <a class="mobile-nav-link is-active" href="#home"><span>⌂</span>ホーム</a>
+    <a class="mobile-nav-link" href="#schedule"><span>▦</span>予定</a>
+    <a class="mobile-nav-link" href="#class"><span>▤</span>クラス</a>
+    <a class="mobile-nav-link" href="#tools"><span>✳</span>ツール</a>
+  </nav>
+  <script type="module" src="./assets/noa-v2/app.js"></script>
 </body>
 </html>
