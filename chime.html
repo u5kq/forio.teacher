@@ -75,4 +75,4 @@ function tick(){const now=new Date(),time=now.toTimeString().slice(0,5),day=(now
 $("#auto").checked=!!prefs.enabled;$("#volume").value=prefs.volume;$("#volumeLabel").textContent=prefs.volume+"%";$("#auto").addEventListener("change",e=>{prefs.enabled=e.target.checked;save();if(prefs.enabled)audioReady()});$("#volume").addEventListener("input",e=>{prefs.volume=Number(e.target.value);$("#volumeLabel").textContent=prefs.volume+"%";save()});$("#unlock").addEventListener("click",audioReady);$("#test").addEventListener("click",()=>{if(audioReady())chime()});bind();render();tick();setInterval(tick,1000);
 })();
 </script>
-<script src="assets/noa-v2/tool-shell.js" defer></script></body></html>
+<script src="assets/noa-v2/tool-shell.js" defer></script><script src="./assets/noa-v2/workspace-nav.js" defer></script></body></html>
