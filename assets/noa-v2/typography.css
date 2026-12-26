@@ -1,7 +1,7 @@
 /* STEP 04 — typography system inspired by Zen Maru Gothic + accessible UI type scales */
 :root {
   --font-sans: "Zen Maru Gothic", "Hiragino Kaku Gothic ProN", "Yu Gothic UI", "Meiryo", sans-serif;
-  --font-display: "Zen Maru Gothic", "Hiragino Kaku Gothic ProN", "Yu Gothic UI", "Meiryo", sans-serif;
+  --font-display: "M PLUS Rounded 1c", "Zen Maru Gothic", "Hiragino Kaku Gothic ProN", "Yu Gothic UI", "Meiryo", sans-serif;
 }
 html { font-family: var(--font-sans); }
 body {
