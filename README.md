@@ -1,10 +1,10 @@
-# forio.teacher
+# NOA
 
 **教育現場の仕事を、ひとつの場所から。**
 
-forio.teacher は、授業づくり・教材制作・教室運営・校内業務を支援する総合プラットフォームです。
+NOA（旧名称：forio.teacher）は、授業づくり・教材制作・教室運営・校内業務を支援する総合プラットフォームです。
 
-- Current version: **v0.43.0**
+- Current version: **v0.44.0**
 - Stage: Interactive local-first prototype
 - Repository: Public / `main`
 
