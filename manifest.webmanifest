@@ -1,6 +1,6 @@
 {
-  "name": "forio.teacher — Teacher Workspace",
-  "short_name": "forio.teacher",
+  "name": "NOA — Teacher Workspace",
+  "short_name": "NOA",
   "description": "授業づくり・教材制作・教室運営・校内業務を支える教師向けワークスペース。",
   "start_url": "./index.html",
   "scope": "./",
@@ -9,7 +9,7 @@
   "theme_color": "#ffffff",
   "icons": [
     {
-      "src": "assets/icon.svg?v=0.43.0",
+      "src": "assets/icon.svg?v=0.44.0",
       "sizes": "any",
       "type": "image/svg+xml",
       "purpose": "any"
