@@ -229,3 +229,30 @@ if (clearDoneTasks) clearDoneTasks.addEventListener("click", () => {
   showToast(before === tasks.length ? "完了済みのタスクはありません。" : "完了済みのタスクを整理しました。");
 });
 renderTasks();
+
+
+// STEP 07 — show the teacher's real saved timetable on the home dashboard.
+const homeScheduleList = document.querySelector("#home-day-schedule");
+if (homeScheduleList) {
+  const now = new Date();
+  const dayIndex = (now.getDay() + 6) % 7;
+  const savedTimetable = (() => { try { return JSON.parse(localStorage.getItem("noa.timetable.v1") || "null"); } catch { return null; } })();
+  const savedEvents = (() => { try { const value = JSON.parse(localStorage.getItem("noa.schedule.events.v1") || "[]"); return Array.isArray(value) ? value : []; } catch { return []; } })();
+  const todayKey = [now.getFullYear(), String(now.getMonth()+1).padStart(2,"0"), String(now.getDate()).padStart(2,"0")].join("-");
+  const lessons = savedTimetable && Array.isArray(savedTimetable.days) && Array.isArray(savedTimetable.periods)
+    ? (savedTimetable.days[dayIndex] || []).map((entry,i) => ({...entry, ...(savedTimetable.periods[i] || {}), order:i})).filter(entry => entry.subject)
+    : [];
+  const extras = savedEvents.filter(event => event.date === todayKey);
+  const rows = [
+    ...lessons.map(item => ({start:item.start || "00:00", end:item.end || "", title:(item.name || (item.order+1)+"時間目")+" · "+item.subject, detail:[item.className,item.room].filter(Boolean).join(" · ")})),
+    ...extras.map(item => ({start:item.start,end:item.end,title:item.title,detail:item.location || "予定"}))
+  ].sort((a,b) => a.start.localeCompare(b.start));
+  homeScheduleList.replaceChildren();
+  rows.forEach((item,i) => {
+    const li=document.createElement("li"),time=document.createElement("time"),dot=document.createElement("span"),copy=document.createElement("div"),strong=document.createElement("strong"),small=document.createElement("small"),duration=document.createElement("span");
+    time.textContent=item.start;dot.className="schedule-dot "+["dot-blue","dot-mint","dot-yellow"][i%3];strong.textContent=item.title;small.textContent=item.detail || "詳細未設定";duration.className="schedule-period";duration.textContent=item.end ? item.end : "";
+    copy.append(strong,small);li.append(time,dot,copy,duration);homeScheduleList.append(li);
+  });
+  if (!rows.length) { const li=document.createElement("li");li.className="home-schedule-empty";li.textContent="今日の予定はまだ登録されていません。時間割エディターから登録できます。";homeScheduleList.append(li); }
+  const count=document.querySelector("#summary-classes");if(count)count.textContent=String(lessons.length);
+}
