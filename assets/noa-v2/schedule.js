@@ -12,7 +12,7 @@ const addDays = (d,n) => { const x=new Date(d); x.setDate(x.getDate()+n); return
 const startOfWeek = d => addDays(d,-((d.getDay()+6)%7));
 const escapeHtml = s => String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 let events = [];
-try { const saved=localStorage.getItem(storageKey); if(saved){const parsed=JSON.parse(saved);if(Array.isArray(parsed))events=parsed.filter(e=>e&&typeof e.id==="string"&&/^\d{4}-\d{2}-\d{2}$/.test(e.date)&&typeof e.title==="string"&&categories[e.category]&&/^\d{2}:\d{2}$/.test(e.start)&&/^\d{2}:\d{2}$/.test(e.end));}} } catch {}
+try { const saved=localStorage.getItem(storageKey); if(saved){const parsed=JSON.parse(saved);if(Array.isArray(parsed))events=parsed.filter(e=>e&&typeof e.id==="string"&&/^\d{4}-\d{2}-\d{2}$/.test(e.date)&&typeof e.title==="string"&&categories[e.category]&&/^\d{2}:\d{2}$/.test(e.start)&&/^\d{2}:\d{2}$/.test(e.end));}} catch {}
 let cursor = new Date(); cursor.setHours(0,0,0,0);
 let view = "month", query = "", toastTimer;
 function notify(message){toast.textContent=message;toast.classList.add("is-visible");clearTimeout(toastTimer);toastTimer=setTimeout(()=>toast.classList.remove("is-visible"),2500);}
