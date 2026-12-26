@@ -7,18 +7,17 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@700;800&family=Zen+Maru+Gothic:wght@400;500;700;900&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="./assets/noa-v2/tokens.css"><link rel="stylesheet" href="./assets/noa-v2/base.css"><link rel="stylesheet" href="./assets/noa-v2/shell.css"><link rel="stylesheet" href="./assets/noa-v2/desktop.css"><link rel="stylesheet" href="./assets/noa-v2/typography.css"><link rel="stylesheet" href="./assets/noa-v2/schedule.css"><link rel="stylesheet" href="./assets/noa-v2/monochrome.css">
+  <link rel="stylesheet" href="./assets/noa-v2/workspace-shell.css">
 </head>
 <body class="schedule-page">
 <div class="app-shell">
 <aside class="sidebar" aria-label="メインメニュー">
-<a class="brand" href="./index.html"><span class="brand-mark">N</span><span class="brand-lockup"><span class="brand-name">NOA</span><span class="brand-caption">TEACHER WORKSPACE</span></span></a>
-<div class="workspace-label">WORKSPACE</div><nav class="primary-nav">
-<a class="nav-link" href="./index.html"><span class="nav-icon">⌂</span><span>ホーム</span></a>
-<a class="nav-link is-active" href="./schedule.html"><span class="nav-icon">▦</span><span>スケジュール</span></a>
-<a class="nav-link" href="./index.html#class"><span class="nav-icon">▤</span><span>クラス</span><span class="nav-soon">準備中</span></a>
-<a class="nav-link" href="./index.html#tools"><span class="nav-icon">✳</span><span>ツール</span><span class="nav-soon">準備中</span></a></nav>
-<div class="sidebar-section-label">YOUR SPACE</div><div class="sidebar-note"><span class="sidebar-note-icon">✦</span><div><strong>先生の作業スペース</strong><p>予定をひとつにまとめよう。</p></div></div>
-<div class="sidebar-bottom"><span class="status-dot"></span><span>NOA スケジュール</span></div>
+<a class="brand" href="./index.html" aria-label="NOA ホーム"><span class="brand-mark">N</span><span class="brand-lockup"><span class="brand-name">NOA</span><span class="brand-caption">TEACHER WORKSPACE</span></span></a>
+<div class="workspace-label">WORKSPACE</div>
+<nav class="primary-nav"><a class="nav-link" href="./index.html" data-shortcut="G H"><span class="nav-icon">⌂</span><span>ホーム</span><kbd class="nav-key">G H</kbd></a><a class="nav-link is-active" href="./schedule.html" aria-current="page" data-shortcut="G S"><span class="nav-icon">▦</span><span>スケジュール</span><kbd class="nav-key">G S</kbd></a><a class="nav-link" href="./timetable.html" data-shortcut="G E"><span class="nav-icon">▤</span><span>時間割エディター</span><kbd class="nav-key">G E</kbd></a><a class="nav-link" href="./index.html#class" data-shortcut="G C"><span class="nav-icon">▣</span><span>クラス</span><span class="nav-soon">準備中</span><kbd class="nav-key">G C</kbd></a><a class="nav-link" href="./index.html#tools" data-shortcut="G T"><span class="nav-icon">✳</span><span>ツール</span><span class="nav-soon">準備中</span><kbd class="nav-key">G T</kbd></a></nav>
+<div class="sidebar-section-label">YOUR SPACE</div>
+<div class="sidebar-note"><span class="sidebar-note-icon">✦</span><div><strong>先生の作業スペース</strong><p>必要な機能を、ここに集約。</p></div></div>
+<div class="sidebar-bottom"><span class="status-dot"></span><span>NOA v2 · TEACHER WORKSPACE</span></div>
 </aside>
 <div class="main-column">
 <header class="topbar"><div class="topbar-context"><a class="schedule-back" href="./index.html">NOA</a><span class="breadcrumb">ワークスペース <span>/</span> <strong>スケジュール</strong></span></div><div class="topbar-right"><span class="build-label">STEP 06 · SCHEDULE</span><a class="schedule-home-link" href="./timetable.html">時間割エディター ↗</a><a class="schedule-home-link" href="./index.html">ホームへ戻る ↗</a></div></header>
@@ -32,8 +31,7 @@
 <section class="calendar-panel"><div id="calendar" class="calendar-grid" aria-live="polite"></div><div class="calendar-empty" id="calendar-empty" hidden>予定がありません。右上の「予定を追加」から登録できます。</div></section>
 <section class="schedule-footer-note"><span>✦</span><p>予定はこのブラウザ・端末内に保存されます。学校の共有や複数端末同期は、今後の開発で対応します。</p></section>
 </main></div></div>
-<nav class="mobile-nav" aria-label="モバイルメニュー"><a class="mobile-nav-link" href="./index.html"><span>⌂</span>ホーム</a><a class="mobile-nav-link is-active" href="./schedule.html"><span>▦</span>予定</a><a class="mobile-nav-link" href="./index.html#class"><span>▤</span>クラス</a><a class="mobile-nav-link" href="./index.html#tools"><span>✳</span>ツール</a></nav>
-<div class="schedule-modal" id="event-modal" hidden><form class="event-dialog" id="event-form" role="dialog" aria-modal="true" aria-labelledby="event-dialog-title">
+<nav class="mobile-nav" aria-label="モバイルメニュー"><a class="mobile-nav-link" href="./index.html"><span>⌂</span>ホーム</a><a class="mobile-nav-link is-active" href="./schedule.html" aria-current="page"><span>▦</span>予定</a><a class="mobile-nav-link" href="./timetable.html"><span>▤</span>時間割</a><a class="mobile-nav-link" href="./index.html#tools"><span>✳</span>ツール</a></nav><div class="schedule-modal" id="event-modal" hidden><form class="event-dialog" id="event-form" role="dialog" aria-modal="true" aria-labelledby="event-dialog-title">
 <div class="event-dialog-head"><div><div class="section-kicker">SCHEDULE EDITOR</div><h2 id="event-dialog-title">予定を追加</h2></div><button type="button" class="event-close" id="close-event" aria-label="閉じる">×</button></div>
 <input type="hidden" id="event-id">
 <label>予定の名前<input id="event-title" type="text" maxlength="80" required placeholder="例：2年1組 国語"></label>
