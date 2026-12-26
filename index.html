@@ -2,8 +2,8 @@
 <html lang="ja">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#f7f8fc">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#fffaf4">
   <meta name="description" content="NOA — 先生の仕事をひとつにつなぐワークスペース">
   <title>NOA — Teacher Workspace</title>
   <link rel="icon" href="./assets/icon.svg" type="image/svg+xml">
@@ -14,50 +14,88 @@
 <body>
   <div class="app-shell">
     <aside class="sidebar" aria-label="メインメニュー">
-      <a class="brand" href="./" aria-label="NOA ホーム"><span class="brand-mark">N</span><span class="brand-name">NOA</span></a>
+      <a class="brand" href="#home" aria-label="NOA ホーム"><span class="brand-mark">N</span><span class="brand-lockup"><span class="brand-name">NOA</span><span class="brand-caption">TEACHER WORKSPACE</span></span></a>
       <div class="workspace-label">WORKSPACE</div>
       <nav class="primary-nav">
-        <a class="nav-link is-active" href="#home" aria-current="page"><span class="nav-icon">⌂</span><span>ホーム</span></a>
-        <a class="nav-link" href="#schedule"><span class="nav-icon">▦</span><span>スケジュール</span><span class="nav-soon">準備中</span></a>
-        <a class="nav-link" href="#class"><span class="nav-icon">▤</span><span>クラス</span><span class="nav-soon">準備中</span></a>
-        <a class="nav-link" href="#tools"><span class="nav-icon">✳</span><span>ツール</span><span class="nav-soon">準備中</span></a>
+        <a class="nav-link is-active" href="#home" data-shortcut="G H"><span class="nav-icon">⌂</span><span>ホーム</span><kbd class="nav-key">G H</kbd></a>
+        <a class="nav-link" href="#schedule" data-shortcut="G S"><span class="nav-icon">▦</span><span>スケジュール</span><span class="nav-soon">準備中</span><kbd class="nav-key">G S</kbd></a>
+        <a class="nav-link" href="#class" data-shortcut="G C"><span class="nav-icon">▤</span><span>クラス</span><span class="nav-soon">準備中</span><kbd class="nav-key">G C</kbd></a>
+        <a class="nav-link" href="#tools" data-shortcut="G T"><span class="nav-icon">✳</span><span>ツール</span><span class="nav-soon">準備中</span><kbd class="nav-key">G T</kbd></a>
       </nav>
-      <div class="sidebar-bottom"><span class="status-dot"></span> 新しいNOAを構築中</div>
+      <div class="sidebar-section-label">YOUR SPACE</div>
+      <div class="sidebar-note"><span class="sidebar-note-icon">✦</span><div><strong>先生の作業スペース</strong><p>必要な機能を、ここに集約。</p></div></div>
+      <div class="sidebar-bottom"><span class="status-dot"></span><span>NOA v2 を構築中</span><button class="shortcut-help" type="button" data-open-shortcuts aria-label="キーボードショートカット">?</button></div>
     </aside>
 
     <div class="main-column">
       <header class="topbar">
-        <div class="topbar-context"><span class="mobile-brand">NOA</span><span class="breadcrumb">ワークスペース <span>/</span> ホーム</span></div>
-        <div class="topbar-right"><span class="build-label">FOUNDATION PREVIEW</span><button class="avatar" type="button" aria-label="プロフィール">U</button></div>
+        <div class="topbar-context"><span class="mobile-brand">NOA</span><span class="breadcrumb">ワークスペース <span>/</span> <strong>ホーム</strong></span></div>
+        <div class="topbar-right">
+          <button class="command-trigger" type="button" data-open-command><span class="command-search-icon">⌕</span><span>機能・ページを検索</span><kbd>⌘ K</kbd></button>
+          <span class="build-label">STEP 02 · DESKTOP</span>
+          <button class="avatar" type="button" aria-label="プロフィール">U</button>
+        </div>
       </header>
 
       <main id="home" class="main-content">
         <section class="welcome">
-          <div class="eyebrow"><span class="eyebrow-line"></span> YOUR TEACHER WORKSPACE</div>
-          <h1>先生の毎日を、<br class="mobile-break">もっとシンプルに。</h1>
-          <p class="welcome-copy">必要な仕事が、ひとつにつながる場所。<br>NOAの新しいワークスペースを準備しています。</p>
-          <div class="welcome-meta"><span class="status-pill"><span class="status-dot"></span> FOUNDATION BUILDING</span><span class="version">VERSION 2.0 / STEP 01</span></div>
+          <div class="welcome-copy-block">
+            <div class="eyebrow"><span class="eyebrow-line"></span> YOUR TEACHER WORKSPACE</div>
+            <h1>今日の仕事を、<br>ここから始めよう。</h1>
+            <p class="welcome-copy">授業も、クラスも、校務も。先生の毎日をひとつにつなぐワークスペース。</p>
+            <div class="welcome-meta"><span class="status-pill"><span class="status-dot"></span> WORKSPACE READY</span><span class="version">NOA 2.0 / DESKTOP FIRST</span></div>
+          </div>
+          <div class="welcome-art" aria-hidden="true"><div class="art-orbit orbit-one"></div><div class="art-orbit orbit-two"></div><div class="art-center">N<span>✦</span></div><div class="art-chip chip-a">PLAN</div><div class="art-chip chip-b">CLASS</div><div class="art-chip chip-c">TOOLS</div></div>
         </section>
 
-        <section class="section-block" aria-labelledby="foundation-title">
-          <div class="section-heading"><div><div class="section-kicker">STARTING POINT</div><h2 id="foundation-title">新しいNOAの基盤</h2></div><span class="section-count">01 — 04</span></div>
-          <div class="foundation-grid">
-            <article class="foundation-card"><div class="card-icon card-icon-blue">⌘</div><div class="card-number">01</div><h3>ひとつの操作感</h3><p>どの機能でも迷わない、共通の画面設計。</p><span class="card-state">BASE LAYER</span></article>
-            <article class="foundation-card"><div class="card-icon card-icon-violet">◫</div><div class="card-number">02</div><h3>どの端末でも</h3><p>スマートフォンからPCまで、自然に使える。</p><span class="card-state">RESPONSIVE</span></article>
-            <article class="foundation-card"><div class="card-icon card-icon-orange">◇</div><div class="card-number">03</div><h3>機能を独立</h3><p>機能ごとに整理し、追加・変更しやすく。</p><span class="card-state">MODULAR</span></article>
-            <article class="foundation-card"><div class="card-icon card-icon-green">↗</div><div class="card-number">04</div><h3>データを大切に</h3><p>保存方法を統一し、安心して拡張できる設計。</p><span class="card-state">DATA READY</span></article>
+        <section class="desktop-workspace" aria-label="ワークスペース概要">
+          <div class="workspace-main">
+            <div class="section-heading"><div><div class="section-kicker">QUICK ACCESS</div><h2>よく使う場所</h2></div><span class="section-count">SHORTCUT NAVIGATION</span></div>
+            <div class="launch-grid">
+              <a class="launch-card launch-blue" href="#schedule"><span class="launch-icon">▦</span><span class="launch-text"><strong>スケジュール</strong><small>予定・時間割・行事管理</small></span><kbd>G S</kbd><span class="launch-arrow">↗</span></a>
+              <a class="launch-card launch-mint" href="#class"><span class="launch-icon">▤</span><span class="launch-text"><strong>クラス</strong><small>名簿・出欠・生徒情報</small></span><kbd>G C</kbd><span class="launch-arrow">↗</span></a>
+              <a class="launch-card launch-yellow" href="#tools"><span class="launch-icon">✳</span><span class="launch-text"><strong>ツール</strong><small>先生向け便利機能</small></span><kbd>G T</kbd><span class="launch-arrow">↗</span></a>
+              <a class="launch-card launch-coral" href="#shortcuts" data-open-shortcuts><span class="launch-icon">⌘</span><span class="launch-text"><strong>操作ガイド</strong><small>ショートカット一覧を確認</small></span><kbd>?</kbd><span class="launch-arrow">↗</span></a>
+            </div>
+            <div class="section-heading module-heading"><div><div class="section-kicker">BUILDING NOA</div><h2>開発ロードマップ</h2></div><span class="section-count">FOUNDATION · 01</span></div>
+            <div class="roadmap-panel"><div class="roadmap-mark">01</div><div class="roadmap-copy"><strong>デスクトップ基盤と共通操作</strong><p>画面配置・ナビゲーション・検索起動・キーボード操作を整備。</p></div><span class="roadmap-status"><i></i> 基盤整備中</span></div>
           </div>
+          <aside class="workspace-side">
+            <section class="side-panel focus-panel"><div class="panel-heading"><span class="panel-icon panel-icon-purple">✦</span><span>WORKSPACE GUIDE</span></div><h3>迷わず、すばやく。</h3><p>マウス操作だけでなく、キーボードからも主要ページへ移動できます。</p><button class="guide-button" type="button" data-open-shortcuts>ショートカットを見る <span>→</span></button></section>
+            <section class="side-panel shortcut-panel"><div class="panel-heading"><span class="panel-icon panel-icon-blue">⌘</span><span>QUICK KEYS</span></div><div class="key-row"><span>検索を開く</span><kbd>⌘ K</kbd></div><div class="key-row"><span>ホームへ移動</span><kbd>G H</kbd></div><div class="key-row"><span>予定へ移動</span><kbd>G S</kbd></div><div class="key-row"><span>一覧を表示</span><kbd>?</kbd></div></section>
+          </aside>
         </section>
         <footer class="page-footer"><span>NOA — A calmer way to work.</span><span>© <span id="year"></span> folio.</span></footer>
       </main>
     </div>
   </div>
+
   <nav class="mobile-nav" aria-label="モバイルメニュー">
-    <a class="mobile-nav-link is-active" href="#home"><span>⌂</span>ホーム</a>
-    <a class="mobile-nav-link" href="#schedule"><span>▦</span>予定</a>
-    <a class="mobile-nav-link" href="#class"><span>▤</span>クラス</a>
-    <a class="mobile-nav-link" href="#tools"><span>✳</span>ツール</a>
+    <a class="mobile-nav-link is-active" href="#home"><span>⌂</span>ホーム</a><a class="mobile-nav-link" href="#schedule"><span>▦</span>予定</a><a class="mobile-nav-link" href="#class"><span>▤</span>クラス</a><a class="mobile-nav-link" href="#tools"><span>✳</span>ツール</a>
   </nav>
+
+  <div class="overlay" id="command-overlay" hidden>
+    <section class="command-dialog" role="dialog" aria-modal="true" aria-labelledby="command-title">
+      <div class="command-input-wrap"><span>⌕</span><input id="command-input" type="search" placeholder="ページ・機能を検索..." autocomplete="off"><kbd>ESC</kbd></div>
+      <h2 id="command-title" class="sr-only">ページを検索</h2><div class="command-results" id="command-results">
+        <a href="#home" class="command-item"><span class="result-icon">⌂</span><span><strong>ホーム</strong><small>ワークスペースのトップ</small></span><kbd>G H</kbd></a>
+        <a href="#schedule" class="command-item"><span class="result-icon">▦</span><span><strong>スケジュール</strong><small>予定・時間割・行事管理</small></span><kbd>G S</kbd></a>
+        <a href="#class" class="command-item"><span class="result-icon">▤</span><span><strong>クラス</strong><small>名簿・出欠・生徒情報</small></span><kbd>G C</kbd></a>
+        <a href="#tools" class="command-item"><span class="result-icon">✳</span><span><strong>ツール</strong><small>先生向け便利機能</small></span><kbd>G T</kbd></a>
+      </div><div class="command-footer">↑ ↓ で選択 <span>ENTER で移動</span></div>
+    </section>
+  </div>
+
+  <div class="overlay" id="shortcuts-overlay" hidden>
+    <section class="shortcuts-dialog" role="dialog" aria-modal="true" aria-labelledby="shortcuts-title">
+      <div class="dialog-heading"><div><div class="section-kicker">KEYBOARD SHORTCUTS</div><h2 id="shortcuts-title">キーボード操作</h2></div><button class="dialog-close" type="button" data-close-overlays aria-label="閉じる">×</button></div>
+      <p class="dialog-intro">キーボードだけでも、NOAをすばやく操作できます。</p>
+      <div class="shortcut-group"><h3>ページ移動 · G を押してから次のキー</h3><div class="key-row"><span>ホーム</span><kbd>G</kbd><kbd>H</kbd></div><div class="key-row"><span>スケジュール</span><kbd>G</kbd><kbd>S</kbd></div><div class="key-row"><span>クラス</span><kbd>G</kbd><kbd>C</kbd></div><div class="key-row"><span>ツール</span><kbd>G</kbd><kbd>T</kbd></div></div>
+      <div class="shortcut-group"><h3>共通操作</h3><div class="key-row"><span>クイック検索</span><kbd>⌘</kbd><kbd>K</kbd><small>Windows: Ctrl + K</small></div><div class="key-row"><span>ショートカット一覧</span><kbd>?</kbd></div><div class="key-row"><span>ダイアログを閉じる</span><kbd>Esc</kbd></div></div>
+      <p class="dialog-note">※ 各機能ページは今後のSTEPで順次実装します。現在はホームと画面操作の基盤が利用できます。</p>
+    </section>
+  </div>
+
   <script type="module" src="./assets/noa-v2/app.js"></script>
 </body>
 </html>
