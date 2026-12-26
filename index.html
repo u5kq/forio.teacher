@@ -19,23 +19,18 @@
   <link rel="stylesheet" href="./assets/noa-v2/components.css">
   <link rel="stylesheet" href="./assets/noa-v2/typography.css">
   <link rel="stylesheet" href="./assets/noa-v2/monochrome.css">
+  <link rel="stylesheet" href="./assets/noa-v2/workspace-shell.css">
 </head>
 <body>
   <div class="app-shell">
     <aside class="sidebar" aria-label="メインメニュー">
-      <a class="brand" href="#home" aria-label="NOA ホーム"><span class="brand-mark">N</span><span class="brand-lockup"><span class="brand-name">NOA</span><span class="brand-caption">TEACHER WORKSPACE</span></span></a>
-      <div class="workspace-label">WORKSPACE</div>
-      <nav class="primary-nav">
-        <a class="nav-link is-active" href="#home" data-shortcut="G H"><span class="nav-icon">⌂</span><span>ホーム</span><kbd class="nav-key">G H</kbd></a>
-        <a class="nav-link" href="./schedule.html" data-shortcut="G S"><span class="nav-icon">▦</span><span>スケジュール</span><kbd class="nav-key">G S</kbd></a>
-        <a class="nav-link" href="./timetable.html" data-shortcut="G E"><span class="nav-icon">▤</span><span>時間割エディター</span><kbd class="nav-key">G E</kbd></a>
-        <a class="nav-link" href="#class" data-shortcut="G C"><span class="nav-icon">▤</span><span>クラス</span><span class="nav-soon">準備中</span><kbd class="nav-key">G C</kbd></a>
-        <a class="nav-link" href="#tools" data-shortcut="G T"><span class="nav-icon">✳</span><span>ツール</span><span class="nav-soon">準備中</span><kbd class="nav-key">G T</kbd></a>
-      </nav>
-      <div class="sidebar-section-label">YOUR SPACE</div>
-      <div class="sidebar-note"><span class="sidebar-note-icon">✦</span><div><strong>先生の作業スペース</strong><p>必要な機能を、ここに集約。</p></div></div>
-      <div class="sidebar-bottom"><span class="status-dot"></span><span>NOA v2 を構築中</span><button class="shortcut-help" type="button" data-open-shortcuts aria-label="キーボードショートカット">?</button></div>
-    </aside>
+<a class="brand" href="./index.html" aria-label="NOA ホーム"><span class="brand-mark">N</span><span class="brand-lockup"><span class="brand-name">NOA</span><span class="brand-caption">TEACHER WORKSPACE</span></span></a>
+<div class="workspace-label">WORKSPACE</div>
+<nav class="primary-nav"><a class="nav-link is-active" href="./index.html" aria-current="page" data-shortcut="G H"><span class="nav-icon">⌂</span><span>ホーム</span><kbd class="nav-key">G H</kbd></a><a class="nav-link" href="./schedule.html" data-shortcut="G S"><span class="nav-icon">▦</span><span>スケジュール</span><kbd class="nav-key">G S</kbd></a><a class="nav-link" href="./timetable.html" data-shortcut="G E"><span class="nav-icon">▤</span><span>時間割エディター</span><kbd class="nav-key">G E</kbd></a><a class="nav-link" href="./index.html#class" data-shortcut="G C"><span class="nav-icon">▣</span><span>クラス</span><span class="nav-soon">準備中</span><kbd class="nav-key">G C</kbd></a><a class="nav-link" href="./index.html#tools" data-shortcut="G T"><span class="nav-icon">✳</span><span>ツール</span><span class="nav-soon">準備中</span><kbd class="nav-key">G T</kbd></a></nav>
+<div class="sidebar-section-label">YOUR SPACE</div>
+<div class="sidebar-note"><span class="sidebar-note-icon">✦</span><div><strong>先生の作業スペース</strong><p>必要な機能を、ここに集約。</p></div></div>
+<div class="sidebar-bottom"><span class="status-dot"></span><span>NOA v2 · TEACHER WORKSPACE</span></div>
+</aside>
 
     <div class="main-column">
       <header class="topbar">
@@ -143,10 +138,7 @@
     </div>
   </div>
 
-  <nav class="mobile-nav" aria-label="モバイルメニュー">
-    <a class="mobile-nav-link is-active" href="#home"><span>⌂</span>ホーム</a><a class="mobile-nav-link" href="./schedule.html"><span>▦</span>予定</a><a class="mobile-nav-link" href="#class"><span>▤</span>クラス</a><a class="mobile-nav-link" href="#tools"><span>✳</span>ツール</a>
-  </nav>
-
+  <nav class="mobile-nav" aria-label="モバイルメニュー"><a class="mobile-nav-link is-active" href="./index.html" aria-current="page"><span>⌂</span>ホーム</a><a class="mobile-nav-link" href="./schedule.html"><span>▦</span>予定</a><a class="mobile-nav-link" href="./timetable.html"><span>▤</span>時間割</a><a class="mobile-nav-link" href="./index.html#tools"><span>✳</span>ツール</a></nav>
   <div class="overlay" id="command-overlay" hidden>
     <section class="command-dialog" role="dialog" aria-modal="true" aria-labelledby="command-title">
       <div class="command-input-wrap"><span>⌕</span><input id="command-input" type="search" placeholder="ページ・機能を検索..." autocomplete="off"><kbd>ESC</kbd></div>
