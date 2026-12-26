@@ -259,5 +259,5 @@ if (homeScheduleList) {
     copy.append(strong,small);li.append(time,dot,copy,duration);homeScheduleList.append(li);
   });
   if (!rows.length) { const li=document.createElement("li");li.className="home-schedule-empty";li.textContent="今日の予定はまだ登録されていません。時間割エディターから登録できます。";homeScheduleList.append(li); }
-  const count=document.querySelector("#summary-classes");if(count)count.textContent=String(lessons.length);
+  const count=document.querySelector("#summary-classes");if(count)count.textContent=String(lessons.filter(item=>item.status!=="cancelled").length);
 }
