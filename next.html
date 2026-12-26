@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f7f8fc">
+<meta name="description" content="NOA — 先生の仕事を、ひとつの場所に。">
+<title>NOA — New Workspace</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Noto+Sans+JP:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/noa-next.css?v=1.0.0">
+<script src="assets/noa-next.js?v=1.0.0" defer></script>
+</head>
+<body>
+<div class="app-shell">
+  <aside class="sidebar" id="sidebar">
+    <a class="brand" href="next.html" aria-label="NOA ホーム"><span class="brand-mark">n</span><span class="brand-name">noa<span>.</span></span></a>
+    <div class="side-label">YOUR WORKSPACE</div>
+    <nav class="primary-nav" aria-label="メインメニュー">
+      <button class="nav-item active" data-view="home"><span class="nav-icon" data-icon="home"></span><span>ホーム</span><kbd>01</kbd></button>
+      <button class="nav-item" data-view="teach"><span class="nav-icon" data-icon="teach"></span><span>授業</span><kbd>02</kbd></button>
+      <button class="nav-item" data-view="class"><span class="nav-icon" data-icon="class"></span><span>クラス</span><kbd>03</kbd></button>
+      <button class="nav-item" data-view="library"><span class="nav-icon" data-icon="library"></span><span>ライブラリ</span><kbd>04</kbd></button>
+      <button class="nav-item" data-view="workspace"><span class="nav-icon" data-icon="workspace"></span><span>ワークスペース</span><kbd>05</kbd></button>
+    </nav>
+    <div class="sidebar-bottom">
+      <div class="local-note"><span class="status-dot"></span><span><b>この端末で利用中</b><small>データはブラウザ内に保存</small></span></div>
+      <div class="profile"><span class="avatar">T</span><span><b>マイワークスペース</b><small>NOA preview</small></span><span class="profile-more">···</span></div>
+    </div>
+  </aside>
+
+  <main class="main-area">
+    <header class="topbar">
+      <button class="mobile-menu icon-button" id="mobileMenu" aria-label="メニューを開く"><span data-icon="menu"></span></button>
+      <div class="breadcrumb"><span>NOA</span><i>/</i><b id="breadcrumbCurrent">ホーム</b></div>
+      <label class="search-box"><span data-icon="search"></span><input id="globalSearch" type="search" placeholder="機能やページを検索" autocomplete="off"><kbd>/</kbd></label>
+      <button class="icon-button notification-button" aria-label="通知"><span data-icon="bell"></span><i></i></button>
+      <button class="avatar top-avatar" aria-label="プロフィール">T</button>
+    </header>
+
+    <div class="page-wrap">
+      <section class="view active" id="view-home" data-title="ホーム">
+        <div class="home-intro">
+          <div><div class="eyebrow"><span class="eyebrow-dot"></span> YOUR DAY, IN ONE PLACE</div><h1>今日も、いい一日に。<span class="wave">✳</span></h1><p>必要なことを、必要な順番で。ここから始めましょう。</p></div>
+          <div class="today-chip"><span data-icon="calendar"></span><span id="todayDate">—</span></div>
+        </div>
+
+        <section class="welcome-panel">
+          <div class="welcome-copy"><span class="mini-label">A CLEAR START</span><h2>先生の仕事に、<br>ちょうどいい余白を。</h2><p>授業も、クラスも、日々の仕事も。<br>NOAがひとつにつなぎます。</p></div>
+          <div class="welcome-art" aria-hidden="true"><div class="art-sun"></div><div class="art-card art-card-back"></div><div class="art-card art-card-front"><span>YOUR</span><b>ideas<br>into action.</b><i>NOA / TEACHER WORKSPACE</i></div><div class="art-spark">✳</div></div>
+          <span class="panel-index">01 — 05</span>
+        </section>
+
+        <div class="section-heading"><div><span class="eyebrow">START HERE</span><h2>どこから始めますか？</h2></div><span class="subtle-note">よく使う場所へすぐに</span></div>
+        <div class="area-grid">
+          <button class="area-card area-teach" data-go="teach"><span class="area-card-top"><span class="area-symbol" data-icon="teach"></span><span class="area-number">01</span></span><b>授業</b><span>計画・教材・授業ツール</span><span class="area-arrow">↗</span></button>
+          <button class="area-card area-class" data-go="class"><span class="area-card-top"><span class="area-symbol" data-icon="class"></span><span class="area-number">02</span></span><b>クラス</b><span>名簿・出欠・提出・評価</span><span class="area-arrow">↗</span></button>
+          <button class="area-card area-library" data-go="library"><span class="area-card-top"><span class="area-symbol" data-icon="library"></span><span class="area-number">03</span></span><b>ライブラリ</b><span>教材・資料・テンプレート</span><span class="area-arrow">↗</span></button>
+          <button class="area-card area-work" data-go="workspace"><span class="area-card-top"><span class="area-symbol" data-icon="workspace"></span><span class="area-number">04</span></span><b>ワークスペース</b><span>予定・校務・共有・タスク</span><span class="area-arrow">↗</span></button>
+        </div>
+
+        <div class="home-columns">
+          <section class="surface task-surface">
+            <div class="surface-heading"><div><span class="eyebrow">MY TASKS</span><h3>今日やること</h3></div><span class="count-pill" id="taskCount">0 / 0</span></div>
+            <form class="task-form" id="taskForm"><input id="taskInput" maxlength="100" placeholder="タスクを追加する…" aria-label="新しいタスク"><button type="submit" aria-label="タスクを追加">＋</button></form>
+            <ul class="task-list" id="taskList"></ul>
+            <p class="empty-state" id="taskEmpty">小さなことから、ひとつずつ。<br>今日のタスクを追加してみましょう。</p>
+          </section>
+          <section class="surface focus-surface">
+            <div class="surface-heading"><div><span class="eyebrow">A LITTLE NOTE</span><h3>今日のメモ</h3></div><span class="save-state" id="memoState">自動保存</span></div>
+            <textarea id="dailyMemo" maxlength="1200" placeholder="授業のアイデア、忘れたくないこと、あとで確認すること…"></textarea>
+            <div class="memo-footer"><span>このブラウザに保存されます</span><span id="memoLength">0 / 1200</span></div>
+          </section>
+        </div>
+        <div class="bottom-note"><span class="note-spark">✳</span><span><b>シンプルに、ひとつずつ。</b><small>NOAは、先生の毎日に合わせて育っていきます。</small></span><span class="note-version">FOUNDATION / 1.0</span></div>
+      </section>
+
+      <section class="view" id="view-teach" data-title="授業">
+        <div class="page-heading"><div><span class="eyebrow">01 / TEACH</span><h1>授業</h1><p>考える、つくる、教室で使う。</p></div><span class="heading-orb orb-peach">✳</span></div>
+        <div class="feature-banner banner-peach"><div><span class="mini-label">TEACHING STUDIO</span><h2>授業づくりを、<br>もっと自由に。</h2><p>授業のアイデアから教室で使う道具まで、ここに。</p></div><span class="banner-illustration">✎</span></div>
+        <div class="section-heading"><div><span class="eyebrow">YOUR TEACHING TOOLS</span><h2>授業の道具</h2></div></div>
+        <div class="tool-grid">
+          <article class="tool-card"><span class="tool-icon peach" data-icon="plan"></span><div><b>授業計画</b><p>単元や本時の流れを組み立てる</p></div><span class="coming">準備中</span></article>
+          <article class="tool-card"><span class="tool-icon yellow" data-icon="file"></span><div><b>教材・プリント</b><p>授業で使う資料をつくる</p></div><span class="coming">準備中</span></article>
+          <article class="tool-card"><span class="tool-icon lilac" data-icon="check"></span><div><b>テスト・解答</b><p>問題、解答、評価基準をまとめる</p></div><span class="coming">準備中</span></article>
+          <article class="tool-card"><span class="tool-icon mint" data-icon="board"></span><div><b>授業ツール</b><p>黒板、タイマー、資料提示</p></div><span class="coming">準備中</span></article>
+        </div>
+      </section>
+
+      <section class="view" id="view-class" data-title="クラス">
+        <div class="page-heading"><div><span class="eyebrow">02 / CLASS</span><h1>クラス</h1><p>一人ひとりと、クラス全体を見渡す。</p></div><span class="heading-orb orb-mint">⌂</span></div>
+        <div class="feature-banner banner-mint"><div><span class="mini-label">CLASSROOM CARE</span><h2>クラスのことを、<br>ひとつの場所に。</h2><p>日々の記録や確認を、わかりやすく整理。</p></div><span class="banner-illustration">♧</span></div>
+        <div class="tool-grid">
+          <article class="tool-card"><span class="tool-icon mint" data-icon="users"></span><div><b>クラス・名簿</b><p>クラス情報と名簿を管理</p></div><span class="coming">準備中</span></article>
+          <article class="tool-card"><span class="tool-icon peach" data-icon="calendar"></span><div><b>出欠管理</b><p>出席状況を記録・確認</p></div><span class="coming">準備中</span></article>
+          <article class="tool-card"><span class="tool-icon yellow" data-icon="inbox"></span><div><b>提出物</b><p>課題と提出状況を整理</p></div><span class="coming">準備中</span></article>
+          <article class="tool-card"><span class="tool-icon lilac" data-icon="chart"></span><div><b>評価・記録</b><p>学習の記録や評価を管理</p></div><span class="coming">準備中</span></article>
+        </div>
+      </section>
+
+      <section class="view" id="view-library" data-title="ライブラリ">
+        <div class="page-heading"><div><span class="eyebrow">03 / LIBRARY</span><h1>ライブラリ</h1><p>つくったものも、集めたものも。</p></div><span class="heading-orb orb-lilac">▤</span></div>
+        <div class="feature-banner banner-lilac"><div><span class="mini-label">YOUR COLLECTION</span><h2>必要なものが、<br>すぐ見つかる。</h2><p>教材や資料を整理して、いつでも使えるように。</p></div><span class="banner-illustration">▤</span></div>
+        <div class="library-empty"><span class="empty-illustration">▱</span><h3>あなたのライブラリを準備中です</h3><p>保存・検索・分類の仕組みを、使いやすさから設計していきます。</p></div>
+      </section>
+
+      <section class="view" id="view-workspace" data-title="ワークスペース">
+        <div class="page-heading"><div><span class="eyebrow">04 / WORKSPACE</span><h1>ワークスペース</h1><p>毎日の仕事を、すっきり整える。</p></div><span class="heading-orb orb-yellow">✳</span></div>
+        <div class="feature-banner banner-yellow"><div><span class="mini-label">BEHIND THE CLASSROOM</span><h2>授業の外にも、<br>頼れる場所を。</h2><p>予定、校務、連絡、共有をひとつにつなぐ。</p></div><span class="banner-illustration">⌘</span></div>
+        <div class="tool-grid">
+          <article class="tool-card"><span class="tool-icon yellow" data-icon="calendar"></span><div><b>スケジュール</b><p>予定や締切を整理</p></div><span class="coming">準備中</span></article>
+          <article class="tool-card"><span class="tool-icon mint" data-icon="check"></span><div><b>タスク</b><p>日々の仕事を見える化</p></div><span class="coming">HOMEで利用可能</span></article>
+          <article class="tool-card"><span class="tool-icon peach" data-icon="message"></span><div><b>連絡・共有</b><p>情報や資料を共有</p></div><span class="coming">準備中</span></article>
+          <article class="tool-card"><span class="tool-icon lilac" data-icon="briefcase"></span><div><b>校務・書類</b><p>日常業務や文書を整理</p></div><span class="coming">準備中</span></article>
+        </div>
+      </section>
+
+      <footer class="app-footer"><span class="footer-brand">noa<span>.</span></span><span>Thoughtfully made for teachers.</span><span>PREVIEW 1.0.0</span></footer>
+    </div>
+  </main>
+</div>
+<div class="mobile-overlay" id="mobileOverlay"></div>
+<nav class="mobile-nav" aria-label="スマホ用メニュー">
+  <button class="mobile-nav-item active" data-view="home"><span data-icon="home"></span><small>ホーム</small></button>
+  <button class="mobile-nav-item" data-view="teach"><span data-icon="teach"></span><small>授業</small></button>
+  <button class="mobile-nav-item" data-view="class"><span data-icon="class"></span><small>クラス</small></button>
+  <button class="mobile-nav-item" data-view="library"><span data-icon="library"></span><small>ライブラリ</small></button>
+  <button class="mobile-nav-item" data-view="workspace"><span data-icon="workspace"></span><small>その他</small></button>
+</nav>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
