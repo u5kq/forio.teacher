@@ -3,7 +3,7 @@ const path=location.pathname.split("/").pop();
 const active=path==="control.html"?"control":path==="studio.html"?"studio":path==="my-settings.html"?"settings":"chime";
 const groups=[
  {label:"基本メニュー",items:[["home","⌂","ホーム","./index.html"],["schedule","▦","スケジュール","./schedule.html"],["timetable","▤","時間割エディター","./timetable.html"]]},
- {label:"学校運営",items:[["school-center","▦","学校運営センター","./school-center.html"],["annual","▦","年間指導計画","./annual-plan.html"],["weekly","▤","週案・指導計画","./weekly-plan.html"],["events","✦","行事運営","./events.html"],["master","▣","学校・クラス管理","./master-data.html"]]},
+ {label:"学校運営",items:[["school-center","▦","学校運営センター","./school-center.html"],["annual","▦","年間指導計画","./annual-plan.html"],["weekly","▤","週案・指導計画","./weekly-plan.html"],["events","✦","行事運営","./events.html"],["event-tools","▦","名簿・行事配席","./event-tools.html"],["master","▣","学校・クラス管理","./master-data.html"]]},
  {label:"授業ツール",items:[["board","▣","デジタル黒板","./board.html"],["control","⌘","黒板コントロール","./control.html"],["studio","✧","黒板スタジオ","./studio.html"],["chime","◷","自動チャイム","./chime.html"]]},
  {label:"個人設定",items:[["settings","⚙","個人設定","./my-settings.html"]]}
 ];
