@@ -9,7 +9,7 @@
   <link rel="icon" href="./assets/icon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@400;500;700;900&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@700;800&family=Zen+Maru+Gothic:wght@400;500;700;900&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="./assets/noa-v2/tokens.css">
   <link rel="stylesheet" href="./assets/noa-v2/base.css">
   <link rel="stylesheet" href="./assets/noa-v2/shell.css">
@@ -26,7 +26,7 @@
       <div class="workspace-label">WORKSPACE</div>
       <nav class="primary-nav">
         <a class="nav-link is-active" href="#home" data-shortcut="G H"><span class="nav-icon">⌂</span><span>ホーム</span><kbd class="nav-key">G H</kbd></a>
-        <a class="nav-link" href="#schedule" data-shortcut="G S"><span class="nav-icon">▦</span><span>スケジュール</span><span class="nav-soon">準備中</span><kbd class="nav-key">G S</kbd></a>
+        <a class="nav-link" href="./schedule.html" data-shortcut="G S"><span class="nav-icon">▦</span><span>スケジュール</span><span class="nav-soon">準備中</span><kbd class="nav-key">G S</kbd></a>
         <a class="nav-link" href="#class" data-shortcut="G C"><span class="nav-icon">▤</span><span>クラス</span><span class="nav-soon">準備中</span><kbd class="nav-key">G C</kbd></a>
         <a class="nav-link" href="#tools" data-shortcut="G T"><span class="nav-icon">✳</span><span>ツール</span><span class="nav-soon">準備中</span><kbd class="nav-key">G T</kbd></a>
       </nav>
@@ -96,7 +96,7 @@
           <div class="workspace-main">
             <div class="section-heading"><div><div class="section-kicker">QUICK ACCESS</div><h2>よく使う場所</h2></div><span class="section-count">SHORTCUT NAVIGATION</span></div>
             <div class="launch-grid">
-              <a class="launch-card launch-blue" href="#schedule"><span class="launch-icon">▦</span><span class="launch-text"><strong>スケジュール</strong><small>予定・時間割・行事管理</small></span><kbd>G S</kbd><span class="launch-arrow">↗</span></a>
+              <a class="launch-card launch-blue" href="./schedule.html"><span class="launch-icon">▦</span><span class="launch-text"><strong>スケジュール</strong><small>予定・時間割・行事管理</small></span><kbd>G S</kbd><span class="launch-arrow">↗</span></a>
               <a class="launch-card launch-mint" href="#class"><span class="launch-icon">▤</span><span class="launch-text"><strong>クラス</strong><small>名簿・出欠・生徒情報</small></span><kbd>G C</kbd><span class="launch-arrow">↗</span></a>
               <a class="launch-card launch-yellow" href="#tools"><span class="launch-icon">✳</span><span class="launch-text"><strong>ツール</strong><small>先生向け便利機能</small></span><kbd>G T</kbd><span class="launch-arrow">↗</span></a>
               <a class="launch-card launch-coral" href="#shortcuts" data-open-shortcuts><span class="launch-icon">⌘</span><span class="launch-text"><strong>操作ガイド</strong><small>ショートカット一覧を確認</small></span><kbd>?</kbd><span class="launch-arrow">↗</span></a>
@@ -144,7 +144,7 @@
   </div>
 
   <nav class="mobile-nav" aria-label="モバイルメニュー">
-    <a class="mobile-nav-link is-active" href="#home"><span>⌂</span>ホーム</a><a class="mobile-nav-link" href="#schedule"><span>▦</span>予定</a><a class="mobile-nav-link" href="#class"><span>▤</span>クラス</a><a class="mobile-nav-link" href="#tools"><span>✳</span>ツール</a>
+    <a class="mobile-nav-link is-active" href="#home"><span>⌂</span>ホーム</a><a class="mobile-nav-link" href="./schedule.html"><span>▦</span>予定</a><a class="mobile-nav-link" href="#class"><span>▤</span>クラス</a><a class="mobile-nav-link" href="#tools"><span>✳</span>ツール</a>
   </nav>
 
   <div class="overlay" id="command-overlay" hidden>
@@ -152,7 +152,7 @@
       <div class="command-input-wrap"><span>⌕</span><input id="command-input" type="search" placeholder="ページ・機能を検索..." autocomplete="off"><kbd>ESC</kbd></div>
       <h2 id="command-title" class="sr-only">ページを検索</h2><div class="command-results" id="command-results">
         <a href="#home" class="command-item"><span class="result-icon">⌂</span><span><strong>ホーム</strong><small>ワークスペースのトップ</small></span><kbd>G H</kbd></a>
-        <a href="#schedule" class="command-item"><span class="result-icon">▦</span><span><strong>スケジュール</strong><small>予定・時間割・行事管理</small></span><kbd>G S</kbd></a>
+        <a href="./schedule.html" class="command-item"><span class="result-icon">▦</span><span><strong>スケジュール</strong><small>予定・時間割・行事管理</small></span><kbd>G S</kbd></a>
         <a href="#class" class="command-item"><span class="result-icon">▤</span><span><strong>クラス</strong><small>名簿・出欠・生徒情報</small></span><kbd>G C</kbd></a>
         <a href="#tools" class="command-item"><span class="result-icon">✳</span><span><strong>ツール</strong><small>先生向け便利機能</small></span><kbd>G T</kbd></a>
       </div><div class="command-footer">↑ ↓ で選択 <span>ENTER で移動</span></div>
