@@ -1,4 +1,4 @@
-# Product plan — forio.teacher
+# Product plan — NOA
 
 ## Product goal
 A teacher workspace that reduces context switching across lesson preparation, classroom delivery, class administration, staff coordination and routine paperwork.
