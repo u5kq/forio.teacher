@@ -49,6 +49,7 @@ function moveCommand(direction) {
 }
 function goTo(hash) {
   const link = document.querySelector('.nav-link[href="' + hash + '"]');
+  if (hash === "./schedule.html") { location.href = hash; return; }
   if (link) link.click();
   else location.hash = hash;
   closeOverlays();
@@ -81,7 +82,7 @@ document.addEventListener("keydown", event => {
   if (event.key === "?") { event.preventDefault(); openShortcuts(); return; }
   if (pendingG) {
     clearTimeout(gTimer); pendingG = false;
-    const routes = {h:"#home",s:"#schedule",c:"#class",t:"#tools"};
+    const routes = {h:"#home",s:"./schedule.html",c:"#class",t:"#tools"};
     if (routes[event.key.toLowerCase()]) { event.preventDefault(); goTo(routes[event.key.toLowerCase()]); }
     return;
   }
