@@ -144,3 +144,87 @@ if (demoFilter) demoFilter.addEventListener("input", () => {
   const empty = document.querySelector("#demo-empty");
   if (empty) empty.hidden = visible !== 0;
 });
+
+
+// STEP 05 — personal home dashboard (local demo data only).
+const todayDate = document.querySelector("#today-date");
+if (todayDate) {
+  const now = new Date();
+  todayDate.textContent = new Intl.DateTimeFormat("ja-JP", {year:"numeric",month:"long",day:"numeric",weekday:"long"}).format(now);
+}
+const taskList = document.querySelector("#task-list");
+const taskForm = document.querySelector("#task-add-form");
+const taskInput = document.querySelector("#task-input");
+const taskProgress = document.querySelector("#task-progress");
+const taskSummary = document.querySelector("#summary-tasks");
+const taskStorageKey = "noa.home.tasks.v1";
+const starterTasks = [
+  {id:"prep",text:"明日の授業準備",done:false},
+  {id:"print",text:"配布プリントの確認",done:false}
+];
+let tasks = starterTasks;
+try {
+  const saved = localStorage.getItem(taskStorageKey);
+  if (saved) {
+    const parsed = JSON.parse(saved);
+    if (Array.isArray(parsed)) tasks = parsed.filter(item => item && typeof item.id === "string" && typeof item.text === "string").slice(0,100);
+  }
+} catch { /* Private browsing or blocked storage: keep the in-memory list usable. */ }
+function saveTasks() {
+  try { localStorage.setItem(taskStorageKey, JSON.stringify(tasks)); } catch { /* Keep current session usable without storage. */ }
+}
+function renderTasks() {
+  if (!taskList) return;
+  taskList.replaceChildren();
+  let done = 0;
+  tasks.forEach(task => {
+    if (task.done) done++;
+    const li = document.createElement("li");
+    li.className = "task-item" + (task.done ? " is-done" : "");
+    const label = document.createElement("label");
+    const checkbox = document.createElement("input");
+    checkbox.type = "checkbox";
+    checkbox.checked = Boolean(task.done);
+    checkbox.addEventListener("change", () => {
+      task.done = checkbox.checked;
+      saveTasks();
+      renderTasks();
+    });
+    const span = document.createElement("span");
+    span.textContent = task.text;
+    label.append(checkbox, span);
+    const remove = document.createElement("button");
+    remove.type = "button";
+    remove.setAttribute("aria-label", task.text + "を削除");
+    remove.textContent = "×";
+    remove.addEventListener("click", () => {
+      tasks = tasks.filter(item => item.id !== task.id);
+      saveTasks();
+      renderTasks();
+    });
+    li.append(label, remove);
+    taskList.append(li);
+  });
+  if (taskProgress) taskProgress.textContent = done + " / " + tasks.length + " 完了";
+  if (taskSummary) taskSummary.textContent = String(tasks.length - done);
+}
+if (taskForm && taskInput) taskForm.addEventListener("submit", event => {
+  event.preventDefault();
+  const value = taskInput.value.trim();
+  if (!value) { taskInput.focus(); return; }
+  if (tasks.length >= 100) { showToast("タスクは100件まで登録できます。"); return; }
+  tasks.unshift({id: "task-" + Date.now() + "-" + Math.random().toString(36).slice(2,7),text:value,done:false});
+  saveTasks();
+  renderTasks();
+  taskInput.value = "";
+  taskInput.focus();
+});
+const clearDoneTasks = document.querySelector("#clear-done-tasks");
+if (clearDoneTasks) clearDoneTasks.addEventListener("click", () => {
+  const before = tasks.length;
+  tasks = tasks.filter(task => !task.done);
+  saveTasks();
+  renderTasks();
+  showToast(before === tasks.length ? "完了済みのタスクはありません。" : "完了済みのタスクを整理しました。");
+});
+renderTasks();
