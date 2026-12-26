@@ -33,3 +33,5 @@
 .timetable-dialog textarea{width:100%;padding:10px;border:1px solid #e7e9f0;border-radius:9px;font:inherit;font-size:12px;resize:vertical}
 @media(max-width:700px){.special-day-section{padding:13px}.special-period-list{grid-template-columns:1fr}.special-day-toolbar{align-items:stretch}.special-day-toolbar input,.special-primary{width:100%;min-height:42px}.special-day-footer{align-items:flex-start;flex-direction:column}}
 @media print{.special-day-section,.timetable-dialog{display:none!important}}
+
+@media(max-width:700px){.timetable-content button,.timetable-content .import-button{min-height:44px}.timetable-content input,.timetable-content select{min-height:42px}}
