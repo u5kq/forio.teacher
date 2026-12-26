@@ -1,0 +1,53 @@
+/* STEP 04 — typography system inspired by Zen Maru Gothic + accessible UI type scales */
+:root {
+  --font-sans: "Zen Maru Gothic", "Hiragino Kaku Gothic ProN", "Yu Gothic UI", "Meiryo", sans-serif;
+  --font-display: "Zen Maru Gothic", "Hiragino Kaku Gothic ProN", "Yu Gothic UI", "Meiryo", sans-serif;
+}
+html { font-family: var(--font-sans); }
+body {
+  font-family: var(--font-sans);
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.7;
+  letter-spacing: .005em;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+}
+button, input, select, textarea { font-family: inherit; }
+h1, h2, h3, h4, strong, b { font-family: var(--font-display); }
+h1, h2, h3 { font-weight: 700; }
+h1 { letter-spacing: -.035em; line-height: 1.32; }
+h2 { letter-spacing: -.02em; }
+.brand-name { font-weight: 900; letter-spacing: -.04em; }
+.nav-link { font-size: 14px; font-weight: 700; }
+.breadcrumb { font-size: 13px; }
+.welcome-copy { font-size: 14px; line-height: 1.9; }
+.section-heading h2 { font-size: 21px; }
+.launch-text strong { font-size: 14px; }
+.launch-text small { font-size: 11px; line-height: 1.6; }
+.side-panel h3 { font-size: 17px; }
+.side-panel p { font-size: 12px; line-height: 1.85; }
+.key-row { font-size: 12px; }
+.ui-kit-heading h2 { font-size: 21px; }
+.ui-kit-heading p { font-size: 13px; }
+.ui-kit-card-title strong { font-size: 14px; }
+.ui-kit-card-title small { font-size: 11px; }
+.noa-button { font-size: 12px; }
+.noa-field-label { font-size: 12px; }
+.noa-input { font-size: 13px; }
+.noa-field-help { font-size: 11px; }
+.noa-table { font-size: 12px; }
+.noa-table th { font-size: 11px; }
+.noa-table td strong { font-size: 12px; }
+.noa-demo-note { font-size: 10px; }
+.page-footer { font-size: 10px; }
+@media (max-width: 680px) {
+  body { font-size: 14px; }
+  .welcome-copy { font-size: 13px; }
+  .section-heading h2, .ui-kit-heading h2 { font-size: 19px; }
+  .launch-text strong { font-size: 13px; }
+  .launch-text small { font-size: 10px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+}
