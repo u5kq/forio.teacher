@@ -22,3 +22,17 @@
 .schedule-time{font:700 11px "DM Sans";color:#6f64ce}.schedule-event{font-size:10px;font-weight:600}
 .schedule-delete{border:0;background:transparent;color:#a7adba;font-size:16px;padding:3px 6px}
 @media(max-width:760px){.schedule-form{grid-template-columns:100px 1fr auto;gap:7px}.schedule-form button{padding:0 12px}}
+/* STEP 8 — Workspace schedule manager */
+.text-button{border:0;background:transparent;color:#7669dc;font-size:10px;font-weight:700;padding:7px 2px}
+.workspace-agenda{margin-top:18px}
+.workspace-agenda-controls{margin:0 0 12px}
+.workspace-agenda-controls label,.workspace-agenda-form label{display:grid;gap:5px;color:#929bad;font-size:9px}
+.workspace-agenda-controls input,.workspace-agenda-form input{height:37px;padding:0 10px;border:1px solid #eceef4;border-radius:9px;background:#fafbfe;color:var(--ink);font:inherit;font-size:10px}
+.workspace-agenda-controls input{width:min(100%,220px)}
+.workspace-agenda-form{display:grid;grid-template-columns:125px minmax(0,1fr) auto;align-items:end;gap:9px}
+.workspace-agenda-form button{height:37px;padding:0 15px;border:0;border-radius:9px;background:#7669dc;color:white;font-size:10px;font-weight:700}
+.workspace-agenda-list{display:grid;margin-top:10px}
+.workspace-agenda-item{display:grid;grid-template-columns:65px minmax(0,1fr) auto;align-items:center;gap:12px;padding:11px 3px;border-top:1px solid #f0f1f5}
+.workspace-agenda-item .schedule-time{font-size:11px}
+.workspace-agenda-item .schedule-event{font-size:10px}
+@media(max-width:760px){.workspace-agenda-form{grid-template-columns:94px minmax(0,1fr)}.workspace-agenda-form button{grid-column:1/-1;width:100%}}
