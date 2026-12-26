@@ -16,6 +16,10 @@ NOA（旧名称：forio.teacher）は、授業づくり・教材制作・教室�
 - Horizontal task-category navigation for quick access to teaching, classroom, collaboration and daily workflow modules.
 - Local summary cards for incomplete tasks, saved library items, registered events and announcements.
 
+## Full renewal roadmap
+
+See [docs/NOA-REBUILD-PLAN.md](docs/NOA-REBUILD-PLAN.md) for the teacher-first rebuild phases, feature acceptance criteria and release gates.
+
 ## Product principles
 1. Teacher-first: 日々の業務に沿った、迷わず使える設計。
 2. One workspace: 授業・教材・クラス・校内業務を統合。
