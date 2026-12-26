@@ -70,7 +70,7 @@ search:'<circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/>',
 function uiIcon(name){return '<svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">'+(UI_ICONS[name]||UI_ICONS.documents)+'</svg>'}
 function applyInterfaceIcons(){document.querySelectorAll("#nav [data-view]").forEach(b=>{const key=b.dataset.view,slot=b.querySelector(".nav-symbol");if(slot){slot.innerHTML=uiIcon(key);slot.setAttribute("aria-hidden","true")};b.setAttribute("aria-current",b.classList.contains("active")?"page":"false")});const top=[["menu","menu"],["backupExport","download"],["themeToggle","theme"]];top.forEach(([id,name])=>{const b=$("#"+id);if(b){b.innerHTML=uiIcon(name);b.classList.add("icon-only");b.setAttribute("aria-label",b.getAttribute("aria-label")||b.title||name)}});document.querySelectorAll(".cards [data-go]").forEach(b=>{const i=b.querySelector("i");if(i){i.innerHTML=uiIcon(b.dataset.go);i.setAttribute("aria-hidden","true")}});document.querySelectorAll(".catalog-item[data-go] .catalog-icon").forEach(i=>{const b=i.closest("[data-go]");i.innerHTML=uiIcon(b?.dataset.go||"documents");i.setAttribute("aria-hidden","true")})}
 const kindLabels={worksheet:"教材・プリント",test:"テスト",lesson:"授業計画",answer:"解答・解説",document:"文書・お知らせ",other:"その他"};
-let timerHandle=null,timerRemaining=600,timerRunning=false,timerConfigured=false,editingId=null;
+let timerHandle=null,timerRemaining=600,timerRunning=false,timerConfigured=false,editingId=null,deskEditingId=null;
 const home=$("#home"),detail=$("#detail"),panel=$("#panel");
 function recent(key){let a=list(KEYS.recent);a=[{key:key,title:key==="home"?"ホーム":(modules[key]||[])[1]||key,at:Date.now()},...a.filter(x=>x.key!==key)].slice(0,5);write(KEYS.recent,a);renderRecent()}
 function show(key,options={}){
@@ -109,10 +109,84 @@ function show(key,options={}){
  }
  window.scrollTo({top:0,behavior:"auto"});
 }
-function staffDeskMarkup(){return '<div class="staffdesk-shell"><section class="staffdesk-welcome"><div><small>MY STAFFROOM DESK</small><h2>仕事の入口を、ひとつに。</h2><p>依頼・書類・確認事項を受け取り、優先順位をつけて、ひとつずつ処理するための個人用デスクです。</p></div><div class="staffdesk-date">'+new Intl.DateTimeFormat("ja-JP",{month:"long",day:"numeric",weekday:"short"}).format(new Date())+'</div></section><section class="staffdesk-stats" aria-label="デスクの状況"><article><small>未対応</small><b id="deskOpenCount">0</b><span>これから対応</span></article><article><small>対応中</small><b id="deskDoingCount">0</b><span>作業を進めている</span></article><article><small>完了</small><b id="deskDoneCount">0</b><span>処理済み</span></article><article><small>期限超過</small><b id="deskLateCount">0</b><span>期限の確認が必要</span></article></section><div class="staffdesk-layout"><section class="staffdesk-compose"><div class="staffdesk-section-head"><div><small>01 / INBOX</small><h3>デスクに追加する</h3><p>口頭依頼や回覧、あとで確認することを記録。</p></div></div><label>件名<input id="deskItemTitle" maxlength="100" placeholder="例：学年会資料の確認"></label><div class="staffdesk-fields"><label>種類<select id="deskItemType"><option value="依頼">依頼</option><option value="書類">書類・回覧</option><option value="確認">確認事項</option><option value="授業">授業準備</option><option value="その他">その他</option></select></label><label>期限<input id="deskItemDue" type="date"></label></div><label>メモ<textarea id="deskItemNote" rows="4" maxlength="1200" placeholder="内容、担当、確認することなど"></textarea></label><button id="deskItemAdd" class="primary-action">＋ デスクに追加</button><p class="staffdesk-local-note">この端末のブラウザ内に保存されます。校内共有・同期は行いません。</p></section><section class="staffdesk-queue"><div class="staffdesk-section-head"><div><small>02 / WORK QUEUE</small><h3>対応する仕事</h3><p>ピン留めと期限を目安に、順番を整えましょう。</p></div><button id="deskExport" class="quiet-action">書き出す ↓</button></div><div class="staffdesk-tools"><input id="deskSearch" type="search" placeholder="件名・メモを検索" aria-label="デスク内を検索"><select id="deskFilter" aria-label="対応状況で絞り込み"><option value="all">すべて</option><option value="open">未対応</option><option value="doing">対応中</option><option value="done">完了</option></select></div><div id="deskItems" class="staffdesk-items" aria-live="polite"></div></section></div><section class="staffdesk-rules"><div><small>03 / DESK ROUTINE</small><h3>デスクを整える3ステップ</h3></div><ol><li><b>受け取ったら記録</b><span>口頭依頼や紙の回覧も、まず件名と期限を残す。</span></li><li><b>次の行動を決める</b><span>未対応・対応中・完了に分け、抱えたままにしない。</span></li><li><b>終業前に整理</b><span>完了した項目を確認し、明日へ持ち越す仕事を明確にする。</span></li></ol></section><div class="notice"><b>プレビュー版のデータ管理について</b><p>このデスクは個人用のローカル試作です。実在する児童生徒・教職員の氏名、成績、連絡先、機密文書は入力しないでください。複数の先生との共有や学校での実運用には、認証・権限設定・暗号化・監査・保存期間の設計が必要です。</p></div></div>'}
-function renderStaffDesk(){const root=$("#deskItems");if(!root)return;const data=list(KEYS.desk),q=$("#deskSearch").value.trim().toLowerCase(),filter=$("#deskFilter").value,now=new Date(),today=now.getFullYear()+"-"+String(now.getMonth()+1).padStart(2,"0")+"-"+String(now.getDate()).padStart(2,"0"),shown=data.filter(x=>(filter==="all"||x.status===filter)&&[x.title,x.note,x.type].some(v=>String(v||"").toLowerCase().includes(q))).sort((a,b)=>(Number(b.pinned)-Number(a.pinned))||((a.due||"9999").localeCompare(b.due||"9999"))||((b.updated||0)-(a.updated||0)));$("#deskOpenCount").textContent=data.filter(x=>x.status==="open").length;$("#deskDoingCount").textContent=data.filter(x=>x.status==="doing").length;$("#deskDoneCount").textContent=data.filter(x=>x.status==="done").length;$("#deskLateCount").textContent=data.filter(x=>x.status!=="done"&&x.due&&x.due<today).length;root.innerHTML=shown.length?shown.map(x=>'<article class="staffdesk-item '+(x.status==="done"?"is-done":"")+'"><div class="staffdesk-item-top"><span class="staffdesk-type">'+esc(x.type||"その他")+'</span>'+(x.pinned?'<span class="staffdesk-pinned">優先</span>':"")+'<time>'+(x.due?"期限 "+esc(x.due):"期限未設定")+'</time></div><h4>'+esc(x.title)+'</h4>'+(x.note?'<p>'+esc(x.note)+'</p>':"")+'<div class="staffdesk-item-actions"><select data-desk-status="'+esc(x.id)+'" aria-label="'+esc(x.title)+'の状態"><option value="open" '+(x.status==="open"?"selected":"")+'>未対応</option><option value="doing" '+(x.status==="doing"?"selected":"")+'>対応中</option><option value="done" '+(x.status==="done"?"selected":"")+'>完了</option></select><button data-desk-pin="'+esc(x.id)+'">'+(x.pinned?"優先解除":"優先にする")+'</button><button data-desk-delete="'+esc(x.id)+'">削除</button></div></article>').join(""):'<div class="staffdesk-empty"><b>表示する仕事はありません</b><p>新しい依頼を追加するか、検索条件を変更してください。</p></div>'}
-function bindStaffDesk(){renderStaffDesk();$("#deskItemAdd").onclick=()=>{const title=$("#deskItemTitle").value.trim();if(!title){$("#deskItemTitle").focus();return}const a=list(KEYS.desk);a.unshift({id:"desk-"+Date.now()+"-"+Math.random().toString(36).slice(2,7),title,type:$("#deskItemType").value,due:$("#deskItemDue").value,note:$("#deskItemNote").value.trim(),status:"open",pinned:false,created:Date.now(),updated:Date.now()});if(!write(KEYS.desk,a)){alert("保存できません。端末の空き容量を確認してください。");return}$("#deskItemTitle").value="";$("#deskItemDue").value="";$("#deskItemNote").value="";renderStaffDesk()};$("#deskItemTitle").addEventListener("keydown",e=>{if(e.key==="Enter")$("#deskItemAdd").click()});$("#deskSearch").oninput=renderStaffDesk;$("#deskFilter").onchange=renderStaffDesk;$("#deskItems").addEventListener("change",e=>{const id=e.target.dataset.deskStatus;if(!id)return;const a=list(KEYS.desk),x=a.find(y=>y.id===id);if(x){x.status=e.target.value;x.updated=Date.now();write(KEYS.desk,a);renderStaffDesk()}});$("#deskItems").addEventListener("click",e=>{const pin=e.target.closest("[data-desk-pin]"),del=e.target.closest("[data-desk-delete]"),a=list(KEYS.desk);if(pin){const x=a.find(y=>y.id===pin.dataset.deskPin);if(x){x.pinned=!x.pinned;x.updated=Date.now();write(KEYS.desk,a);renderStaffDesk()}}if(del&&confirm("この項目を削除しますか？")){write(KEYS.desk,a.filter(x=>x.id!==del.dataset.deskDelete));renderStaffDesk()}});$("#deskExport").onclick=()=>downloadJSON("forio-teacher-staffdesk.json",{schema:"forio.teacher.staffdesk.v1",items:list(KEYS.desk)})}
-
+function staffDeskMarkup(){
+ const date=new Intl.DateTimeFormat("ja-JP",{month:"long",day:"numeric",weekday:"short"}).format(new Date());
+ return '<div class="staffdesk-shell"><section class="staffdesk-welcome"><div><small>NOA / MY DESK</small><h2>受け取った仕事を、次の一歩へ。</h2><p>口頭依頼、回覧、授業準備、会議後の確認事項。まず記録し、期限と優先度をつけて、今日やることを見失わないためのデスクです。</p></div><div class="staffdesk-date">'+date+'</div></section>'+
+ '<section class="staffdesk-stats" aria-label="仕事の状況"><article><small>未対応</small><b id="deskOpenCount">0</b><span>これから着手</span></article><article><small>対応中</small><b id="deskDoingCount">0</b><span>進行している仕事</span></article><article><small>返答待ち</small><b id="deskWaitingCount">0</b><span>相手の確認・返答待ち</span></article><article><small>期限超過</small><b id="deskLateCount">0</b><span>期限の見直しが必要</span></article><article><small>完了</small><b id="deskDoneCount">0</b><span>処理済み</span></article></section>'+
+ '<div class="staffdesk-layout"><section class="staffdesk-compose"><div class="staffdesk-section-head"><div><small>01 / CAPTURE</small><h3 id="deskFormTitle">仕事を受け取ったら、すぐ記録</h3><p>あとで思い出す負担を減らすため、まずは件名だけでも保存できます。</p></div></div>'+
+ '<label>件名 <input id="deskItemTitle" maxlength="100" placeholder="例：学年会資料の確認"></label>'+
+ '<div class="staffdesk-fields"><label>種類<select id="deskItemType"><option value="依頼">依頼</option><option value="書類">書類・回覧</option><option value="確認">確認事項</option><option value="授業">授業準備</option><option value="会議">会議・打合せ</option><option value="保護者対応">保護者対応</option><option value="校務">校務・事務</option><option value="その他">その他</option></select></label><label>期限<input id="deskItemDue" type="date"></label></div>'+
+ '<div class="staffdesk-fields"><label>優先度<select id="deskItemPriority"><option value="normal">通常</option><option value="high">高い</option><option value="urgent">最優先</option></select></label><label>状態<select id="deskItemStatus"><option value="open">未対応</option><option value="planned">予定に入れた</option><option value="doing">対応中</option><option value="waiting">返答待ち</option></select></label></div>'+
+ '<label>次にすること<input id="deskItemNext" maxlength="160" placeholder="例：資料の数字を確認して学年主任へ返す"></label>'+
+ '<label>依頼元・関連先<input id="deskItemSource" maxlength="100" placeholder="例：学年会 / 教科会 / 自分用メモ"></label>'+
+ '<label>メモ<textarea id="deskItemNote" rows="4" maxlength="1200" placeholder="必要な情報、確認事項、引き継ぎメモなど"></textarea></label>'+
+ '<div class="workbench-actions"><button id="deskItemAdd" class="primary-action">＋ デスクに追加</button><button id="deskItemCancel" class="quiet-action" hidden>編集をやめる</button></div><p id="deskFormState" class="staffdesk-local-note" role="status">この端末のブラウザ内に保存されます。校内共有・同期は行いません。</p></section>'+
+ '<section class="staffdesk-queue"><div class="staffdesk-section-head"><div><small>02 / WORK QUEUE</small><h3>対応する仕事</h3><p>期限・優先度・次の行動を見ながら、仕事を整理します。</p></div><button id="deskExport" class="quiet-action">書き出す ↓</button></div>'+
+ '<div class="staffdesk-tools"><input id="deskSearch" type="search" placeholder="件名・メモ・依頼元を検索" aria-label="デスク内を検索"><select id="deskFilter" aria-label="仕事の状態で絞り込み"><option value="active">未完了すべて</option><option value="all">すべて（完了を含む）</option><option value="open">未対応</option><option value="planned">予定に入れた</option><option value="doing">対応中</option><option value="waiting">返答待ち</option><option value="overdue">期限超過</option><option value="done">完了</option><option value="archived">アーカイブ</option></select></div><div id="deskItems" class="staffdesk-items" aria-live="polite"></div></section></div>'+
+ '<section class="staffdesk-rules"><div><small>03 / A TEACHER-FRIENDLY ROUTINE</small><h3>忙しい日でも、仕事を抱え込まない。</h3></div><ol><li><b>受け取った瞬間に記録</b><span>口頭依頼や紙の回覧は、件名と期限だけでも先に残す。</span></li><li><b>「次にすること」を一つ決める</b><span>大きな仕事も、最初の一歩が決まると着手しやすくなる。</span></li><li><b>待ち・完了を分ける</b><span>自分が止めている仕事と、相手の返答を待つ仕事を混ぜない。</span></li><li><b>退勤前に明日へ渡す</b><span>未完了の仕事と期限を見直し、翌日の準備につなげる。</span></li></ol></section>'+
+ '<div class="notice"><b>プレビュー版のデータ管理について</b><p>このデスクは個人用のローカル試作です。実在する児童生徒・教職員の氏名、成績、連絡先、機密文書は入力しないでください。複数の先生との共有や学校での実運用には、認証・権限設定・暗号化・監査・保存期間の設計が必要です。</p></div></div>';
+}
+function renderStaffDesk(){
+ const root=$("#deskItems");if(!root)return;
+ const data=list(KEYS.desk),q=$("#deskSearch").value.trim().toLowerCase(),filter=$("#deskFilter").value;
+ const now=new Date(),today=now.getFullYear()+"-"+String(now.getMonth()+1).padStart(2,"0")+"-"+String(now.getDate()).padStart(2,"0");
+ const active=data.filter(x=>!x.archived),isLate=x=>x.status!=="done"&&!x.archived&&x.due&&x.due<today;
+ const shown=data.filter(x=>{
+  if(filter==="active"&&(x.archived||x.status==="done"))return false;
+  if(filter==="archived"&&!x.archived)return false;
+  if(filter!=="active"&&filter!=="all"&&filter!=="archived"&&filter!=="overdue"&&x.status!==filter)return false;
+  if(filter==="overdue"&&!isLate(x))return false;
+  if(filter!=="archived"&&filter!=="all"&&x.archived)return false;
+  return [x.title,x.note,x.type,x.source,x.nextAction].some(v=>String(v||"").toLowerCase().includes(q));
+ }).sort((a,b)=>(Number(b.pinned)-Number(a.pinned))||((a.priority==="urgent"?0:a.priority==="high"?1:2)-(b.priority==="urgent"?0:b.priority==="high"?1:2))||((a.due||"9999").localeCompare(b.due||"9999"))||((b.updated||0)-(a.updated||0)));
+ $("#deskOpenCount").textContent=active.filter(x=>!x.status||x.status==="open").length;
+ $("#deskDoingCount").textContent=active.filter(x=>x.status==="doing").length;
+ $("#deskWaitingCount").textContent=active.filter(x=>x.status==="waiting").length;
+ $("#deskDoneCount").textContent=data.filter(x=>!x.archived&&x.status==="done").length;
+ $("#deskLateCount").textContent=active.filter(isLate).length;
+ const statusLabel={open:"未対応",planned:"予定に入れた",doing:"対応中",waiting:"返答待ち",done:"完了"};
+ const priorityLabel={normal:"通常",high:"優先度：高",urgent:"最優先"};
+ root.innerHTML=shown.length?shown.map(x=>{
+  const late=isLate(x),status=x.status||"open";
+  return '<article class="staffdesk-item '+(status==="done"?"is-done ":"")+(late?"is-overdue ":"")+(x.archived?"is-archived":"")+'"><div class="staffdesk-item-top"><span class="staffdesk-type">'+esc(x.type||"その他")+'</span><span class="staffdesk-priority priority-'+esc(x.priority||"normal")+'">'+esc(priorityLabel[x.priority]||"通常")+'</span>'+(x.pinned?'<span class="staffdesk-pinned">固定</span>':"")+'<time>'+(x.due?(late?"期限超過：":"期限：")+esc(x.due):"期限未設定")+'</time></div><h4>'+esc(x.title)+'</h4>'+(x.nextAction?'<p class="desk-next-action"><b>次にすること：</b>'+esc(x.nextAction)+'</p>':"")+(x.note?'<p>'+esc(x.note)+'</p>':"")+(x.source?'<small class="desk-source">関連先：'+esc(x.source)+'</small>':"")+'<div class="staffdesk-item-actions"><select data-desk-status="'+esc(x.id)+'" aria-label="'+esc(x.title)+'の状態">'+Object.entries(statusLabel).map(([v,l])=>'<option value="'+v+'" '+(status===v?"selected":"")+'>'+l+'</option>').join("")+'</select><button data-desk-edit="'+esc(x.id)+'">編集</button><button data-desk-pin="'+esc(x.id)+'">'+(x.pinned?"固定解除":"固定")+'</button><button data-desk-archive="'+esc(x.id)+'">'+(x.archived?"復元":"アーカイブ")+'</button><button data-desk-delete="'+esc(x.id)+'">削除</button></div></article>';
+ }).join(""):'<div class="staffdesk-empty"><b>'+(filter==="archived"?"アーカイブは空です":"表示する仕事はありません")+'</b><p>'+(q?"検索語や絞り込み条件を変えてみてください。":"新しい仕事を追加するか、絞り込みを変更してください。")+'</p></div>';
+}
+function resetStaffDeskForm(){
+ deskEditingId=null;
+ $("#deskItemTitle").value="";$("#deskItemType").value="依頼";$("#deskItemDue").value="";
+ $("#deskItemPriority").value="normal";$("#deskItemStatus").value="open";
+ $("#deskItemNext").value="";$("#deskItemSource").value="";$("#deskItemNote").value="";
+ $("#deskItemAdd").textContent="＋ デスクに追加";$("#deskItemCancel").hidden=true;
+ $("#deskFormTitle").textContent="仕事を受け取ったら、すぐ記録";
+ $("#deskFormState").textContent="この端末のブラウザ内に保存されます。校内共有・同期は行いません。";
+}
+function bindStaffDesk(){
+ deskEditingId=null;renderStaffDesk();
+ $("#deskItemAdd").onclick=()=>{
+  const title=$("#deskItemTitle").value.trim();if(!title){$("#deskItemTitle").focus();return}
+  const a=list(KEYS.desk),now=Date.now(),idx=a.findIndex(x=>x.id===deskEditingId);
+  const previous=idx>=0?a[idx]:{};
+  const entry={...previous,id:deskEditingId||("desk-"+now+"-"+Math.random().toString(36).slice(2,7)),title,type:$("#deskItemType").value,due:$("#deskItemDue").value,priority:$("#deskItemPriority").value,status:$("#deskItemStatus").value,nextAction:$("#deskItemNext").value.trim(),source:$("#deskItemSource").value.trim(),note:$("#deskItemNote").value.trim(),archived:false,pinned:!!previous.pinned,created:previous.created||now,updated:now};
+  if(idx>=0)a[idx]=entry;else a.unshift(entry);
+  if(!write(KEYS.desk,a)){$("#deskFormState").textContent="保存できません。端末の空き容量を確認してください。";return}
+  resetStaffDeskForm();renderStaffDesk();
+ };
+ $("#deskItemCancel").onclick=resetStaffDeskForm;
+ $("#deskItemTitle").addEventListener("keydown",e=>{if(e.key==="Enter")$("#deskItemAdd").click()});
+ $("#deskSearch").oninput=renderStaffDesk;$("#deskFilter").onchange=renderStaffDesk;
+ $("#deskItems").addEventListener("change",e=>{
+  const id=e.target.dataset.deskStatus;if(!id)return;
+  const a=list(KEYS.desk),x=a.find(y=>y.id===id);if(x){x.status=e.target.value;x.archived=false;x.updated=Date.now();if(write(KEYS.desk,a))renderStaffDesk()}
+ });
+ $("#deskItems").addEventListener("click",e=>{
+  const edit=e.target.closest("[data-desk-edit]"),pin=e.target.closest("[data-desk-pin]"),archive=e.target.closest("[data-desk-archive]"),del=e.target.closest("[data-desk-delete]"),a=list(KEYS.desk);
+  if(edit){const x=a.find(y=>y.id===edit.dataset.deskEdit);if(!x)return;deskEditingId=x.id;$("#deskItemTitle").value=x.title||"";$("#deskItemType").value=x.type||"その他";$("#deskItemDue").value=x.due||"";$("#deskItemPriority").value=x.priority||"normal";$("#deskItemStatus").value=x.status||"open";$("#deskItemNext").value=x.nextAction||"";$("#deskItemSource").value=x.source||"";$("#deskItemNote").value=x.note||"";$("#deskItemAdd").textContent="変更を保存";$("#deskItemCancel").hidden=false;$("#deskFormTitle").textContent="仕事の内容を編集";$("#deskFormState").textContent="編集内容は保存するまで反映されません。";$("#deskItemTitle").focus();$("#deskItemTitle").scrollIntoView({behavior:"smooth",block:"center"});return}
+  if(pin){const x=a.find(y=>y.id===pin.dataset.deskPin);if(x){x.pinned=!x.pinned;x.updated=Date.now();if(write(KEYS.desk,a))renderStaffDesk()}return}
+  if(archive){const x=a.find(y=>y.id===archive.dataset.deskArchive);if(x){x.archived=!x.archived;x.updated=Date.now();if(write(KEYS.desk,a))renderStaffDesk()}return}
+  if(del&&confirm("この仕事を完全に削除しますか？\n迷った場合はアーカイブを利用できます。")){if(write(KEYS.desk,a.filter(x=>x.id!==del.dataset.deskDelete))){if(deskEditingId===del.dataset.deskDelete)resetStaffDeskForm();renderStaffDesk()}}
+ });
+ $("#deskExport").onclick=()=>downloadJSON("noa-staffdesk-"+new Date().toISOString().slice(0,10)+".json",{product:"NOA",schema:"noa.staffdesk.v2",items:list(KEYS.desk)});
+}
 function genericMarkup(key,m){
  const typeMap={materials:"worksheet",tests:"test",answers:"answer",lessonplan:"lesson",documents:"document",teacherfiles:"document",announcements:"document"};
  const type=typeMap[key]||"other";
@@ -262,7 +336,7 @@ function init(){
  let memoDelay;memo.addEventListener("input",()=>{countMemo();$("#memoState").textContent="保存中…";clearTimeout(memoDelay);memoDelay=setTimeout(()=>{try{localStorage.setItem(KEYS.memo,memo.value);$("#memoState").textContent="保存済み"}catch(e){$("#memoState").textContent="保存できません"}},300)});
  const slots=[...document.querySelectorAll("#scheduleList input")],stored=list(KEYS.periods);slots.forEach((x,i)=>x.value=stored[i]||"");
  let slotDelay;slots.forEach(x=>x.addEventListener("input",()=>{clearTimeout(slotDelay);$("#scheduleState").textContent="保存中…";slotDelay=setTimeout(()=>{$("#scheduleState").textContent=write(KEYS.periods,slots.map(y=>y.value))?"保存済み":"保存できません"},250)}));
- $("#version").textContent="v0.44.0";
+ $("#version").textContent="v0.45.0";
 }
 document.addEventListener("click",e=>{
  const nav=e.target.closest("[data-view]");if(nav){show(nav.dataset.view);return}
@@ -318,5 +392,5 @@ $("#installApp").onclick=async()=>{if(!installPrompt){alert("iPhone・iPadでは
 applyPrefs();applyInterfaceIcons();init();renderRecent();renderSummary();
 setInterval(workspaceChimeTick,1000);
 window.addEventListener("popstate",e=>show(e.state?.forioView||"home",{history:false}));
-if("serviceWorker" in navigator)window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js?v=0.44.0").then(reg=>reg.update()).catch(()=>{}));
+if("serviceWorker" in navigator)window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js?v=0.45.0").then(reg=>reg.update()).catch(()=>{}));
 })();
